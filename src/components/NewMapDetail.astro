@@ -84,6 +84,7 @@ if (stageEntries.length > 0) tocItems.push({ id: 'stages', label: '关卡流程'
 if (itemRows.length > 0) tocItems.push({ id: 'items', label: '神器 / 道具', count: itemRows.length });
 tocItems.push({ id: 'guide', label: '攻略技巧' });
 for (const guide of guideLinks) tocItems.push({ id: guide.id, label: guide.title, sub: true });
+if (changelog.length > 0) tocItems.push({ id: 'changelog', label: '更新日志', count: changelog.length });
 if (displayVideos.length > 0) tocItems.push({ id: 'videos', label: '视频', count: displayVideos.length });
 if (related.length > 0) tocItems.push({ id: 'related', label: '同类地图', count: related.length });
 ---
