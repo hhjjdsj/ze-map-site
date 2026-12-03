@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+/**
+ * 同步 Steam 创意工坊「改动说明」到 data/workshop-changelog/<workshopId>.json。
+ *
+ * 用法：
+ *   node scripts/ops/sync-changelogs.mjs --slug ze_devil_may_cry --force
+ *   node scripts/ops/sync-changelogs.mjs --limit 200 --max-age-days 7
+ *
+ * 设计：
+ *   - 只读公开页面，带上正常 UA；请求间 sleep，避免被 Steam 限流；
+ *   - 已经有数据且 fetchedAt 在 max-age-days 内的地图默认跳过（增量刷新）；
+ *   - 地图清单来自 data/research/*.json 的 workshopId，不依赖生成后的 MDX；
+ *   - 抓 2 页（约 20 条），足够页面展示；更早的更新保留在 Steam 原页面。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const RESEARCH = path.join(ROOT, 'data/research');
+const OUT_DIR = path.join(ROOT, 'data/workshop-changelog');
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+
+const argv = process.argv.slice(2);
+const arg = (name, fallback = null) => {
+  const i = argv.indexOf(name);
+  return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : fallback;
+};
+const has = (name) => argv.includes(name);
+const LIMIT = Number(arg('--limit', '0')) || 0;
+const MAX_AGE_DAYS = Number(arg('--max-age-days', '7'));
+const SLUG = arg('--slug');
+const FORCE = has('--force');
+const PAGES = Math.max(1, Number(arg('--pages', '2')));
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const strip = (html) => html
+  .replace(/<br\s*\/?>/gi, '\n')
+  .replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/g, ' ')
+  .replace(/&amp;/g, '&')
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"')
+  .replace(/&#39;/g, "'")
+  .replace(/\r/g, '')
+  .trim();
+
+function parseDate(text) {
+  const m = /Update:\s*(\d{1,2})\s+(\w{3})[^@]*@\s*(\d{1,2}):(\d{2})\s*(am|pm)/i.exec(text);
+  if (!m) return { label: text.replace(/^Update:\s*/, ''), iso: null };
+  const month = MONTHS[m[2].toLowerCase()];
+  if (!month) return { label: text.replace(/^Update:\s*/, ''), iso: null };
+  const day = Number(m[1]);
+  let hour = Number(m[3]) % 12;
+  if (m[5].toLowerCase() === 'pm') hour += 12;
+  const now = new Date();
+  let year = now.getUTCFullYear();
+  const candidate = Date.UTC(year, month - 1, day, hour, Number(m[4]));
+  if (candidate > now.getTime() + 86400000) year -= 1;
+  const iso = new Date(Date.UTC(year, month - 1, day, hour, Number(m[4]))).toISOString();
+  const label = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')} ${String(hour).padStart(2, '0')}:${m[4]}`;
+  return { label, iso };
+}
+
+function parsePage(html) {
+  const entries = [];
+  const re = /<div class="detailBox workshopAnnouncement noFooter changeLogCtn">([\s\S]*?)<div class="commentsLink changeLog">/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const block = m[1];
+    const headline = strip(/<div class="changelog headline">([\s\S]*?)<\/div>/.exec(block)?.[1] ?? '');
+    const author = strip(/<div class="changelog author">([\s\S]*?)<\/div>/.exec(block)?.[1] ?? '').replace(/^by\s*/i, '');
+    const body = strip(/<p[^>]*>([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '');
+    if (!headline || !body) continue;
+    const { label, iso } = parseDate(headline);
+    entries.push({ date: label, iso, author, text: body });
+  }
+  return entries;
+}
+
+async function fetchPage(id, page) {
+  const url = `https://steamcommunity.com/sharedfiles/filedetails/changelog/${id}${page > 1 ? `?p=${page}` : ''}`;
+  const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' } });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+function mapList() {
+  const rows = [];
+  for (const file of fs.readdirSync(RESEARCH)) {
+    if (!file.endsWith('.json')) continue;
+    let json;
+    try { json = JSON.parse(fs.readFileSync(path.join(RESEARCH, file), 'utf8')); } catch { continue; }
+    const id = String(json?.workshopId ?? '').trim();
+    const slug = String(json?.slug ?? file.replace(/\.json$/, '')).trim();
+    if (!/^\d+$/.test(id)) continue;
+    if (SLUG && slug !== SLUG) continue;
+    rows.push({ slug, id });
+  }
+  return rows.sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+const fresh = (file) => {
+  if (FORCE || !fs.existsSync(file)) return false;
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const at = Date.parse(data?.fetchedAt ?? '');
+    return Number.isFinite(at) && (Date.now() - at) < MAX_AGE_DAYS * 86400000;
+  } catch { return false; }
+};
+
+fs.mkdirSync(OUT_DIR, { recursive: true });
+const maps = mapList();
+let done = 0;
+let skipped = 0;
+let failed = 0;
+
+for (const map of maps) {
+  if (LIMIT && done >= LIMIT) break;
+  const outFile = path.join(OUT_DIR, `${map.id}.json`);
+  if (fresh(outFile)) { skipped += 1; continue; }
+
+  try {
+    const collected = [];
+    for (let page = 1; page <= PAGES; page += 1) {
+      const html = await fetchPage(map.id, page);
+      const entries = parsePage(html);
+      if (!entries.length) break;
+      collected.push(...entries);
+      await sleep(350);
+    }
+    const seen = new Set();
+    const entries = collected.filter((entry) => {
+      const key = `${entry.date}|${entry.text.slice(0, 40)}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).sort((a, b) => String(b.iso).localeCompare(String(a.iso)));
+
+    const previous = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : null;
+    const next = { workshopId: map.id, fetchedAt: new Date().toISOString(), entries };
+    const changed = JSON.stringify(previous?.entries ?? []) !== JSON.stringify(entries);
+    if (changed || !previous) fs.writeFileSync(outFile, JSON.stringify(next, null, 2) + '\n');
+    done += 1;
+    console.log(`${changed ? '更新' : '无变化'} ${map.slug} (${map.id}) ${entries.length} 条`);
+    await sleep(300);
+  } catch (error) {
+    failed += 1;
+    console.warn(`失败 ${map.slug} (${map.id})：${error instanceof Error ? error.message : error}`);
+  }
+}
+
+console.log(`完成：更新 ${done}，跳过 ${skipped}，失败 ${failed}`);

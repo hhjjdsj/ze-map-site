@@ -5,6 +5,7 @@ import StageAccordion from './StageAccordion.astro';
 import { getMaps } from '../lib/maps';
 import { docToHtml, textToDoc, markdownToHtml } from '../../shared/doc-render.mjs';
 import { parseResearchBody } from '../../shared/research-body.mjs';
+import { changelogFor } from '../lib/changelog';
 
 const manualModules = import.meta.glob('../../data/manual/*.json', { eager: true }) as Record<string, any>;
 import { VIDEO_CATEGORIES, videoKindOf, videoCategoryLabel } from '../../shared/videos.mjs';
@@ -15,6 +16,9 @@ interface Props {
 
 const { entry } = Astro.props;
 const d = entry.data;
+const changelog = changelogFor(d.workshopId);
+const changelogTop = changelog.slice(0, 3);
+const changelogRest = changelog.slice(3);
 const shortUrl = (url: string) => String(url).replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
 const gallery = galleryFor(entry.id);
 const videos = Array.isArray(d.videoUrls) ? d.videoUrls : [];
@@ -121,7 +125,8 @@ if (related.length > 0) tocItems.push({ id: 'related', label: '同类地图', co
 
       <section class="new-section" id="guide"><div class="new-section-title"><span>06</span><h2>攻略技巧</h2><a href={`/edit/${entry.id}/`}>编辑本页</a></div>{manualPage ? (<div class="new-manual"><iframe src={manualPage} title="原版文档" loading="lazy"></iframe><div class="new-manual-bar"><span>原版文档（作者授权转载 · 保持原文排版）</span>{manualPdf && <a href={manualPdf} download>下载 PDF</a>}</div></div>) : manualDoc ? (<div class="new-manual-html"><article set:html={manualDoc.html}></article><div class="new-manual-bar"><span>原版文档（作者授权转载 · 图片与结构保持原文）</span>{manualPdf && <a href={manualPdf} download>下载 PDF</a>}</div></div>) : manualPdf ? (<div class="new-manual"><iframe src={manualPdf} title="原版文档" loading="lazy"></iframe><div class="new-manual-bar"><span>原版文档（作者授权转载）</span><a href={manualPdf} download>下载 PDF</a></div></div>) : guideCleared ? <div class="new-empty">暂无攻略内容。</div> : playerBlocks.some((block: any) => block.type === 'guideItem') ? playerBlocks.filter((block: any) => block.type === 'guideItem').map((block: any, index: number) => <div class="new-prose new-prose-doc"><h3 id={`guide-${index}`}>{block.title}</h3><div set:html={docToHtml(block.doc, gallery)}></div></div>) : guideSections.length ? guideSections.map((section, index) => <div class="new-prose"><h3 id={`guide-${index}`}>{section.title}</h3><div set:html={markdownToHtml(section.text)}></div></div>) : <div class="new-empty">暂无攻略内容。</div>}</section>
 
-      {displayVideoGroups.length > 0 && <section class="new-section" id="videos"><div class="new-section-title"><span>07</span><h2>视频</h2><small>{displayVideos.length} 个</small></div>{displayVideoGroups.map((group) => <div class="new-video-group"><h3>{group.label}</h3><div class="new-videos">{group.items.slice(0, 6).map((item: any) => <VideoEmbed url={item.url} />)}</div></div>)}</section>}
+      {changelog.length > 0 && (<section class="new-section" id="changelog"><div class="new-section-title"><span>07</span><h2>更新日志</h2><small>创意工坊 · {changelog.length} 条</small></div><div class="new-changelog">{changelogTop.map((item: any) => <article class="new-changelog-item"><div class="new-changelog-head"><time datetime={item.iso ?? undefined}>{item.date}</time>{item.author && <span>{item.author}</span>}</div><p>{item.text}</p></article>)}{changelogRest.length > 0 && (<details class="new-changelog-more"><summary>展开更早的 {changelogRest.length} 条</summary>{changelogRest.map((item: any) => <article class="new-changelog-item"><div class="new-changelog-head"><time datetime={item.iso ?? undefined}>{item.date}</time>{item.author && <span>{item.author}</span>}</div><p>{item.text}</p></article>)}</details>)}</div></section>)}
+      {displayVideoGroups.length > 0 && <section class="new-section" id="videos"><div class="new-section-title"><span>08</span><h2>视频</h2><small>{displayVideos.length} 个</small></div>{displayVideoGroups.map((group) => <div class="new-video-group"><h3>{group.label}</h3><div class="new-videos">{group.items.slice(0, 6).map((item: any) => <VideoEmbed url={item.url} />)}</div></div>)}</section>}
       {related.length > 0 && <section class="new-section" id="related"><div class="new-section-title"><span>08</span><h2>同类地图</h2><small>按共同标签</small></div><div class="new-related">{related.map((map) => (
   <a class="new-related-card" href={`/maps/${map.id}/`}>
     {map.data.cover
@@ -361,6 +366,15 @@ if (related.length > 0) tocItems.push({ id: 'related', label: '同类地图', co
   .img-lightbox-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; padding: 5px 12px; border-radius: 999px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.72); font-size: 11.5px; white-space: nowrap; }
   .img-lightbox-close { position: fixed; top: 18px; right: 22px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.55); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; z-index: 2; }
   .img-lightbox-close:hover { background: rgba(255,255,255,.16); }
+
+  .new-changelog { display: grid; gap: 10px; }
+  .new-changelog-item { border: 1px solid var(--new-border); border-radius: 10px; padding: 12px 14px; background: var(--new-panel); }
+  .new-changelog-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+  .new-changelog-head time { font-weight: 600; color: var(--new-text); font-size: 13px; }
+  .new-changelog-head span { color: var(--new-muted); font-size: 11.5px; }
+  .new-changelog-item p { margin: 0; white-space: pre-line; line-height: 1.75; color: var(--new-text); font-size: 13.5px; }
+  .new-changelog-more summary { cursor: pointer; color: var(--new-muted); font-size: 12px; margin: 4px 0 10px; }
+  .new-changelog-more[open] summary { margin-bottom: 10px; }
 </style>
 
 {/* set:html 生成的节点没有 Astro 作用域属性，正文样式必须全局写，否则颜色 / 字号 / 对齐全部失效。 */}
