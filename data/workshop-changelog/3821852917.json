@@ -1,0 +1,30 @@
+{
+  "workshopId": "3821852917",
+  "fetchedAt": "2026-12-03T06:09:47.356Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 30 日 上午 8:27",
+      "iso": null,
+      "author": "作者：一捆筷子",
+      "text": "- 将《Mindfields》替换为 Pendulum《Self vs Self（feat. In Flames）》。\n- 将《Boom, Boom, Boom, Boom!!》替换为 Pendulum 翻唱版《Anti-Hero》。\n- 将《Levels》替换为 Pendulum《Crush》。\n- 根据三首新曲的节奏与段落，重新调整舞台灯光效果。\n- 统一调整 DJ 区全部 12 首音乐的响度，使其更接近各结局音乐的音量，并控制音频峰值。\n- 同步更新 DJ 按钮上的曲名、悬停提示及 HUD 显示。\n所有 DJ 音乐仍支持通过 snd_musicvolume 调节音量"
+    },
+    {
+      "date": "更新于：10 月 27 日 下午 2:03",
+      "iso": null,
+      "author": "作者：一捆筷子",
+      "text": "修复了部分问题，并新增结局选择 HUD，让玩家可以通过界面选择想要挑战的结局。"
+    },
+    {
+      "date": "更新于：10 月 18 日 上午 6:40",
+      "iso": null,
+      "author": "作者：一捆筷子",
+      "text": "新增屋顶防助推屏障的每回合自动重生机制。屏障仍会在门开启时停用，其他游戏机制保持不变。"
+    },
+    {
+      "date": "更新于：10 月 17 日 下午 3:43",
+      "iso": null,
+      "author": "作者：一捆筷子",
+      "text": "Created ze_bawang."
+    }
+  ]
+}

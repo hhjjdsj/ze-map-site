@@ -1,0 +1,66 @@
+{
+  "workshopId": "3823545230",
+  "fetchedAt": "2026-12-03T06:09:48.956Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 15 日 上午 8:04",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "change some object place way to prefent some problem"
+    },
+    {
+      "date": "更新于：11 月 9 日 上午 5:00",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "Try to simplify scripts, add Skip function for opening cutscene."
+    },
+    {
+      "date": "更新于：11 月 3 日 下午 5:30",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "try to fix error in escape route and add 2 sidewaisideway in different place"
+    },
+    {
+      "date": "更新于：10 月 27 日 上午 9:29",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "Try to fix teleport problem"
+    },
+    {
+      "date": "更新于：10 月 26 日 上午 11:19",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "add zombie teleport for boss fight"
+    },
+    {
+      "date": "更新于：10 月 26 日 上午 6:04",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "try to fix texture/Vis"
+    },
+    {
+      "date": "更新于：10 月 25 日 下午 6:36",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "se+camera refine able to play"
+    },
+    {
+      "date": "更新于：10 月 25 日 上午 11:25",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "Sound_compiled/Boss and escape squence update"
+    },
+    {
+      "date": "更新于：10 月 22 日 下午 5:10",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "Added Ridley as boss."
+    },
+    {
+      "date": "更新于：10 月 21 日 上午 10:59",
+      "iso": null,
+      "author": "作者：MUVIVIT",
+      "text": "RENAME;fix material"
+    }
+  ]
+}

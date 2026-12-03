@@ -191,6 +191,7 @@ if (related.length > 0) tocItems.push({ id: 'related', label: '同类地图', co
           {d.workshopViews ? <><dt>工坊浏览</dt><dd>{Number(d.workshopViews).toLocaleString('en-US')}</dd></> : null}
           {d.releaseDate && <><dt>发布日期</dt><dd>{d.releaseDate}</dd></>}
           {d.lastUpdated && <><dt>最近更新</dt><dd>{d.lastUpdated}</dd></>}
+          {changelog.length > 0 && <><dt>工坊更新</dt><dd>{changelog[0].date.slice(0, 10)} <a href="#changelog">日志</a></dd></>}
         </dl>
         {Array.isArray(d.aliases) && d.aliases.length > 0 && <p class="new-side-hint">其他叫法：{d.aliases.join('、')}</p>}
         {d.authorNote && <p class="new-side-hint">署名详情：{d.authorNote}</p>}

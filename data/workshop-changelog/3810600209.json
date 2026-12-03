@@ -1,0 +1,48 @@
+{
+  "workshopId": "3810600209",
+  "fetchedAt": "2026-12-03T06:13:17.471Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 19 日 下午 9:29",
+      "iso": null,
+      "author": "作者：Havi",
+      "text": "changed door -> wall cause cs2 update"
+    },
+    {
+      "date": "更新于：11 月 1 日 上午 1:53",
+      "iso": null,
+      "author": "作者：Havi",
+      "text": "."
+    },
+    {
+      "date": "更新于：10 月 9 日 上午 2:28",
+      "iso": null,
+      "author": "作者：Havi",
+      "text": "fixed door.\n\nnade can't break door anymore"
+    },
+    {
+      "date": "更新于：10 月 7 日 下午 11:42",
+      "iso": null,
+      "author": "作者：Havi",
+      "text": "fixed clip where after coffin tp zombie can infect players who get too close"
+    },
+    {
+      "date": "更新于：10 月 1 日 上午 6:45",
+      "iso": null,
+      "author": "作者：Havi",
+      "text": "fixed some clip"
+    },
+    {
+      "date": "更新于：9 月 30 日 上午 8:19",
+      "iso": null,
+      "author": "作者：Havi",
+      "text": "released"
+    },
+    {
+      "date": "更新于：9 月 29 日 下午 10:12",
+      "iso": null,
+      "author": "作者：Havi",
+      "text": "Created ze_dear_cs2."
+    }
+  ]
+}

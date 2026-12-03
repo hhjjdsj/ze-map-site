@@ -14,6 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -83,9 +84,23 @@ function parsePage(html) {
 
 async function fetchPage(id, page) {
   const url = `https://steamcommunity.com/sharedfiles/filedetails/changelog/${id}${page > 1 ? `?p=${page}` : ''}`;
-  const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' } });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.text();
+  const proxy = process.env.HTTPS_PROXY || process.env.https_proxy || '';
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      if (proxy) {
+        /* 本地调试走代理：Windows 上 curl 需要 --ssl-no-revoke 绕过代理证书吊销检查 */
+        return execFileSync('curl.exe', ['-sS', '--ssl-no-revoke', '--max-time', '60', '--proxy', proxy, '-A', UA, '-H', 'accept-language: zh-CN,zh;q=0.9,en;q=0.8', url], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+      }
+      const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    } catch (error) {
+      lastError = error;
+      await sleep(800 * attempt);
+    }
+  }
+  throw lastError;
 }
 
 function mapList() {

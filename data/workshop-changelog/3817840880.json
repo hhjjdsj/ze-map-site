@@ -1,0 +1,30 @@
+{
+  "workshopId": "3817840880",
+  "fetchedAt": "2026-12-03T06:12:53.688Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 21 日 下午 8:30",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "Bug fixes."
+    },
+    {
+      "date": "更新于：10 月 16 日 下午 11:43",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "Bug fixes."
+    },
+    {
+      "date": "更新于：10 月 16 日 下午 11:32",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "bugfix"
+    },
+    {
+      "date": "更新于：10 月 11 日 上午 6:44",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "Created ze_core."
+    }
+  ]
+}

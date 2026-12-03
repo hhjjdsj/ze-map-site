@@ -1,0 +1,30 @@
+{
+  "workshopId": "3830170600",
+  "fetchedAt": "2026-12-03T06:13:25.682Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 29 日 上午 8:37",
+      "iso": null,
+      "author": "作者：Platin",
+      "text": "* items position fix\n* b2 hp scale per person 6500 > 4800\n* b2 push speed 282 > 287\n* tp ball item A zombie pull has been added.\n* 2 areas change trigger time 30 up 40 sec.\n* console music error fix."
+    },
+    {
+      "date": "更新于：11 月 11 日 上午 2:25",
+      "iso": null,
+      "author": "作者：Platin",
+      "text": "* npc heal 2000>1700\n* all boss speed +10\n* boss2 laser info added\n* all boss hp x2 \n* boss2 zm tp fix\n* boss2 fire ball attack x2\n* other fix"
+    },
+    {
+      "date": "更新于：10 月 30 日 上午 11:00",
+      "iso": null,
+      "author": "作者：Platin",
+      "text": "*b2  laser fix"
+    },
+    {
+      "date": "更新于：10 月 30 日 上午 7:46",
+      "iso": null,
+      "author": "作者：Platin",
+      "text": "Created ze_egypt_universe."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+name: Workshop changelogs
+
+# 每日批量同步 Steam 创意工坊的「改动说明」到 data/workshop-changelog/。
+# 每张图抓 2 页（约 20 条），已有 7 天内数据的跳过；
+# 每天处理 150 张未刷新的图，约一周覆盖全站。
+# 提交后由 deploy.yml 的 workflow_run 触发构建部署。
+
+on:
+  schedule:
+    # 每天 04:20 UTC = 北京时间 12:20
+    - cron: '20 4 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '本次最多处理多少张图（0 = 全部）'
+        required: false
+        default: '150'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: workshop-changelogs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync changelogs
+        env:
+          LIMIT: ${{ github.event.inputs.limit || '150' }}
+        run: |
+          node scripts/ops/sync-changelogs.mjs --limit "$LIMIT" --max-age-days 7 --pages 2
+
+      - name: Commit
+        run: |
+          git config user.name "ze-map-bot"
+          git config user.email "bot@ze-map.cn"
+          git add -f data/workshop-changelog
+          if git diff --cached --quiet; then
+            echo "没有更新"
+            exit 0
+          fi
+          COUNT=$(git diff --cached --name-only | wc -l)
+          git commit -m "changelogs: 同步 $COUNT 张图的改动说明"
+          git push

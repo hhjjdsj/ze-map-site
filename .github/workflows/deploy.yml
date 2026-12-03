@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Workshop dates", "New maps"]
+    workflows: ["Workshop dates", "New maps", "Workshop changelogs"]
     types: [completed]
   workflow_dispatch:
 

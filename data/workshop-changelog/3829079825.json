@@ -1,0 +1,48 @@
+{
+  "workshopId": "3829079825",
+  "fetchedAt": "2026-12-03T06:13:33.195Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 15 日 下午 10:35",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "- Further lowered subway volume at the start\n- Adjusted the size and positioning of the spawn teleport sprite for zombies so it's more obvious\n- Fixed several teleports not splitting players randomly and evenly\n- Cleaned up meshes in the end section"
+    },
+    {
+      "date": "更新于：11 月 6 日 上午 7:36",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "- Fixed split teleport not working in the script\n- Fixed missing mesh face leading to the void"
+    },
+    {
+      "date": "更新于：11 月 5 日 下午 10:09",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "- Updated map scripts to use latest functions\n- Cleaned up map geometry"
+    },
+    {
+      "date": "更新于：11 月 4 日 下午 9:58",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "- Fixed zombies not teleporting evenly to all train cars at the start of the map\n- Reworked train-path elevator clipping to hopefully fix players getting stuck\n- Fixed a vis issue in the train-path elevator vent\n- Added block damage to zombie doors that players were blocking\n- Increased the brightness and size of the spawn teleport particle\n- Zombie max health gets set on infection and forward spawn to prevent regen\n- Fixed a potential exploit where zombies could kill themselves and respawn at their infection point with full health (thanks Pegi)\n- Lowered the volume of the subway sounds at the start of the map\n- Fixed visible gaps in geometry\n- Cleaned up some meshes\n- Added end_of_match camera"
+    },
+    {
+      "date": "更新于：11 月 2 日 上午 4:52",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Some fixes and improvements"
+    },
+    {
+      "date": "更新于：10 月 30 日 下午 12:13",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "No changelog"
+    },
+    {
+      "date": "更新于：10 月 28 日 下午 1:04",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "Created ze_Endemic."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "workshopId": "3817797509",
+  "fetchedAt": "2026-12-03T06:12:50.592Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 4 日 上午 7:31",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "- Synced pixel maps with luffaren.com: 1360 → 2166 maps (83 RACE maps)\n- Spawn info board now shows map counts\n- Added a hex radar overview\n- Ported Patron/VIP perks (VIP stations, trails, afterimages)\n- Ported the Luffaren devsprite\n- hell theme: sky thunder sounds restored\n- [DEVMAP ENABLED] rounds now run in infinite mode with a random theme\n- CONFLICT ENDING: Source timing restored. Z TP moves 19.5s after the ending starts, and the inviswall keeps everyone out of the arena until the terrain has spawned\n- CONFLICT ENDING: crouch-jump boost now works with mousewheel jump\n- RISE ENDING: Source timing restored. The rest of the hill spawns and the Z TP moves at 24.5s\n- Rift: one-way again, Source sizes, no glow through walls\n- DEBRIS: Source spawn rates restored (no more cap)\n- Finale elevator debris uses physics again and bounces off the pillars\n- LOWGRAV: gravity back to 0.15. Finale lowgrav boards no longer reach the outer end\n- Finale: 3 ITEM_Z items spawn at the start\n- Finale: top collapse timing restored (0.5s)\n- Finale: elevator door timing matches the 40s countdown\n- KAMIKAZE: planes fly 50% faster\n- RACE ENDING: kart speed and acceleration x1.5\n- DragonSlayer / Baguette: HP subtraction like Source, damage back to normal\n- Piggyback: only the rider's E dismounts\n- HAZPLANE_HARSH: red glow + beeps before it fires\n- guster: gust sounds added\n- bomb: glows, flashes red when armed\n- ASCEND ENDING: white fades restored\n- bomb_chuck / stone: bounce tuned, stones roll\n- pizza / stone / bomb kills are forced deaths\n- Boss: HE grenade damage measured from the boss surface\n- HealOrb: active orb 2x bigger\n- Tiles no longer cast or receive shadows (NO_CSM parity)\n- Skybox models at Source scale x2, castle raised, nature orientation fixed\n- castle theme: sky colour + height fog closer to CS:S\n- Fog farz doubled\n- All themes share the same fog curve\n- silenthill: light/dark switch eases fog and sky over ~7s, no tile flash\n- silenthill: fixed fake cracks on FLOORCEILING half-slopes\n- silenthill: fixed ERROR on the tall half-slope in the dark world\n- Fixed streaky/washed-out HAZLIQUID lava\n- Fixed faded lower halves on castle lava and LIQUID_FALL\n- Fixed the visible kart collision box\n- No more bullet decals on boss_eye\n- Ending and Finale tiles fade in\n- Finale escape tiles no longer get the generic tint\n- Patron / bomb_chuck / stone trails are now particles\n- blackhole: whip sound replaced by wind, only audible nearby\n- Boss fling charge pitch rises like Source\n- Finale: grained plays at boss start with the right pitch\n- PIZZADOOM: Source pitch + rising pitch when it flies away\n- CONFLICT ENDING: flag pitch restored\n- Fixed BREAKABLE hit/break sounds\n- ELEVATOR: no more crush deaths at the elevator/platform edge\n- castle: half-step stairs next to a LADDER fixed"
+    },
+    {
+      "date": "更新于：10 月 28 日 上午 2:17",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "- Finale start position: After you win stage 4, the Finale round now starts at the spawn platform. It no longer starts at the stage 4 exit, far from spawn.\n- White airslides in Silent Hill's Otherworld: Airslides in the dark Silent Hill theme used to show up completely white. They now use their proper Otherworld material.\n- Sideways Kamikaze plane: The Kamikaze plane used to fly sideways. It now flies nose-first.\n- Offline testing for custom pixel stages (for stage creators): Put a stage in devmap format into the map's save file. The next round then generates only your test stage and shows [DEVMAP ENABLED]. Type !testrace in chat to start a race on your test stage."
+    },
+    {
+      "date": "更新于：10 月 22 日 上午 2:06",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Fixed item and bomb effect models sometimes staying behind.\nFixed buttons sometimes not disappearing after being pressed.\nFixed crystal items being usable forever.\nFixed PizzaBaker's pizza sometimes freezing in mid-air.\nFixed players getting stuck inside a moving lift after it hits them in the air. Stuck players are now put back on top of the lift.\nTower door and elevator timing now match the original. The elevator leaves about 8s later than before, so zombies have time to get into the tower after the door reopens.\nFixed the fall rescue during the low-gravity tower climb: a fall now costs 90 HP and teleports you back to your checkpoint.\nFixed HE grenades doing nothing to the boss. A hit now deals 2500 damage with a 30% stun chance.\nEndings\nFixed terrain vanishing on the ending victory screen. It now stays until the next round starts.\nFixed horizontal elevators going the wrong way. The button room in \"Batchest Time\" is reachable again, and elevator routes in 27 levels now match the original.\nRestored the original anti-stall: after 60s with no progress all zombies become invincible, and at 80s the humans are slain. Pressing a button, reaching the end or spawning the next level resets the timer.\nItems can only be used with E now.\nBeam event: the blade model now matches its damage area, it's twice as wide and tall, and its angle is fixed.\nZombie Gust's three sounds are back to the original volume (they were at 1/10).\nThe special \"NOOO\" sound now plays when a zombie hammer breaks the Storm Blade."
+    },
+    {
+      "date": "更新于：10 月 19 日 上午 2:14",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "- Reduced late-round lag: flat terrain tiles of the same shape now spawn in pairs, cutting terrain spawn calls by about 20%\n- Added terrain recycling: terrain from levels you have passed is reused by upcoming levels instead of being deleted and spawned again\n- Reworked fog: all themes now use linear fog (near and mid-range fog was almost invisible before), the first ~4 player widths stay clear, and fog end distances match the original CSS map\n- Made normal theme fog lighter to match the original look; castle fog is now white\n- Fixed Silent Hill sky not matching the fog: the sky is now flat gray / black in the fog color, so there are no level silhouettes or hard fog edges\n- Made the thick fog event denser in Silent Hill style (gray fog, full cover at ~1200 units, gray sky); it turns black during the Finale or dark Silent Hill\n- Fixed the ice theme being too dark (ice, trees and snowflakes are now unlit)\n- Fixed the castle skybox showing only 1/4 of the castle; all 6 parts now show at the original 3x size, and the black / single-color textures are fixed\n- Fixed the jungle skybox models being cut off by draw distance; vines and wood are visible again\n- Changed the campaign Finale to a black sky with black / red clouds; clouds now stay still until the boss fight starts, then spin up (same as the original)\n- Fixed dark red vertical streaks in the Finale clouds\n- Adjusted cloud size and fixed stretched textures on the underside of the clouds\n- Fixed items on the ground sitting too low; they now float 50 units higher, pickup range is unchanged, and the held pose is normal after pickup\n- Fixed the second Rift (teleport crystal) overlapping the first; both crystals now show in hand\n- Fixed Planet Crystal's two crystals stacking on the pistol after pickup\n- Fixed fire / water crystal effects scrolling in the wrong direction\n- Changed item particle effects to fade out naturally instead of vanishing instantly (same as the original)\n- Fixed a screen-filling gray square on the Storm Blade end burst and the lightning strike flash\n- Fixed square glows on hit effects for Captain Planet, Pizza Baker, Baguette, Puller and Stone\n- Changed all touch traps to box triggers that match their models and the original map (banana, bear trap, chatter curse, spikes, mimic, bomb, flinger, guster, trap floor)\n- Fixed the chatter curse trap not triggering for players standing on the ground\n- Fixed mimic (fake item) traps looking nothing like real items; they now copy the real item's size, angle, height and float, Planet Crystal fakes use the matching color, and fakes carry a red P250"
+    },
+    {
+      "date": "更新于：10 月 18 日 上午 4:15",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Restored the BillNye TV screen animation\nRestored the BillNye sound volume\nMade the held and dropped heal orb model smaller\nRaised unpicked item models above the ground\nFixed the bhop item staying active after its timer ran out\nItem and boss sounds now move with their source\nMade the song list board brighter\nFixed regular Silent Hill tiles showing cracks\nMade the ice theme brighter\nFixed level outlines showing through the Silent Hill fog in the distance\nFixed the wrong spawn position at the start of the Finale\nFixed the black sky showing when the Finale is voted in from Infinite mode\nFixed the RACE ending stopping when a spawn fails"
+    },
+    {
+      "date": "更新于：10 月 17 日 下午 1:17",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "re-upload"
+    },
+    {
+      "date": "更新于：10 月 17 日 下午 12:54",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Fixed Finale: after the pyramid top rose and every zombie died, the win sometimes didn’t count and the next round replayed Finale. It now moves on to the infinite stage.\nFixed infinite Finale: for a short time after the vote, the zombie teleport still pointed at a stage that had already been removed, so it didn’t connect to the Finale bridge and the ramp up to the boss tower.\nFixed the Finale music stopping once the boss died. It now keeps looping through the escape and the pyramid.\nAdded lightning strikes to Finale: large bolts now come down from the sky during thunder.\nRestored the original screen effect on the infinite Finale escape: a white flash plus a high-contrast filter, played together with the sound cue.\nFixed a large gray square showing up in the StormBlade explosion. The same problem in the lightning flash is fixed too.\nFixed the Finale kamikaze plane sometimes exploding in mid-air or right where it was, which could hurt nearby humans.\nFixed the Finale boss damaging players in noclip.\nFixed Captain Planet attacking zombies that are invincible in the spawn area. It now matches the original.\nFixed the heal orb sometimes staying stuck on the map when an ending started.\nFixed the entrance height on some stages (11 in total, including russianflag and HairyVagina), which could stop players from getting in.\nThe 10 spiders on the stage My Thighs no longer spawn on one spot. They’re now spread over the floor near the exit.\nAn active Bloodlust event now ends as soon as the RACE ending starts, so humans don’t keep losing health or have their health locked during the race.\nRACE ending: if one kart or one piece of debris fails to spawn, the round no longer gets stuck, and everyone else races as normal.\nLowered the human camera on karts by 16 units."
+    },
+    {
+      "date": "更新于：10 月 17 日 上午 5:26",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Reduced lag risk in high-load situations: Reduced lag under heavy load by limiting the number of falling blocks, with a spawn budget. Old-level cleanup, Finale terrain building, and some effects are processed in batches. Finale door setup is also queued ahead of time to reduce the burst of entity creation when the doors open.\nAdjusted the RACE blocks: Walls, decorations, breakable blocks, and lava were scaled up. The spawn safety area was expanded to match.\nFixed kart behavior: Karts can pass through each other and no longer collide with players, while retaining track collisions. The regular kart update interval was restored to the original setting.\nImproved boss movement: Limited consecutive low-altitude roaming and raised the target height for normal roaming.\nFixed ZE gameplay and HUD issues: Earth Crystal walls can now be destroyed by attacks. Heal Orb ammo restoration was corrected. Fixed the item pickup HUD and removed fake vote messages from the XML HUD.\nCorrected visual effects: Replaced several incorrectly used Tesla arcs with the original short flash effects.\nFixed an issue that allowed other players to use someone's items."
+    },
+    {
+      "date": "更新于：10 月 16 日 上午 3:12",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Fixed some discrepancies from the original map and improved the overall AESTHETICS"
+    },
+    {
+      "date": "更新于：10 月 15 日 上午 2:01",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Improved server stability\n\nFixed various gameplay bugs"
+    },
+    {
+      "date": "更新于：10 月 14 日 上午 4:23",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "remove chroe vpks"
+    },
+    {
+      "date": "更新于：10 月 14 日 上午 3:18",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Improved server stability during long-running sessions\n\nFixed various gameplay bugs"
+    },
+    {
+      "date": "更新于：10 月 13 日 上午 4:21",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Fixed several errors that could stop the game"
+    },
+    {
+      "date": "更新于：10 月 13 日 上午 1:44",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Refactored tile spawning and removal for smoother server performance\nFixed a various gameplay bugs\nImproved the visuals"
+    },
+    {
+      "date": "更新于：10 月 12 日 上午 2:24",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Adjusted gravity in low-gravity areas for a slower descent.\n\nImproved the emissive effects of certain liquids while preserving their original colors and flow speeds.\n\nAdjusted the edges of the blacklight effect around the starting information board.\n\nAdded collision filtering between karts.\n\nFixed an issue where models failed to spawn properly in the Finale stage.\n\nAdded zombie respawn control for the ending sequence.\n\nFixed generation issues with certain pixels."
+    },
+    {
+      "date": "更新于：10 月 11 日 上午 5:44",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Fix bugs"
+    },
+    {
+      "date": "更新于：10 月 11 日 上午 5:32",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Created ze_collective."
+    }
+  ]
+}
