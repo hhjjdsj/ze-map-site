@@ -162,11 +162,11 @@ const hotTags = Object.entries(tagCount)
     {updatedMaps.length > 0 && (
       <section>
         <div class="section-head">
-          <h2>最新更新</h2>
+          <h2>资料更新</h2><p class="section-note">玩家补充与本站整理，不是地图作者更新；作者改动见地图页「更新日志」</p>
           <a href="/updates/">查看全部 →</a>
         </div>
         <div class="list-rows">
-          {updatedMaps.map((it) => <MapListRow map={it.map} date={it.date} dateLabel="改动" />)}
+          {updatedMaps.map((it) => <MapListRow map={it.map} date={it.date} dateLabel="资料" />)}
         </div>
       </section>
     )}
@@ -207,7 +207,7 @@ const hotTags = Object.entries(tagCount)
       items={feed}
       pageSize={8}
       heading="最近改动"
-      lede="哪张图的哪一部分被改过：社区投稿逐条署名，本站整理的资料按 git 历史列出。改完要等下一次构建上线（通常几分钟）。"
+      lede="哪张图的哪一部分被改过：社区投稿逐条署名，本站整理的资料按 git 历史列出。改完要等下一次构建上线（通常几分钟）。作者自己的版本更新不在这里，在地图页「更新日志」。"
     />
   </div>
 
@@ -263,5 +263,6 @@ const hotTags = Object.entries(tagCount)
     .spotlight-card { min-height: 240px; }
     .spotlight-shade { background: linear-gradient(0deg, rgba(4,6,10,.96) 8%, rgba(4,6,10,.4) 72%); }
   }
+  .section-note { margin: -6px 0 14px; color: var(--muted, #7b8a9c); font-size: 12.5px; }
 </style>
 </BaseLayout>
