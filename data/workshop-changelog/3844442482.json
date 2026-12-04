@@ -1,0 +1,36 @@
+{
+  "workshopId": "3844442482",
+  "fetchedAt": "2026-12-04T13:53:53.847Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 27 日 下午 1:00",
+      "iso": null,
+      "author": "作者：VX",
+      "text": "Fixes\n- st5/st6: humans are no longer sent to the zombie room before they can enter the boss room.\n- Zombie items are back to the original set on each stage.\n- Players can no longer move during camera scenes.\n- Haste now gives the map's original speed boost.\n- Slowed zombies are knocked back more.\n- Items now play a sound when used.\n- Some boss attack effects are lighter\n- st4/st5: the fires burning in the skybox are no longer washed out by fog."
+    },
+    {
+      "date": "更新于：11 月 27 日 上午 2:11",
+      "iso": null,
+      "author": "作者：VX",
+      "text": "Fixes\n- Fixed explosion and laser lights staying on screen forever. They now turn off and follow the bosses as intended.\n- Fixed the far ship in the 3D skybox being completely black st 4 / st5\n- Fixed the night sky being rotated by 90 degrees\n- Restored the missing fog in the 3D skybox.\n- Fixed the labels above the admin difficulty buttons\n- Fixed slow effects not working on players holding slow weapons, crouching, walking or scoped.\n- Fixed Haste not stopping when you release the movement keys.\n- Fixed Haste sometimes dropping your speed to zero.\n\nChanges\n- moonlight is back to the original brightness and the screen colour grading / bloom has been removed.\n- On-screen texts stay 1.5 seconds longer and fade out more smoothly.\n- Haste is now limited to about 1.2x run speed."
+    },
+    {
+      "date": "更新于：11 月 26 日 上午 4:13",
+      "iso": null,
+      "author": "作者：VX",
+      "text": "update"
+    },
+    {
+      "date": "更新于：11 月 22 日 下午 2:04",
+      "iso": null,
+      "author": "作者：VX",
+      "text": "test"
+    },
+    {
+      "date": "更新于：11 月 22 日 下午 1:51",
+      "iso": null,
+      "author": "作者：VX",
+      "text": "Created ze_ffxii_mt_bur_omisace_v4c7."
+    }
+  ]
+}

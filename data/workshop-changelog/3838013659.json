@@ -1,0 +1,60 @@
+{
+  "workshopId": "3838013659",
+  "fetchedAt": "2026-12-04T13:53:54.752Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 3 日 上午 9:47",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "-add new cutscene on stage 4\n-add new extra item( music kit)\n- little reduced famfrit and dr.cid hp on stage 4\n- redesign lasers particle\n- add 1 more laser on the end( stage 3)\n- minor changes"
+    },
+    {
+      "date": "更新于：11 月 27 日 上午 7:16",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "- some changes"
+    },
+    {
+      "date": "更新于：11 月 20 日 上午 10:51",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "- fix infinity fire item lvl 3\n- fix bosses hp on stage 3 and 4\n- fix push/pull damage on stage 3\n- fix broken tp on stage 1"
+    },
+    {
+      "date": "更新于：11 月 15 日 上午 8:01",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "-Human spawn points have been moved a little\n-The timing of certain gates in the starting area has been changed\n-Added the ability to open gates instantly if zombies touch the door before humans do\n-Added fade effect when holy item explode\n-The crystal health was reduced from 5000 to 2000\n-Dr.Сid's health was slightly increased from 45 to 65 (per player)\n-A 1 second delay has been added before the meteors appear during Zalera's attack"
+    },
+    {
+      "date": "更新于：11 月 13 日 下午 1:46",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "- Rework guad beam on the stage 4\n- some lighting improved\n- Fixed some boss attack damage\n- Some small fixed"
+    },
+    {
+      "date": "更新于：11 月 12 日 下午 2:56",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "- fix heal and holy items\n- Now the cutscene in stage 4 has been removed (it will be reworked in the future)\n- Additional spawn points for ZM heal and human items have been added\n- Boss health has been slightly adjusted.\n- Improving the visibility of some particles\n- Some small changes"
+    },
+    {
+      "date": "更新于：11 月 12 日 上午 3:03",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "- small fixed"
+    },
+    {
+      "date": "更新于：11 月 11 日 下午 12:50",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "-minor changes"
+    },
+    {
+      "date": "更新于：11 月 11 日 上午 10:44",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "Created ze_FFXII_Ridorana_Cataract."
+    }
+  ]
+}

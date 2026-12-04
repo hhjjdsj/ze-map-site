@@ -1,0 +1,18 @@
+{
+  "workshopId": "3845922610",
+  "fetchedAt": "2026-12-04T13:53:49.371Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 3 日 上午 4:30",
+      "iso": null,
+      "author": "作者：➸JoKeRﻯ",
+      "text": "Thanks for the comments:\n- Fixed spawn red barrier texture overlap on the floor after lowering\n- Set default mp_roundtime to 20 minutes\n- Disabled respawn for both teams at the Elf House finale and added a 20s CT cleanup timer if zombies get inside (CTs are slain if zombies survive)"
+    },
+    {
+      "date": "更新于：11 月 25 日 下午 12:41",
+      "iso": null,
+      "author": "作者：➸JoKeRﻯ",
+      "text": "Created ze_craiova_christmas."
+    }
+  ]
+}
