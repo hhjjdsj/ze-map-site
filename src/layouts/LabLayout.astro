@@ -1,0 +1,64 @@
+---
+import '../styles/wiki.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: 'home' | 'library' | 'contribute';
+}
+
+const { title, description = 'ZE 百科：CS2 僵尸逃跑地图的中文资料库', active = 'home' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <title>{title}｜ZE 百科（设计原型）</title>
+  </head>
+  <body class="ze-wiki">
+    <header class="wk-header">
+      <div class="wk-shell wk-header-inner">
+        <a class="wk-brand" href="/lab/">
+          <span class="wk-mark">ZE</span>
+          <span>
+            <span class="wk-wordmark">ZE 百科</span>
+            <span class="wk-tagline">ZOMBIE ESCAPE KNOWLEDGE BASE</span>
+          </span>
+        </a>
+        <nav class="wk-nav">
+          <a href="/lab/" class:list={{ 'is-on': active === 'home' }}>首页</a>
+          <a href="/lab/library/" class:list={{ 'is-on': active === 'library' }}>地图库</a>
+          <a href="/tags/">分类</a>
+          <a href="/preview/">实体预览</a>
+          <a href="/updates/">最近更新</a>
+        </nav>
+        <div class="wk-header-tools">
+          <form class="wk-search" action="/search/" method="get" role="search">
+            <span class="wk-search-icon" aria-hidden="true">⌕</span>
+            <input name="q" type="search" placeholder="搜索地图、标签或作者" autocomplete="off" />
+          </form>
+          <a class="wk-header-link" href="/about/">关于</a>
+          <a class="wk-btn wk-btn-primary" href="/submit/edit/">参与编辑</a>
+        </div>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="wk-footer">
+      <div class="wk-shell wk-footer-inner">
+        <p class="wk-license">
+          本站内容由社区玩家共同维护，文字内容采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 许可；
+          地图与截图版权归原作者所有。页面最后更新以各条目「最后编辑」为准。
+        </p>
+        <p>
+          <a href="/about/">关于</a> · <a href="/thanks/">鸣谢</a> · <a href="/submit/edit/">投稿</a> · <a href="/search/">搜索</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
