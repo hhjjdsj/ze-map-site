@@ -19,7 +19,7 @@ const { title, description = 'ZE 百科：CS2 僵尸逃跑地图的中文资料�
     <meta name="robots" content="noindex" />
     <title>{title}｜ZE 百科（设计原型）</title>
   </head>
-  <body class="ze-wiki">
+  <body class="ze-wiki" data-pagefind-ignore>
     <header class="wk-header">
       <div class="wk-shell wk-header-inner">
         <a class="wk-brand" href="/lab/">
@@ -47,7 +47,9 @@ const { title, description = 'ZE 百科：CS2 僵尸逃跑地图的中文资料�
       </div>
     </header>
 
-    <slot />
+    <div data-pagefind-ignore>
+      <slot />
+    </div>
 
     <footer class="wk-footer">
       <div class="wk-shell wk-footer-inner">
