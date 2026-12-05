@@ -1,0 +1,36 @@
+{
+  "workshopId": "3843982890",
+  "fetchedAt": "2026-12-05T13:21:03.821Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 30 日 下午 10:50",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "General changes:\n- Added a 120s antidelay time limit to all kz triggers\n- Fixed several cubemap volumes\n- Fixed the red/green glow on zombie bomb models\n\n\"The Presence\" changes:\n- Adjusted respawn toggle timing\n- Fixed zm teleport loop after the zm hold\n- Adjusted nuke attack indicator brightness and color\n- Fixed zm platforms being enabled when boss fight starts\n\n\"The Ascent\" changes:\n- Fixed misplaced overhang textures\n\n\"The Origin\" changes:\n- Fixed missing player clip around the boss arena\n- Adjusted the brightness and bloom of the boss particle at the start of the fight\n- Fixed zombie attack indicators moving in only one direction\n- Adjusted the transparency of the beams for the yellow pillar, manta rays, and push/pull attacks\n- Adjusted the size, bloom, and brightness of the white beam attack\n- Removed unintended crusher safe spots along the edges of the arena (requested by m4dara)\n- Players stuck in the elevator after the boss fight will now get teleported up. It is still advised to NOT JUMP during the elevator ride!\n- Adjusted the bloom and brightness of all the laser beam particles after the boss fight\n- The zombie shortcut fence now breaks two seconds earlier (requested by m4dara)\n- The final platform now rises 15 seconds after boss death regardless if a player reaches the end (requested by m4dara)"
+    },
+    {
+      "date": "更新于：11 月 27 日 下午 2:57",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "- Increased boss hitbox health\n- Changed \"reset stage\" button in admin room to reset completed stages"
+    },
+    {
+      "date": "更新于：11 月 25 日 下午 10:56",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "- Disabled collisions on zombie bomb models\n- Fixed zombie bombs crushing players\n- Deleted extra output on lifeform boss push trigger\n- Added potential fix for zombies not getting teleported away when boss dies\n- Fixed zombie bridge not lowering after boss death\n- Fix several lights bleeding throughout the map\n- Remove max_health set by zombie shield item\n- Lowered end platform move speed from 625 -> 600\n- Fixed a misplaced overhang detail texture\n- Fixed missing fog\n- Readjusted light probe volumes at the end of \"The Flood\"\nSpecial thanks to 小夫 and 小学生 for reporting these issues!"
+    },
+    {
+      "date": "更新于：11 月 24 日 下午 9:44",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "- Attempted to fix the red and green glows on the zombie bomb items\n- Lowered all boss health by 15%\n- Fixed incorrect entity parenting on bomb item\n- Changed trigger_hurt damage types to account for game engine differences. All damage should now account for kevlar and deal the same damage as css.\n- Fixed broken modelscale on multiple dynamic props\n- Slightly adjusted the size of projectile hurt triggers to match their models and account for player size differences between cs2 and css\n- Fixed func_brush not being reset on \"The Presence\" stage when round ends\n- Fixed missing func_illusionary details from the original map\n- Fixed and adjusted sound events that were controllable by snd_musicvolume\n- Adjusted the value of several entity properties due to engine differences\n- Fixed two missing waterfall textures and removed broken ripple effects\n- Fixed z-fighting and missing overlays around the map (thanks vxlentine)\n- Adjusted map fog and brightness to better match css (thanks vxlentine)\n\nThe Ascent:\n- Fixed missing player clips that blocked off unintended shortcuts\n\nThe Presence: \n- Fixed explosion beam being enabled during the rotating blue beams attack\n\nThe Flood:\n- Disabled zombie items during the cipher boss\n- Lowered doorhug push trigger speed\n\nThe Origin:\n- Added workaround for players getting stuck in manta attack\n- Fixed push/pull attack not working\n- Adjusted transparency of yellow beams\n\n*Note: The boss health adjustment and the changes to damage types may be subject to further adjusting depending on how m4dara sees fit. Please continue to report issues in the comments."
+    },
+    {
+      "date": "更新于：11 月 21 日 下午 11:23",
+      "iso": null,
+      "author": "作者：Koen",
+      "text": "Created ze_lifeforms."
+    }
+  ]
+}
