@@ -102,7 +102,7 @@ const toc = [
         本条目由社区维护，可自由编辑；最后更新 {d.lastUpdated ?? '—'}。
       </p>
       <div class="wk-article-tabs">
-        <a class="is-on" href="#">条目</a>
+        <a class="is-on" href="#" target="_self">条目</a>
         <a href={`/edit/${entry.id}/`}>编辑</a>
         <a href="/updates/">最近改动</a>
         <a href={`/submit/edit/?map=${entry.id}`}>补一条资料</a>
@@ -113,7 +113,7 @@ const toc = [
       <nav class="wk-toc" aria-label="目录">
         <p class="wk-toc-title">目录</p>
         <ol>
-          {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+          {toc.map(([id, label]) => <li><a href={`#${id}`} target="_self">{label}</a></li>)}
         </ol>
       </nav>
 
@@ -123,7 +123,7 @@ const toc = [
           <p>{summaryText}</p>
           <p class="wk-note">
             原始资料：<a href={d.workshopUrl ?? '#'} target="_blank" rel="noopener">Steam 创意工坊</a>
-            {sources.length ? <> · <a href="#refs">参考资料</a></> : null}
+            {sources.length ? <> · <a href="#refs" target="_self">参考资料</a></> : null}
           </p>
           {Array.isArray(d.aliases) && d.aliases.length > 0 && (
             <p class="wk-note">其他叫法：{d.aliases.join('、')}</p>
