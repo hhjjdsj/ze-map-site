@@ -42,6 +42,8 @@ const PAGES = Math.max(1, Number(arg('--pages', '2')));
 const SORT = arg('--sort', 'updated');
 const ALL_PAGES = has('--all-pages');
 const ONLY_EXISTING = has('--only-existing');
+const ONLY_EMPTY = has('--only-empty');
+const DELAY = Math.max(400, Number(arg('--delay', '1200')));
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -97,15 +99,16 @@ async function fetchPage(id, page) {
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
       if (proxy) {
-        /* 本地调试走代理：Windows 上 curl 需要 --ssl-no-revoke 绕过代理证书吊销检查 */
-        return execFileSync('curl.exe', ['-sS', '--ssl-no-revoke', '--max-time', '60', '--proxy', proxy, '-A', UA, '-H', 'accept-language: zh-CN,zh;q=0.9,en;q=0.8', url], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+        /* 本地调试走代理：Windows 上 curl 需要 --ssl-no-revoke 绕过代理证书吊销检查；
+           --fail 让 429/5xx 直接失败，避免把限流页当成「没有改动」写进数据 */
+        return execFileSync('curl.exe', ['-sS', '--fail', '--compressed', '--ssl-no-revoke', '--max-time', '60', '--proxy', proxy, '-A', UA, '-H', 'accept-language: zh-CN,zh;q=0.9,en;q=0.8', url], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
       }
       const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.text();
     } catch (error) {
       lastError = error;
-      await sleep(800 * attempt);
+      await sleep(5000 * attempt);
     }
   }
   throw lastError;
@@ -178,7 +181,9 @@ for (const map of maps) {
   const previous = (() => {
     try { return fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : null; } catch { return null; }
   })();
-  if (ONLY_EXISTING && !(previous?.entries?.length > 0)) { skipped += 1; continue; }
+  if (ONLY_EMPTY) {
+    if (!(previous && Array.isArray(previous.entries) && previous.entries.length === 0)) { skipped += 1; continue; }
+  } else if (ONLY_EXISTING && !(previous?.entries?.length > 0)) { skipped += 1; continue; }
 
   try {
     const collected = [];
@@ -188,7 +193,7 @@ for (const map of maps) {
       const entries = parsePage(html);
       if (!entries.length) break;
       collected.push(...entries);
-      await sleep(350);
+      await sleep(DELAY);
     }
     const seen = new Set();
     let entries = collected.filter((entry) => {
@@ -217,7 +222,7 @@ for (const map of maps) {
     if (changed || !previous) fs.writeFileSync(outFile, JSON.stringify(next, null, 2) + '\n');
     done += 1;
     console.log(`${changed ? '更新' : '无变化'} ${map.slug} (${map.id}) ${entries.length} 条`);
-    await sleep(300);
+    await sleep(DELAY);
   } catch (error) {
     failed += 1;
     console.warn(`失败 ${map.slug} (${map.id})：${error instanceof Error ? error.message : error}`);
