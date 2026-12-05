@@ -108,6 +108,9 @@ async function fetchPage(id, page) {
       return await res.text();
     } catch (error) {
       lastError = error;
+      const message = error instanceof Error ? error.message : String(error);
+      /* 429 不要继续撞：立刻抛给上层，让整批任务停下 */
+      if (message.includes('429')) throw error;
       await sleep(5000 * attempt);
     }
   }
@@ -225,7 +228,12 @@ for (const map of maps) {
     await sleep(DELAY);
   } catch (error) {
     failed += 1;
-    console.warn(`失败 ${map.slug} (${map.id})：${error instanceof Error ? error.message : error}`);
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn(`失败 ${map.slug} (${map.id})：${message}`);
+    if (message.includes('429')) {
+      console.warn('Steam 返回 429，停止本次任务，避免整个 IP 被封更久。');
+      break;
+    }
   }
 }
 

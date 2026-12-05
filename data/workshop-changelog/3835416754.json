@@ -1,5 +1,24 @@
 {
   "workshopId": "3835416754",
-  "fetchedAt": "2026-12-03T06:13:54.149Z",
-  "entries": []
+  "fetchedAt": "2026-12-05T18:02:54.970Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 24 日 上午 10:39",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed deprecated API calls"
+    },
+    {
+      "date": "更新于：11 月 13 日 下午 8:34",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "radar fix"
+    },
+    {
+      "date": "更新于：11 月 7 日 上午 7:48",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_Rush_B_p."
+    }
+  ]
 }

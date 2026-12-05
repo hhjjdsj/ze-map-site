@@ -1,5 +1,36 @@
 {
   "workshopId": "3830911404",
-  "fetchedAt": "2026-12-03T06:13:48.102Z",
-  "entries": []
+  "fetchedAt": "2026-12-05T18:03:05.146Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 8 日 上午 6:47",
+      "iso": null,
+      "author": "作者：Mod_ExtrEmE",
+      "text": "Fixed a typo in one of the trigger teleports"
+    },
+    {
+      "date": "更新于：11 月 7 日 下午 10:54",
+      "iso": null,
+      "author": "作者：Mod_ExtrEmE",
+      "text": "Quick update before the last Halloween maptest:\n- More sfx sounds;\n- More lights (still not enough but well);\n- Fog radius slightly increased;\n- Entity I/O simplied.\n\nTextures still not updated!! But it's playable atleast :)"
+    },
+    {
+      "date": "更新于：11 月 3 日 上午 7:48",
+      "iso": null,
+      "author": "作者：Mod_ExtrEmE",
+      "text": "Entity cleanup; map size optimization."
+    },
+    {
+      "date": "更新于：11 月 1 日 上午 6:24",
+      "iso": null,
+      "author": "作者：Mod_ExtrEmE",
+      "text": "Fixed a problem where the addon used an older version of the map (oopsie)\nIt should properly load now!\n\nExpect a full texture rework next week"
+    },
+    {
+      "date": "更新于：10 月 31 日 上午 7:59",
+      "iso": null,
+      "author": "作者：Mod_ExtrEmE",
+      "text": "Created ze_one_haunted_night."
+    }
+  ]
 }

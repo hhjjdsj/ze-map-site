@@ -1,5 +1,54 @@
 {
   "workshopId": "3830969461",
-  "fetchedAt": "2026-12-03T06:13:47.077Z",
-  "entries": []
+  "fetchedAt": "2026-12-05T18:02:43.096Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 13 日 上午 1:01",
+      "iso": null,
+      "author": "作者：Vlad_Putin",
+      "text": "Version 0.6.0\n-Fixed major TP issue \n-Stopped snd_musicvolume console spam\n-Minor changes"
+    },
+    {
+      "date": "更新于：11 月 9 日 上午 10:01",
+      "iso": null,
+      "author": "作者：Vlad_Putin",
+      "text": "Version 0.5.0\n-Fixed music not being adjustable via snd_musicvolume\n-Fixed TP's not working properly \n-Fixed doors in certain areas not working as intended\n-Changed some timers in areas where zombies TP'd too quickly\n-Changes to small things"
+    },
+    {
+      "date": "更新于：11 月 8 日 上午 7:34",
+      "iso": null,
+      "author": "作者：Vlad_Putin",
+      "text": "say Version 0.4.1\n-script hotfix"
+    },
+    {
+      "date": "更新于：11 月 8 日 上午 6:23",
+      "iso": null,
+      "author": "作者：Vlad_Putin",
+      "text": "Version 0.4.0 hotfix\n\n-Minor issue fix with doors not opening correctly\n-Big reduction in file size by removing unsused files\n-Testing script function"
+    },
+    {
+      "date": "更新于：11 月 7 日 下午 4:30",
+      "iso": null,
+      "author": "作者：Vlad_Putin",
+      "text": "Version 0.3.0\n\n-Fixed major issues with non-functioning TP's\n-Added doors sounds\n-Completed music addition\n-Changed timings and  added new chat messages \n-Added radar\n-Many minor fixes"
+    },
+    {
+      "date": "更新于：11 月 5 日 下午 2:50",
+      "iso": null,
+      "author": "作者：Vlad_Putin",
+      "text": "Version 0.2.0 Alpha build\n-Fixed crash issue\n-Added title screen on intro\n-Many minor changes"
+    },
+    {
+      "date": "更新于：10 月 31 日 下午 3:01",
+      "iso": null,
+      "author": "作者：Vlad_Putin",
+      "text": "Crash fix attempt"
+    },
+    {
+      "date": "更新于：10 月 31 日 上午 9:15",
+      "iso": null,
+      "author": "作者：Vlad_Putin",
+      "text": "Created ze_obj_spooky."
+    }
+  ]
 }

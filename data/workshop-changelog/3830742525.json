@@ -1,5 +1,48 @@
 {
   "workshopId": "3830742525",
-  "fetchedAt": "2026-12-03T06:13:45.607Z",
-  "entries": []
+  "fetchedAt": "2026-12-05T18:02:37.605Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 8 日 上午 11:10",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Removed blood particle for smilers doors"
+    },
+    {
+      "date": "更新于：11 月 8 日 上午 10:39",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Several bug fixes"
+    },
+    {
+      "date": "更新于：11 月 6 日 下午 10:38",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "supersecret changes"
+    },
+    {
+      "date": "更新于：11 月 4 日 下午 4:27",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "OVERHAUL UPDATE\n\n- Almost every traps do not instantly kill anymore\n\n- Stage 1 shortened / Breaker switch activation requirement lowered to 15 during the Backrooms part\n- A Tormacoy Entity can now spawn into players randomly\n- Flashlights do not freeze ZMs anymore but set their speed to 0.05\n- Flashlights now automatically turn off after a total of 30 seconds of usage. These can be turned on again after a 8 seconds cooldown.\n- ZM speed buff in the backrooms was removed\n\n- Stage 2 doors unlock time shortened from 35 to 25 seconds without keys. Entity do not instantly kill humans anymore and zombies are teleported back to the room entrance when the entity passes by.\n- Fixed bug where items couldn't spawn from the lootboxes\n\n- Stage 3 lasers deals 36 damage instead of instakill\n- Optimized scenery to decrease lags casued by \"environmental\" movelinear\n- SUVs can't be destroyed early anymore"
+    },
+    {
+      "date": "更新于：10 月 31 日 上午 10:26",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "..."
+    },
+    {
+      "date": "更新于：10 月 31 日 上午 4:21",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "hotfix"
+    },
+    {
+      "date": "更新于：10 月 31 日 上午 3:13",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Created ze_OBG_TORMACOY'S_MANSION_v666_ES_q."
+    }
+  ]
 }

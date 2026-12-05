@@ -1,5 +1,30 @@
 {
   "workshopId": "3836139164",
-  "fetchedAt": "2026-12-03T06:13:41.520Z",
-  "entries": []
+  "fetchedAt": "2026-12-05T18:02:32.024Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 26 日 上午 8:49",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- zombie item Particle fix (.js fix)\n- light fix\n- material fix"
+    },
+    {
+      "date": "更新于：11 月 24 日 上午 4:22",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- light fix\n- admin room fix\n- doro fix\n- prop fix"
+    },
+    {
+      "date": "更新于：11 月 10 日 上午 4:19",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- Add fog\n- Add prop\n- Changed the door-break mechanic at the starting point.\n- Changed the functionality so that it can be used when any weapon is equipped, rather than being restricted to instances where only a handgun is held (for the human side)\n- No version change (not an error)"
+    },
+    {
+      "date": "更新于：11 月 8 日 上午 7:00",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "Created ze_last_sanctuary."
+    }
+  ]
 }

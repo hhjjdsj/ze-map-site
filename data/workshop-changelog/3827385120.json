@@ -1,5 +1,42 @@
 {
   "workshopId": "3827385120",
-  "fetchedAt": "2026-12-03T06:13:49.557Z",
-  "entries": []
+  "fetchedAt": "2026-12-05T18:03:18.296Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 2 日 上午 10:09",
+      "iso": null,
+      "author": "作者：Ax7ro",
+      "text": "Crushing walls now start moving 10 seconds earlier\nIncreased the speed of the crushing walls from 20 to 50\nAdded trigger_push to the crushing walls to prevent players from getting stuck on them"
+    },
+    {
+      "date": "更新于：10 月 27 日 上午 8:09",
+      "iso": null,
+      "author": "作者：Ax7ro",
+      "text": "removed some unnecessary files"
+    },
+    {
+      "date": "更新于：10 月 27 日 上午 2:18",
+      "iso": null,
+      "author": "作者：Ax7ro",
+      "text": "Better Loading Screens"
+    },
+    {
+      "date": "更新于：10 月 26 日 下午 1:33",
+      "iso": null,
+      "author": "作者：Ax7ro",
+      "text": "voxelsize 32 -> 16\nfixed soundevents"
+    },
+    {
+      "date": "更新于：10 月 25 日 下午 4:56",
+      "iso": null,
+      "author": "作者：Ax7ro",
+      "text": "fixed:\n- snd_musicvolume\n- floating props"
+    },
+    {
+      "date": "更新于：10 月 25 日 下午 4:20",
+      "iso": null,
+      "author": "作者：Ax7ro",
+      "text": "Created ze_perplexity."
+    }
+  ]
 }
