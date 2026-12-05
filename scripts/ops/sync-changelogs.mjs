@@ -6,13 +6,15 @@
  *   node scripts/ops/sync-changelogs.mjs --slug ze_devil_may_cry --force
  *   node scripts/ops/sync-changelogs.mjs --limit 200 --max-age-days 7
  *   node scripts/ops/sync-changelogs.mjs --limit 200 --sort slug
+ *   node scripts/ops/sync-changelogs.mjs --only-existing --all-pages --force
  *
  * 设计：
  *   - 只读公开页面，带上正常 UA；请求间 sleep，避免被 Steam 限流；
  *   - 已经有数据且 fetchedAt 在 max-age-days 内的地图默认跳过（增量刷新）；
  *   - 地图清单来自 data/workshop/*.json（覆盖全站），research 补漏，不依赖生成后的 MDX；
  *   - 默认按工坊 timeUpdated 倒序，先补最近有动作的图；--sort slug 可回到按名字处理；
- *   - 抓 2 页（约 20 条），足够页面展示；更早的更新保留在 Steam 原页面。
+ *   - 默认抓 2 页（约 20 条）；--all-pages 会一直翻到空页，用于补全历史；
+ *   - 新结果会与旧记录合并，抓取异常返回空页时不会清空已有历史。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,6 +40,8 @@ const SLUG = arg('--slug');
 const FORCE = has('--force');
 const PAGES = Math.max(1, Number(arg('--pages', '2')));
 const SORT = arg('--sort', 'updated');
+const ALL_PAGES = has('--all-pages');
+const ONLY_EXISTING = has('--only-existing');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -171,10 +175,15 @@ for (const map of maps) {
   if (LIMIT && done >= LIMIT) break;
   const outFile = path.join(OUT_DIR, `${map.id}.json`);
   if (fresh(outFile)) { skipped += 1; continue; }
+  const previous = (() => {
+    try { return fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : null; } catch { return null; }
+  })();
+  if (ONLY_EXISTING && !(previous?.entries?.length > 0)) { skipped += 1; continue; }
 
   try {
     const collected = [];
-    for (let page = 1; page <= PAGES; page += 1) {
+    const maxPages = ALL_PAGES ? 50 : PAGES;
+    for (let page = 1; page <= maxPages; page += 1) {
       const html = await fetchPage(map.id, page);
       const entries = parsePage(html);
       if (!entries.length) break;
@@ -182,14 +191,27 @@ for (const map of maps) {
       await sleep(350);
     }
     const seen = new Set();
-    const entries = collected.filter((entry) => {
+    let entries = collected.filter((entry) => {
       const key = `${entry.date}|${entry.text.slice(0, 40)}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     }).sort((a, b) => String(b.iso).localeCompare(String(a.iso)));
 
-    const previous = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : null;
+    /* 抓取到 0 条时不要用空结果覆盖已有历史（Steam 偶尔返回空页/限流） */
+    const previousEntries = Array.isArray(previous?.entries) ? previous.entries : [];
+    if (!entries.length && previousEntries.length) {
+      entries = previousEntries;
+    } else if (entries.length) {
+      /* 分页有限时，把这次没翻到的旧记录接在后面，避免历史被截断 */
+      const keys = new Set(entries.map((entry) => `${entry.date}|${entry.text.slice(0, 40)}`));
+      for (const old of previousEntries) {
+        const key = `${old.date}|${old.text.slice(0, 40)}`;
+        if (!keys.has(key)) { keys.add(key); entries.push(old); }
+      }
+      entries.sort((a, b) => String(b.iso).localeCompare(String(a.iso)));
+    }
+
     const next = { workshopId: map.id, fetchedAt: new Date().toISOString(), entries };
     const changed = JSON.stringify(previous?.entries ?? []) !== JSON.stringify(entries);
     if (changed || !previous) fs.writeFileSync(outFile, JSON.stringify(next, null, 2) + '\n');

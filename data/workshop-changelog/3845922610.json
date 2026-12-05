@@ -1,7 +1,13 @@
 {
   "workshopId": "3845922610",
-  "fetchedAt": "2026-12-04T13:53:49.371Z",
+  "fetchedAt": "2026-12-05T17:26:04.868Z",
   "entries": [
+    {
+      "date": "更新于：12 月 5 日 上午 6:36",
+      "iso": null,
+      "author": "作者：➸JoKeRﻯ",
+      "text": "- Removed mp_drop_knife_enable config change (caused server issues)\n- Added hammeruniqueid to zombie knives and Golden Key for EntWatch support\n- Elf House final relay now disables ZR respawn (zr_toggle_respawn -> Disable)"
+    },
     {
       "date": "更新于：12 月 3 日 上午 4:30",
       "iso": null,
