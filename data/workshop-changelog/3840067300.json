@@ -1,0 +1,18 @@
+{
+  "workshopId": "3840067300",
+  "fetchedAt": "2026-12-05T13:21:02.796Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 16 日 下午 4:25",
+      "iso": null,
+      "author": "作者：ベバンダ…アナ、ゥの極み",
+      "text": "Update: closer to the CS:GO original\n* Black walls at the teleport areas, and other surfaces black as in the original\n* Screening-room slideshow fixed (one picture per panel)\n* Stage spotlight beams\n* Missing decals restored (manholes, graffiti)\n* Original textures restored (blue door, yellow parking lines)\n* Foliage shadows\n* New loading screens"
+    },
+    {
+      "date": "更新于：11 月 14 日 下午 8:44",
+      "iso": null,
+      "author": "作者：ベバンダ…アナ、ゥの極み",
+      "text": "Created ze_homo_party."
+    }
+  ]
+}
