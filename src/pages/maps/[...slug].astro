@@ -1,7 +1,7 @@
 ---
 import { getMaps, getMap } from '../../lib/maps';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import NewMapDetail from '../../components/NewMapDetail.astro';
+import WikiMapArticle from '../../components/WikiMapArticle.astro';
 
 export async function getStaticPaths() {
   const maps = await getMaps();
@@ -23,5 +23,5 @@ const { title, titleEn, cover } = entry.data;
   image={cover}
   preloadImage={cover}
 >
-  <NewMapDetail entry={entry} />
+  <WikiMapArticle entry={entry} />
 </BaseLayout>

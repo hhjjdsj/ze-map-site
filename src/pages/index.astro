@@ -1,268 +1,128 @@
 ---
-import { getMaps } from '../lib/maps';
-import { getNewMaps, getUpdatedMaps, getHotMaps } from '../lib/map-dates';
-import { getUpdateFeed } from '../lib/update-feed';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MapCard from '../components/MapCard.astro';
-import MapListRow from '../components/MapListRow.astro';
-import ListExpiry from '../components/ListExpiry.astro';
-import UpdateFeed from '../components/UpdateFeed.astro';
+import { getMaps } from '../lib/maps';
+import { getNewMaps, getUpdatedMaps } from '../lib/map-dates';
 
 const maps = await getMaps();
-/* 最近改动：全量拿回来，组件只渲染前 8 条，剩下的靠「加载更多」按需拉 */
-const feed = await getUpdateFeed();
+const updated = (await getUpdatedMaps()).slice(0, 8);
+const added = (await getNewMaps()).slice(0, 6);
+const spotlight = maps.find((m) => m.data.spotlight) ?? maps.find((m) => m.data.featured) ?? maps[0];
 
-const featured = maps.filter((m) => m.data.featured && !m.data.spotlight);
-const spotlight = maps.find((m) => m.data.spotlight) ?? null;
+const tagCounts = new Map<string, number>();
+for (const map of maps) for (const tag of map.data.tags ?? []) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 16);
+const totalEntities = maps.reduce((sum, m) => sum + (Number(m.data.entityCount) || 0), 0);
 
-const totalEntities = maps.reduce((a, m) => a + (m.data.entityCount ?? 0), 0);
-const previewable = maps.filter((m) => m.data.entitySlug).length;
-
-/*
- * 三个版块各取前 6 条做预览，完整名单在各自的标签页里（/new/、/updates/、/hot/）。
- * 注意「新增地图」和「最新更新」是两件事：
- *   新增地图 —— 工坊最近 30 天**发布**的图
- *   最新更新 —— 本站**资料**最近 30 天被改过的图（来自 git 提交）
- * 改动前这里只有一个「最新更新」，用的还是工坊的 lastUpdated（工坊更新），名不副实。
- */
-const HOME_ROWS = 6;
-const newMaps = (await getNewMaps()).slice(0, HOME_ROWS);
-const updatedMaps = (await getUpdatedMaps()).slice(0, HOME_ROWS);
-const popular = await getHotMaps(HOME_ROWS);
-
-// 热门标签统计
-const tagCount: Record<string, number> = {};
-for (const m of maps) {
-  for (const t of m.data.tags) {
-    tagCount[t] = (tagCount[t] ?? 0) + 1;
-  }
-}
-const hotTags = Object.entries(tagCount)
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 12);
+const authorName = spotlight?.data.author ?? spotlight?.data.uploader ?? '未知';
+const spotlightSummary = String(spotlight?.data.summary ?? '').replace(/\*\*/g, '').replace(/\n+/g, ' ').trim()
+  || `作者 ${authorName}${spotlight?.data.stages ? `，共 ${spotlight.data.stages} 关` : ''}；收录背景故事、关卡流程、神器与皮肤、攻略和作者更新。`;
 ---
 
-<BaseLayout preloadImage="/images/hero-bg.webp">
-  <section class="hero hero-bg">
-    <div class="hero-bg-layer"></div>
-    <div class="hero-bg-overlay"></div>
-    <div class="container hero-content">
-      <div class="hero-badge">Community · Zombie Escape</div>
-      <h1 class="hero-title">
-        <span class="gradient-text">ZE 地图</span>资料站
-      </h1>
-      <p class="hero-sub">
-        僵尸逃跑地图中文资料库 · 背景故事 · 通关流程 · 神器攻略
-      </p>
-      <div class="hero-stats">
-        <div class="stat">
-          <strong data-count={maps.length}>{maps.length}</strong>
-          <span>地图收录</span>
-        </div>
-        <div class="stat">
-          <strong data-count={totalEntities}>{totalEntities.toLocaleString('en-US')}</strong>
-          <span>实体点位</span>
-        </div>
-        <div class="stat">
-          <strong data-count={hotTags.length}>{hotTags.length}</strong>
-          <span>热门标签</span>
-        </div>
-      </div>
-    </div>
-    {/* 本页内跳转：target="_self" 覆盖 <base target="_blank">，否则会新开一个同样的首页 */}
-    <a href="#featured" class="hero-scroll" target="_self">向下滚动 ↓</a>
-  </section>
-
+<BaseLayout
+  title="ZE 百科｜CS2 僵尸逃跑地图资料库"
+  description={`ZE 百科收录 ${maps.length} 张 CS2 僵尸逃跑地图的条目：背景故事、关卡流程、神器与皮肤、作者更新和社区攻略。`}
+>
   <div class="container">
-    <section id="entity-preview">
-      <div class="section-head">
-        <h2>实体预览</h2>
-        <a href="/preview/">打开预览工具 →</a>
-      </div>
-      <a class="entity-cta" href="/preview/" target="_blank" rel="noopener" title="在新标签页打开实体预览">
-        <span class="ec-t">🧊 3D / 平面双视图查看地图实体（含真实碰撞地形）</span>
-        <span class="ec-d">
-          收录 {previewable} 张 CS2 地图的实体数据：传送门、可破坏物、机关、危险区、路径点与关卡分层，
-          支持按高度着色、剖切、关卡过滤与单点详情（属性 / 触发连线）；3D 视图可叠加从创意工坊地图包解析出的
-          <b>真实碰撞地形</b>，看清地图的墙与地面。
-        </span>
-        <span class="ec-go">进入实体预览 ↗</span>
-      </a>
-    </section>
-
-
-    {spotlight && (
-      <section class="spotlight" id="spotlight">
-        <div class="section-head">
-          <h2>优秀地图</h2>
-          <a href={`/maps/${spotlight.id}/`}>查看地图 →</a>
-        </div>
-        <div class="spotlight-card">
-          {spotlight.data.cover && <img class="spotlight-cover" src={spotlight.data.cover} alt="" loading="eager" />}
-          <div class="spotlight-shade"></div>
-          <div class="spotlight-body">
-            <span class="spotlight-badge">推荐 · 新图</span>
-            <h3>{spotlight.data.title}</h3>
-            <p class="spotlight-sub">{spotlight.data.titleEn}</p>
-            <div class="spotlight-tags">
-              {(spotlight.data.tags ?? []).slice(0, 5).map((tag) => <span>{tag}</span>)}
-            </div>
-            <div class="spotlight-actions">
-              <a class="spotlight-cta" href={`/maps/${spotlight.id}/`}>查看地图 →</a>
-              <a class="spotlight-guide" href={`/maps/${spotlight.id}/#guide`}>直接看攻略</a>
-            </div>
+    <section class="wk-portal">
+      <div class="wk-portal-grid">
+        <div>
+          <p class="wk-eyebrow">社区维护 · 非官方资料库</p>
+          <h1 class="wk-title-xl">CS2 僵尸逃跑的<br /><em>中文地图百科</em></h1>
+          <p class="wk-lead">
+            收录 <b>{maps.length}</b> 张 ZE 地图的条目：背景故事、关卡流程、神器与皮肤、作者更新与玩家攻略。
+            内容由社区逐条校对，每个条目都能追溯到最后一次编辑。
+          </p>
+          <form class="wk-search-big" action="/search/" method="get" role="search">
+            <input name="q" type="search" placeholder="输入地图名、内部名或标签，例如 ze_devil_may_cry" />
+            <button type="submit">搜索条目</button>
+          </form>
+          <p class="wk-search-hint">支持中文名、英文名、地图代码与别名；回车直接进入搜索结果。</p>
+          <div class="wk-stats-inline">
+            <div><b>{maps.length.toLocaleString('en-US')}</b><span>地图条目</span></div>
+            <div><b>{totalEntities.toLocaleString('en-US')}</b><span>实体点位</span></div>
+            <div><b>{tags.length}</b><span>热门分类</span></div>
           </div>
         </div>
-      </section>
-    )}
 
-    {featured.length > 0 && (
-      <section id="featured">
-        <div class="section-head">
-          <h2>精选地图</h2>
-          <a href="/maps/">查看全部 →</a>
-        </div>
-        <div class="map-grid">
-          {featured.map((map) => <MapCard map={map} />)}
-        </div>
-      </section>
-    )}
-
-    {hotTags.length > 0 && (
-      <section>
-        <div class="section-head">
-          <h2>热门标签</h2>
-          <a href="/tags/">全部标签 →</a>
-        </div>
-        {/* data-pagefind-ignore：这一排是标签名清单，忽略后搜某张图不会被首页截胡
-            （精选地图那排卡片由 MapCard 自己忽略）。 */}
-        <div class="hot-tags" data-pagefind-ignore>
-          {hotTags.map(([tag, count]) => (
-            <a class="hot-tag" href={`/tags/${tag}/`}>
-              <span class="hot-tag-name">{tag}</span>
-              <span class="hot-tag-count">{count}</span>
+        {spotlight && (
+          <aside class="wk-portal-aside">
+            <h2 class="wk-aside-title">精选条目</h2>
+            <a class="wk-feature" href={`/maps/${spotlight.id}/`}>
+              {spotlight.data.cover && <img src={spotlight.data.cover} alt={spotlight.data.title} />}
+              <h3>{spotlight.data.title}</h3>
+              <p>{spotlightSummary.length > 130 ? `${spotlightSummary.slice(0, 130)}…` : spotlightSummary}</p>
+              <span class="wk-feature-meta">最近更新 {spotlight.data.lastUpdated ?? '—'} · 社区维护</span>
             </a>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {newMaps.length > 0 && (
-      <section>
-        <div class="section-head">
-          <h2>新增地图</h2>
-          <a href="/new/">查看全部 →</a>
-        </div>
-        <div class="list-rows">
-          {newMaps.map((it) => <MapListRow map={it.map} date={it.date} dateLabel="发布" />)}
-        </div>
-      </section>
-    )}
-
-    {updatedMaps.length > 0 && (
-      <section>
-        <div class="section-head">
-          <h2>资料更新</h2><p class="section-note">玩家补充与本站整理，不是地图作者更新；作者改动见地图页「更新日志」</p>
-          <a href="/updates/">查看全部 →</a>
-        </div>
-        <div class="list-rows">
-          {updatedMaps.map((it) => <MapListRow map={it.map} date={it.date} dateLabel="资料" />)}
-        </div>
-      </section>
-    )}
-
-    {popular.length > 0 && (
-      <section>
-        <div class="section-head">
-          <h2>工坊热门</h2>
-          <a href="/hot/">查看全部 →</a>
-        </div>
-        <div class="list-rows">
-          {
-            popular.map((m, i) => (
-              <MapListRow
-                map={m}
-                rank={i + 1}
-                note={`订阅 ${(m.data.workshopSubs ?? 0).toLocaleString('en-US')}`}
-              />
-            ))
-          }
-        </div>
-      </section>
-    )}
-
-    {maps.length === 0 && (
-      <div class="empty-state">
-        <p>还没有地图。去 <code>src/content/maps/</code> 里添加第一张吧。</p>
+          </aside>
+        )}
       </div>
-    )}
+    </section>
 
-    {/*
-      最近改动（逐条）：哪张图的哪一部分被改过 —— 玩家修订来自 data/content 的 history，
-      本站整理的资料来自 git 历史（见 src/lib/update-feed.ts）。
-      放最后一块（页脚之上）：它是「流水账」，来看地图的人不必先翻过它。
-      「加载更多」按需拉 /updates/feed.json，不占首屏体积。
-    */}
-    <UpdateFeed
-      items={feed}
-      pageSize={8}
-      heading="最近改动"
-      lede="哪张图的哪一部分被改过：社区投稿逐条署名，本站整理的资料按 git 历史列出。改完要等下一次构建上线（通常几分钟）。作者自己的版本更新不在这里，在地图页「更新日志」。"
-    />
+    <section class="wk-section">
+      <div class="wk-columns">
+        <div>
+          <div class="wk-section-head">
+            <h2>最近更新的条目</h2>
+            <a href="/updates/">查看全部 →</a>
+          </div>
+          <ul class="wk-list">
+            {updated.map(({ map, date }) => (
+              <li>
+                <div>
+                  <a href={`/maps/${map.id}/`}>{map.data.title}</a>
+                  <small>{map.data.titleEn} · {map.data.difficulty}</small>
+                </div>
+                <span class="wk-list-meta">{date}</span>
+              </li>
+            ))}
+          </ul>
+
+          {added.length > 0 && (
+            <>
+              <div class="wk-section-head" style="margin-top:32px">
+                <h2>新增条目</h2>
+                <a href="/new/">查看全部 →</a>
+              </div>
+              <ul class="wk-list">
+                {added.map(({ map, date }) => (
+                  <li>
+                    <div>
+                      <a href={`/maps/${map.id}/`}>{map.data.title}</a>
+                      <small>{map.data.titleEn} · 工坊发布</small>
+                    </div>
+                    <span class="wk-list-meta">{date}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+        <div>
+          <div class="wk-section-head">
+            <h2>按分类浏览</h2>
+            <a href="/tags/">全部分类 →</a>
+          </div>
+          <div class="wk-tag-cloud">
+            {tags.map(([tag, count]) => (
+              <a class="wk-tag" href={`/tags/${tag}/`}>{tag}<b>{count}</b></a>
+            ))}
+          </div>
+          <div class="wk-section-head" style="margin-top:32px">
+            <h2>编辑与校对</h2>
+          </div>
+          <p class="wk-lead" style="font-size:13.5px;margin-top:12px">
+            每个条目页都有「编辑」入口：匿名可以补单项，登录可以改整页；所有改动进入审核队列，通过后才会写回条目。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wk-contrib">
+      <div>
+        <h2>缺的那一块，可能正好是你知道的</h2>
+        <p>神器冷却、BOSS 阶段、作者改动、社区叫法——补一条，下一个人就少踩一次坑。不需要注册也能提交单项补充。</p>
+      </div>
+      <a class="wk-btn wk-btn-primary" href="/submit/edit/">参与编辑</a>
+    </section>
   </div>
-
-  <script>
-    // 数字滚动动画
-    function animateCount(el: HTMLElement, target: number, duration = 1200) {
-      const start = performance.now();
-      function tick(now: number) {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased).toLocaleString('en-US');
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    const counters = document.querySelectorAll('[data-count]');
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            const target = Number(el.dataset.count ?? 0);
-            animateCount(el, target);
-            io.unobserve(el);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-    counters.forEach((el) => io.observe(el));
-  </script>
-
-  {/* 主页也要按访问者本机时间再筛一次：否则站点两个月没重新部署的话，
-      主页还挂着已经过期的条目，而 /new/ 页早已空了。 */}
-  <ListExpiry />
-
-<style>
-  .spotlight { margin: 8px 0 34px; }
-  .spotlight-card { position: relative; display: block; border-radius: 18px; overflow: hidden; border: 1px solid #232c38; min-height: 320px; text-decoration: none; color: #fff; }
-  .spotlight-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .spotlight-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,6,10,.94) 0%, rgba(4,6,10,.62) 46%, rgba(4,6,10,.18) 100%), linear-gradient(0deg, rgba(4,6,10,.9), transparent 62%); }
-  .spotlight-body { position: relative; z-index: 2; padding: clamp(20px, 3vw, 36px); max-width: 620px; }
-  .spotlight-badge { display: inline-block; font-size: 11px; letter-spacing: .1em; padding: 3px 10px; border-radius: 999px; background: linear-gradient(135deg,#e5484d,#ff7a59); color: #fff; }
-  .spotlight-body h3 { margin: 12px 0 2px; font-size: clamp(24px, 3.4vw, 40px); line-height: 1.15; color: #fff; }
-  .spotlight-sub { margin: 0 0 12px; color: rgba(255,255,255,.62); font-family: ui-monospace, monospace; font-size: 12px; }
-  .spotlight-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
-  .spotlight-tags span { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); color: rgba(255,255,255,.8); }
-  .spotlight-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .spotlight-cta { font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 9px; background: #fff; color: #14161a; }
-  .spotlight-guide { font-size: 12.5px; color: rgba(255,255,255,.78); border-bottom: 1px solid rgba(255,255,255,.32); }
-  @media (max-width: 640px) {
-    .spotlight-card { min-height: 240px; }
-    .spotlight-shade { background: linear-gradient(0deg, rgba(4,6,10,.96) 8%, rgba(4,6,10,.4) 72%); }
-  }
-  .section-note { margin: -6px 0 14px; color: var(--muted, #7b8a9c); font-size: 12.5px; }
-</style>
 </BaseLayout>

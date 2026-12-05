@@ -1,0 +1,336 @@
+---
+import { galleryFor } from '../lib/gallery';
+import VideoEmbed from './VideoEmbed.astro';
+import { getMaps } from '../lib/maps';
+import { docToHtml, textToDoc, markdownToHtml } from '../../shared/doc-render.mjs';
+import { parseResearchBody } from '../../shared/research-body.mjs';
+import { changelogFor } from '../lib/changelog';
+import { VIDEO_CATEGORIES, videoKindOf, videoCategoryLabel } from '../../shared/videos.mjs';
+
+interface Props {
+  entry: { id: string; body?: string; data: Record<string, any> };
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const gallery = galleryFor(entry.id);
+const hero = d.cover ?? gallery[0]?.localSrc ?? gallery[0]?.src ?? null;
+const galleryImages = gallery.filter((image) => (image.localSrc ?? image.src) !== hero);
+const research = parseResearchBody(entry.body);
+const playerBlocks = Array.isArray(d.playerContent?.blocks) ? d.playerContent.blocks : [];
+const blockOf = (type: string) => playerBlocks.find((block: any) => block.type === type);
+const renderedBlock = (type: string, fallback: string) => {
+  const block = blockOf(type);
+  return block ? docToHtml(block.doc, gallery) : docToHtml(textToDoc(fallback), gallery);
+};
+
+const guideCleared = d.playerContent?.guideCleared === true;
+const playerGuideBlocks = playerBlocks.filter((block: any) => block.type === 'guideItem');
+const guideLinks = guideCleared
+  ? []
+  : playerGuideBlocks.length
+    ? playerGuideBlocks.map((block: any, index: number) => ({ id: `guide-${index}`, title: String(block.title ?? '') }))
+    : research.guides.map((section: any, index: number) => ({ id: `guide-${index}`, title: String(section.title ?? '') }));
+
+const playerStages = Array.isArray(d.playerContent?.stageRows) ? d.playerContent.stageRows : null;
+const playerStageDocs = Array.isArray(d.playerContent?.stageDocs) ? d.playerContent.stageDocs : null;
+const displayStageRows = playerStages ?? research.stageRows;
+const stageBodyOf = (row: string[]): string => {
+  if (!Array.isArray(row)) return '';
+  if (row.length <= 3) return row[2] ?? '';
+  const labels = ['目标', '关键路线', '神器 / 道具', '团灭点 / 备注'];
+  return row.slice(2).map((value, index) => {
+    const text = String(value ?? '').trim();
+    return text ? `${labels[index] ?? '内容'}：${text}` : '';
+  }).filter(Boolean).join('\n\n');
+};
+const stageEntries = displayStageRows.length > 1
+  ? displayStageRows.slice(1).map((row: string[], index: number) => ({
+      num: row[0] ?? '',
+      name: row[1] ?? '',
+      body: stageBodyOf(row),
+      doc: playerStages && playerStageDocs ? playerStageDocs[index + 1] : null,
+    })).filter((stage) => stage.num || stage.name || stage.body || stage.doc)
+  : [];
+
+const itemRows = Array.isArray(d.items) ? d.items.filter((item: any) => item.kind !== 'removed') : [];
+const changelog = changelogFor(d.workshopId);
+const videos = Array.isArray(d.videoUrls) ? d.videoUrls : [];
+const playerVideos = Array.isArray(d.playerContent?.videos) ? d.playerContent.videos : null;
+const displayVideos = playerVideos ?? videos.map((url: string) => ({ url, kind: videoKindOf(url, d.videoKinds) }));
+const displayVideoGroups = Object.keys(VIDEO_CATEGORIES)
+  .map((kind) => ({ kind, label: videoCategoryLabel(kind), items: displayVideos.filter((item: any) => item.kind === kind) }))
+  .filter((group) => group.items.length);
+
+const allMaps = await getMaps();
+const related = allMaps
+  .filter((map) => map.id !== entry.id && map.data.tags?.some((tag: string) => (d.tags ?? []).includes(tag)))
+  .slice(0, 3);
+
+const authorName = d.author ?? d.uploader ?? '未知';
+const summaryText = String(d.summary ?? '').replace(/\*\*/g, '').replace(/\n+/g, ' ').trim()
+  || String(research.intro ?? research.summary ?? '').trim()
+  || `${d.title} 是一张 CS2 僵尸逃跑地图${d.stages ? `，共 ${d.stages} 关` : ''}，作者 ${authorName}。`;
+const sources = Array.isArray(d.sources) ? d.sources : [];
+
+const toc = [
+  ['overview', '概述'],
+  ...(galleryImages.length ? [['gallery', `图片集（${galleryImages.length}）`]] : []),
+  ['story', '背景故事'],
+  ...(stageEntries.length ? [['stages', `关卡流程（${stageEntries.length}）`]] : []),
+  ...(itemRows.length ? [['items', `神器与皮肤（${itemRows.length}）`]] : []),
+  ['guide', '攻略'],
+  ...(changelog.length ? [['changelog', `作者更新（${changelog.length}）`]] : []),
+  ...(displayVideos.length ? [['videos', `视频（${displayVideos.length}）`]] : []),
+  ...(sources.length ? [['refs', '参考资料']] : []),
+];
+---
+
+<div class="wk-article-page">
+  <div class="container">
+    <nav class="wk-crumbs" aria-label="面包屑">
+      <a href="/">首页</a><span class="sep">›</span>
+      <a href="/maps/">地图库</a><span class="sep">›</span>
+      <span>{d.title}</span>
+    </nav>
+
+    <header class="wk-article-head">
+      <h1 class="wk-article-title">{d.title}</h1>
+      <p class="wk-article-sub">{d.titleEn}</p>
+      <p class="wk-hatnote">
+        {d.stages ? `${d.stages} 关 · ` : ''}{d.difficulty} · 作者 {authorName}。
+        本条目由社区维护，可自由编辑；最后更新 {d.lastUpdated ?? '—'}。
+      </p>
+      <div class="wk-article-tabs">
+        <a class="is-on" href="#" target="_self">条目</a>
+        <a href={`/edit/${entry.id}/`}>编辑</a>
+        <a href="/updates/">最近改动</a>
+        <a href={`/submit/edit/?map=${entry.id}`}>补一条资料</a>
+      </div>
+    </header>
+
+    <div class="wk-article-layout">
+      <nav class="wk-toc" aria-label="目录">
+        <p class="wk-toc-title">目录</p>
+        <ol>
+          {toc.map(([id, label]) => <li><a href={`#${id}`} target="_self">{label}</a></li>)}
+        </ol>
+      </nav>
+
+      <article class="wk-prose">
+        <section id="overview">
+          <h2>概述 <a class="wk-edit" href={`/edit/${entry.id}/`}>编辑</a></h2>
+          <p>{summaryText}</p>
+          <p class="wk-note">
+            原始资料：<a href={d.workshopUrl ?? '#'} target="_blank" rel="noopener">Steam 创意工坊</a>
+            {sources.length ? <> · <a href="#refs" target="_self">参考资料</a></> : null}
+          </p>
+          {Array.isArray(d.aliases) && d.aliases.length > 0 && (
+            <p class="wk-note">其他叫法：{d.aliases.join('、')}</p>
+          )}
+        </section>
+
+        {galleryImages.length > 0 && (
+          <section id="gallery">
+            <h2>图片集 <a class="wk-edit" href={`/submit/edit/?map=${entry.id}`}>补充</a></h2>
+            <div class="wk-gallery">
+              {galleryImages.map((image) => (
+                <figure>
+                  <img src={image.localSrc ?? image.src} alt={image.caption ?? d.title} loading="lazy" />
+                  {image.caption && <figcaption>{image.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section id="story">
+          <h2>背景故事 <a class="wk-edit" href={`/edit/${entry.id}/`}>编辑</a></h2>
+          <div set:html={renderedBlock('story', research.story || '暂无背景故事。')} />
+        </section>
+
+        {stageEntries.length > 0 && (
+          <section id="stages">
+            <h2>关卡流程 <a class="wk-edit" href={`/edit/${entry.id}/`}>编辑</a></h2>
+            {stageEntries.map((stage) => (
+              <details class="wk-stage">
+                <summary><b>{stage.num}</b>{stage.name}</summary>
+                {stage.doc ? <div set:html={docToHtml(stage.doc, gallery)} /> : <p>{stage.body}</p>}
+              </details>
+            ))}
+          </section>
+        )}
+
+        {itemRows.length > 0 && (
+          <section id="items">
+            <h2>神器与皮肤 <a class="wk-edit" href={`/submit/edit/?map=${entry.id}`}>编辑</a></h2>
+            <table class="wk-item-table">
+              <thead><tr><th>名称</th><th>冷却</th><th>说明</th><th>备注</th></tr></thead>
+              <tbody>
+                {itemRows.map((row: any) => (
+                  <tr>
+                    <td><b>{row.name}</b></td>
+                    <td>{row.cd ? `${row.cd}s` : '—'}</td>
+                    <td>{row.intro ?? '—'}</td>
+                    <td>{row.note ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
+
+        <section id="guide">
+          <h2>攻略 <a class="wk-edit" href={`/edit/${entry.id}/`}>编辑</a></h2>
+          {guideCleared ? (
+            <p>暂无攻略内容。</p>
+          ) : playerGuideBlocks.length ? (
+            playerGuideBlocks.map((block: any, index: number) => (
+              <div class="wk-guide-block">
+                <h3 id={`guide-${index}`}>{block.title}</h3>
+                <div set:html={docToHtml(block.doc, gallery)} />
+              </div>
+            ))
+          ) : research.guides.length ? (
+            research.guides.map((section: any, index: number) => (
+              <div class="wk-guide-block">
+                <h3 id={`guide-${index}`}>{section.title}</h3>
+                <div set:html={markdownToHtml(section.text)} />
+              </div>
+            ))
+          ) : (
+            <p>暂无攻略内容。</p>
+          )}
+        </section>
+
+        {changelog.length > 0 && (
+          <section id="changelog">
+            <h2>作者更新 <a class="wk-edit" href={d.workshopUrl ?? '#'} target="_blank" rel="noopener">来源</a></h2>
+            {changelog.slice(0, 3).map((item) => (
+              <div class="wk-changelog-item">
+                <div class="wk-changelog-head"><time>{item.date}</time>{item.author && <span>{item.author}</span>}</div>
+                <p>{item.text}</p>
+              </div>
+            ))}
+            {changelog.length > 3 && (
+              <details class="wk-more">
+                <summary>展开更早的 {changelog.length - 3} 条</summary>
+                {changelog.slice(3).map((item) => (
+                  <div class="wk-changelog-item">
+                    <div class="wk-changelog-head"><time>{item.date}</time>{item.author && <span>{item.author}</span>}</div>
+                    <p>{item.text}</p>
+                  </div>
+                ))}
+              </details>
+            )}
+          </section>
+        )}
+
+        {displayVideoGroups.length > 0 && (
+          <section id="videos">
+            <h2>视频</h2>
+            {displayVideoGroups.map((group) => (
+              <div class="wk-video-group">
+                <h3>{group.label}</h3>
+                {group.items.map((item: any) => <VideoEmbed url={item.url} />)}
+              </div>
+            ))}
+          </section>
+        )}
+
+        {related.length > 0 && (
+          <section id="related">
+            <h2>同类条目</h2>
+            <ul class="wk-related">
+              {related.map((map) => (
+                <li>
+                  <a href={`/maps/${map.id}/`}>{map.data.title}</a>
+                  <small>{map.data.titleEn} · {map.data.difficulty}</small>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {sources.length > 0 && (
+          <section id="refs">
+            <h2>参考资料</h2>
+            <ol class="wk-refs">
+              {sources.map((url) => <li><a href={url} target="_blank" rel="noopener">{url}</a></li>)}
+            </ol>
+          </section>
+        )}
+
+        <div class="wk-cats">
+          分类：{(d.tags ?? []).map((tag: string) => <a href={`/tags/${tag}/`}>{tag}</a>)}
+        </div>
+        <p class="wk-lastedit">本页最后编辑于 {d.lastUpdated ?? '—'} · 内容以 CC BY-SA 4.0 发布，地图版权归原作者 {authorName} 所有。</p>
+      </article>
+
+      <aside class="wk-infobox">
+        {hero && <img class="wk-infobox-cover" src={hero} alt={d.title} />}
+        <h2>{d.title}</h2>
+        <table>
+          <tbody>
+            <tr><th>英文名</th><td>{d.titleEn}</td></tr>
+            <tr><th>作者</th><td>{authorName}</td></tr>
+            <tr><th>类型</th><td>CS2 僵尸逃跑</td></tr>
+            <tr><th>难度</th><td>{d.difficulty}</td></tr>
+            <tr><th>关卡数</th><td>{d.stages ? d.stages : '—'}</td></tr>
+            <tr><th>人数</th><td>{d.players ?? '—'}</td></tr>
+            {d.entityCount ? <tr><th>实体点位</th><td>{Number(d.entityCount).toLocaleString('en-US')}</td></tr> : null}
+            {d.workshopSubs ? <tr><th>工坊订阅</th><td>{Number(d.workshopSubs).toLocaleString('en-US')}</td></tr> : null}
+            <tr><th>发布日期</th><td>{d.releaseDate ?? '—'}</td></tr>
+            <tr><th>最近更新</th><td>{d.lastUpdated ?? '—'}</td></tr>
+            {Array.isArray(d.aliases) && d.aliases.length ? <tr><th>其他叫法</th><td>{d.aliases.join('、')}</td></tr> : null}
+          </tbody>
+        </table>
+        <div class="wk-infobox-actions">
+          <a class="wk-btn" href={`/submit/edit/?map=${entry.id}`}>补一条资料</a>
+          <a class="wk-btn" href={`/edit/${entry.id}/`}>编辑整页</a>
+          {d.workshopUrl && <a class="wk-btn" href={d.workshopUrl} target="_blank" rel="noopener">Steam 创意工坊</a>}
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <dialog class="img-lightbox" id="wiki-lightbox" aria-label="查看大图">
+    <button type="button" class="img-lightbox-close" aria-label="关闭">×</button>
+    <img alt="" draggable="false" />
+    <p class="img-lightbox-hint">滚轮缩放 · 拖动平移 · 双击还原</p>
+  </dialog>
+</div>
+
+<script>
+  function initWikiLightbox() {
+    const dialog = document.getElementById('wiki-lightbox');
+    if (!dialog) return;
+    const img = dialog.querySelector('img');
+    let scale = 1, x = 0, y = 0, dragging = false, sx = 0, sy = 0;
+    const apply = () => { img.style.transform = `translate(${x}px, ${y}px) scale(${scale})`; };
+    const reset = () => { scale = 1; x = 0; y = 0; apply(); };
+    document.addEventListener('click', (event) => {
+      const target = event.target.closest('.wk-gallery img, .wk-prose figure img');
+      if (!target) return;
+      event.preventDefault();
+      reset();
+      img.src = target.currentSrc || target.src;
+      img.alt = target.alt || '';
+      if (dialog.showModal) dialog.showModal();
+    });
+    dialog.addEventListener('click', (event) => { if (event.target === dialog || event.target.closest('.img-lightbox-close')) dialog.close(); });
+    dialog.addEventListener('wheel', (event) => {
+      if (!dialog.open) return;
+      event.preventDefault();
+      scale = Math.min(8, Math.max(1, scale * (event.deltaY < 0 ? 1.18 : 1 / 1.18)));
+      if (scale === 1) { x = 0; y = 0; }
+      apply();
+    }, { passive: false });
+    img.addEventListener('pointerdown', (event) => { event.preventDefault(); if (scale <= 1) return; dragging = true; sx = event.clientX - x; sy = event.clientY - y; try { img.setPointerCapture(event.pointerId); } catch {} });
+    img.addEventListener('pointermove', (event) => { if (!dragging) return; x = event.clientX - sx; y = event.clientY - sy; apply(); });
+    img.addEventListener('pointerup', () => { dragging = false; });
+    img.addEventListener('dblclick', () => { if (scale > 1.01) reset(); else { scale = 2.2; x = 0; y = 0; apply(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWikiLightbox);
+  else initWikiLightbox();
+</script>

@@ -1,0 +1,31 @@
+/* 动态列表行（新增地图 / 资料更新 / 工坊热门） */
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--line);
+  background: transparent !important;
+  color: var(--text) !important;
+  text-decoration: none;
+}
+.list-row:hover { background: var(--panel-2) !important; }
+.list-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.list-title { color: var(--text) !important; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.list-en { color: var(--faint) !important; font-family: var(--font-mono); font-size: 11.5px; }
+.list-meta { display: flex; align-items: center; gap: 10px; color: var(--muted) !important; font-size: 12px; white-space: nowrap; }
+.list-date { color: var(--muted); }
+.list-note { color: var(--faint); }
+.list-rank { width: 26px; text-align: right; color: var(--faint); font-family: var(--font-mono); font-size: 12px; }
+.list-rank.top { color: var(--accent); font-weight: 600; }
+.list-row .badge {
+  border: 1px solid var(--line-strong) !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  border-radius: 3px;
+}
+.list-row .map-flag {
+  border: 1px solid var(--line) !important;
+  background: transparent !important;
+  color: var(--faint) !important;
+}

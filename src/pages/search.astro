@@ -195,8 +195,18 @@ const DATA_KINDS = ['已有攻略资料', '资料待补充'];
       input.focus();
     }
 
-    function makeRow(d) {
-      var row = document.createElement('div');
+    function dropInternalRows(root) {
+      var paths = root.querySelectorAll('.pf-result-path');
+      for (var i = 0; i < paths.length; i++) {
+        var text = paths[i].textContent || '';
+        if (/^\/(edit|submit|lab|admin|account|inbox|preview)\//.test(text.trim())) {
+          var row = paths[i].closest('.pf-result');
+          if (row) row.parentNode.removeChild(row);
+        }
+      }
+    }
+
+    function makeRow(d) {      var row = document.createElement('div');
       row.className = 'pf-result';
 
       var a = document.createElement('a');
@@ -512,6 +522,10 @@ const DATA_KINDS = ['已有攻略资料', '资料待补充'];
         // 关键词为空时传 null：Pagefind 会只按筛选条件列出全部匹配页
         var res = await pf.search(term || null, { filters: currentFilters() });
         if (mine !== seq) return;
+        /* 编辑/投稿/后台/原型页不进搜索结果 */
+        res.results = res.results.filter(function (item) {
+          return !/^\/(edit|submit|lab|admin|account|inbox|preview)\//.test(item.url);
+        });
 
         // 图名 / 标签命中（连续匹配，天然精确）
         await loadIndex();
@@ -606,6 +620,7 @@ const DATA_KINDS = ['已有攻略资料', '资料待补充'];
         for (var a2 = 0; a2 < idxMaps.length; a2++) listEl.appendChild(makeIndexRow(idxMaps[a2]));
         var body = exactRows.slice(0, shown);
         for (var a3 = 0; a3 < body.length; a3++) listEl.appendChild(makeRow(body[a3]));
+        dropInternalRows(listEl);
 
         /* 精确结果一条都没有时说明白点，别让人以为搜索坏了 */
         if (nothing) {
@@ -648,6 +663,7 @@ const DATA_KINDS = ['已有攻略资料', '资料待补充'];
       var open = relaxedEl.style.display === 'none';
       if (open && !relaxedEl.childNodes.length) {
         for (var i = 0; i < relaxedRows.length; i++) relaxedEl.appendChild(makeRow(relaxedRows[i]));
+        dropInternalRows(relaxedEl);
       }
       relaxedEl.style.display = open ? '' : 'none';
       relaxedNote.style.display = open ? '' : 'none';
