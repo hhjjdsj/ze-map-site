@@ -374,3 +374,142 @@ body.preview-page { background: #0e1116; }
 :root[data-theme="dark"] .wk-tag b { color: var(--faint); }
 :root[data-theme="dark"] .wk-search-big button { background: var(--accent); color: #fff; }
 :root[data-theme="dark"] .wk-btn-primary { background: var(--accent) !important; color: #fff !important; }
+
+/* 关于页：去掉卡片，按条目正文排版 */
+.about-prose {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  max-width: 780px;
+}
+.about-prose h3 {
+  margin: 30px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--text);
+}
+.about-prose h3:first-child { margin-top: 0; }
+.about-prose p { margin: 0 0 13px; color: var(--ink-soft); line-height: 1.85; }
+.about-prose ul { margin: 0 0 14px; padding-left: 22px; }
+.about-prose li { margin: 5px 0; color: var(--ink-soft); }
+.about-prose a { color: var(--link); }
+
+/* 列表里的难度徽章：统一成纸面描边，不再用彩色底 */
+.list-row .badge,
+.list-row .badge[class*="diff-"] {
+  background: transparent !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--muted) !important;
+  border-radius: 3px !important;
+  font-weight: 500 !important;
+}
+
+/* 账号 / 登录页 */
+.gradient-text {
+  background: none !important;
+  color: var(--accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.acc-hero {
+  background: transparent !important;
+  padding: 42px 0 20px !important;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.acc-hero-title {
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  color: var(--text) !important;
+}
+.acc-hero-badge {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--panel) !important;
+  color: var(--muted) !important;
+  border-radius: 3px !important;
+}
+.acc-hero-sub { color: var(--muted) !important; }
+.acc-auth {
+  background: var(--panel) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.acc-tabs {
+  background: var(--panel-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+}
+.acc-tab { color: var(--muted) !important; }
+.acc-tabs[data-on="reg"] #tab-reg,
+.acc-tabs[data-on="log"] #tab-log { color: #fff !important; }
+.acc-tabs-ink { background: var(--accent) !important; border-radius: 3px !important; }
+.acc-card { background: var(--panel) !important; border-color: var(--line) !important; border-radius: 4px !important; }
+.acc-perks li { background: var(--panel) !important; border-color: var(--line) !important; border-radius: 4px !important; }
+.acc-auth input, .acc-card input, .am-panel input {
+  background: var(--paper) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--text) !important;
+  border-radius: 4px !important;
+}
+.acc-btn, .acc-auth .btn {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+/* 文档页（投稿指南 / 鸣谢等）：正文排版 */
+.doc {
+  max-width: 920px;
+}
+.doc h2 {
+  margin: 34px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text) !important;
+}
+.doc h3 {
+  margin: 22px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text) !important;
+}
+.doc p, .doc li {
+  color: var(--ink-soft);
+}
+.doc strong, .doc b { color: var(--text); }
+.doc a { color: var(--link); }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0 20px; }
+.doc-table th, .doc-table td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+.doc-table th { background: var(--panel-2); color: var(--muted); font-weight: 600; }
+.doc-note {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 13px;
+}
+.doc code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.doc blockquote {
+  margin: 14px 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--line-strong);
+  color: var(--muted);
+}

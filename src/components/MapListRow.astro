@@ -23,6 +23,8 @@ interface Props {
 
 const { map, date = null, rank, note, dateLabel } = Astro.props;
 const { title, titleEn, difficulty, workshopSubs, stub } = map.data;
+const displayTitle = String(title || titleEn || map.id).trim();
+const showEn = Boolean(title && titleEn && title !== titleEn);
 const diffClass = DIFFICULTY_CLASS[difficulty as keyof typeof DIFFICULTY_CLASS] ?? 'diff-unknown';
 ---
 
@@ -32,8 +34,8 @@ const diffClass = DIFFICULTY_CLASS[difficulty as keyof typeof DIFFICULTY_CLASS] 
 <a class="list-row" href={`/maps/${map.id}/`} data-date={date ?? undefined} data-pagefind-ignore>
   {rank ? <span class={`list-rank${rank <= 3 ? ' top' : ''}`}>{rank}</span> : null}
   <span class="list-main">
-    <span class="list-title">{title}</span>
-    <span class="list-en">{titleEn}</span>
+    <span class="list-title">{displayTitle}</span>
+    {showEn && <span class="list-en">{titleEn}</span>}
   </span>
   <span class="list-meta">
     {stub ? <span class="map-flag">资料待补充</span> : null}
