@@ -64,7 +64,7 @@ const sections = [
       <p class="wk-article-sub">{d.titleEn}</p>
       <p class="wk-hatnote">{d.stages ? `${d.stages} 关 · ` : ''}{d.difficulty} · 作者 {authorName}。本条目由社区维护，可自由编辑；最后更新 {d.lastUpdated ?? '—'}。</p>
       <div class="wk-article-tabs">
-        <a class="is-on" href="#">条目</a>
+        <a class="is-on" href="#" target="_self">条目</a>
         <a href={`/edit/${entry.id}/`}>编辑</a>
         <a href={`/updates/`}>历史</a>
         <a href={`/maps/${entry.id}/`}>原页面</a>
