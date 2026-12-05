@@ -1,0 +1,126 @@
+{
+  "workshopId": "3535803756",
+  "fetchedAt": "2026-12-05T15:08:43.479Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 20 日 下午 6:06",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "possible fix for the broken ending nuke"
+    },
+    {
+      "date": "更新于：11 月 19 日 下午 1:24",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed another VIS bug\nfixed players not having immunity during warmup\nfixed the material on chains"
+    },
+    {
+      "date": "更新于：11 月 17 日 上午 9:59",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed another flamethrower bug"
+    },
+    {
+      "date": "更新于：11 月 16 日 下午 2:41",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed flamethrower model not instantly resetting on normal player death"
+    },
+    {
+      "date": "更新于：11 月 15 日 上午 10:15",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "script adjustments"
+    },
+    {
+      "date": "更新于：11 月 13 日 下午 4:05",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed music\nfixed VIS\nfixed deprecated API calls\nmoved skybox into main map\nreplaced all screen particles with custom HUD"
+    },
+    {
+      "date": "更新于：1 月 31 日 上午 2:23",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed func_door_rotating"
+    },
+    {
+      "date": "更新于：2025 年 12 月 28 日 上午 3:46",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "removed all bosshud scripts and converted them to math_counter\nreplaced the material on the Quadralex laser boss func_physbox"
+    },
+    {
+      "date": "更新于：2025 年 11 月 21 日 上午 4:36",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed human push on stage 3 getting disabled when zombies reach the ending\nfixed zombies getting boosted after teleport on final platform"
+    },
+    {
+      "date": "更新于：2025 年 11 月 11 日 上午 1:30",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "increased strength on push item\nfixed a bug where the kill trigger surrounding red particle on the platform where humans have to shoot the chains wouldn't turn properly\nsome boss health adjustments\nadded a time limit to phase 1 boss fight"
+    },
+    {
+      "date": "更新于：2025 年 10 月 17 日 上午 1:54",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed players being able to enter the main entrance from the right side\nzombies that fall down during the laser finale will get teleported back to the platform\nunderwater overlay is brighter\nupdated all Instance.EntFire lines in the scripts"
+    },
+    {
+      "date": "更新于：2025 年 9 月 26 日 上午 4:35",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed a rare case where humans could get infected on stage 4/8 right after meteors if they were hugging the fence\nincreased underwater overlay brightness\nflamethrower button gets killed on stage 2/6 when train starts moving to avoid players getting pushed off"
+    },
+    {
+      "date": "更新于：2025 年 9 月 21 日 上午 4:53",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "improved the bosshud script\nrace mode winner won't get killed by nuke anymore\nfixed some light artifacts on mesh entities"
+    },
+    {
+      "date": "更新于：2025 年 9 月 19 日 下午 10:36",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed all broken scripts"
+    },
+    {
+      "date": "更新于：2025 年 9 月 12 日 下午 2:41",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "stage 4 extreme finale: increased crouch laser height by a few units as humans could get killed by them when standing on the sides\nnerfed electro item\nlowered push item strength to avoid unintentional boosts"
+    },
+    {
+      "date": "更新于：2025 年 8 月 21 日 上午 10:43",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed visible world geometry and props at spawn and during cutscene"
+    },
+    {
+      "date": "更新于：2025 年 8 月 21 日 上午 12:56",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed boss attack animation on stage 4/8 \nadjusted electro item behavior"
+    },
+    {
+      "date": "更新于：2025 年 8 月 10 日 上午 10:46",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed fans on stage 2/6\nfixed some particles\nfixed some light artifacts\nadjustments to boss health"
+    },
+    {
+      "date": "更新于：2025 年 8 月 1 日 上午 4:42",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed map crash\nfixed soundevents\nadded minimap\nclipped a shortcut on stage 3/4"
+    },
+    {
+      "date": "更新于：2025 年 7 月 27 日 上午 5:05",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_ancient_wrath_p."
+    }
+  ]
+}

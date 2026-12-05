@@ -5,11 +5,13 @@
  * 用法：
  *   node scripts/ops/sync-changelogs.mjs --slug ze_devil_may_cry --force
  *   node scripts/ops/sync-changelogs.mjs --limit 200 --max-age-days 7
+ *   node scripts/ops/sync-changelogs.mjs --limit 200 --sort slug
  *
  * 设计：
  *   - 只读公开页面，带上正常 UA；请求间 sleep，避免被 Steam 限流；
  *   - 已经有数据且 fetchedAt 在 max-age-days 内的地图默认跳过（增量刷新）；
- *   - 地图清单来自 data/research/*.json 的 workshopId，不依赖生成后的 MDX；
+ *   - 地图清单来自 data/workshop/*.json（覆盖全站），research 补漏，不依赖生成后的 MDX；
+ *   - 默认按工坊 timeUpdated 倒序，先补最近有动作的图；--sort slug 可回到按名字处理；
  *   - 抓 2 页（约 20 条），足够页面展示；更早的更新保留在 Steam 原页面。
  */
 import fs from 'node:fs';
@@ -19,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const RESEARCH = path.join(ROOT, 'data/research');
+const WORKSHOP = path.join(ROOT, 'data/workshop');
 const OUT_DIR = path.join(ROOT, 'data/workshop-changelog');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
@@ -34,6 +37,7 @@ const MAX_AGE_DAYS = Number(arg('--max-age-days', '7'));
 const SLUG = arg('--slug');
 const FORCE = has('--force');
 const PAGES = Math.max(1, Number(arg('--pages', '2')));
+const SORT = arg('--sort', 'updated');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -104,18 +108,48 @@ async function fetchPage(id, page) {
 }
 
 function mapList() {
-  const rows = [];
+  const byId = new Map();
+  const add = (id, slug, updated) => {
+    const key = String(id ?? '').trim();
+    if (!/^\d+$/.test(key)) return;
+    const name = String(slug ?? key).trim() || key;
+    const row = byId.get(key) ?? { id: key, slug: name, aliases: [], updated: 0 };
+    if (!row.aliases.includes(name)) row.aliases.push(name);
+    if (row.slug === row.id || !row.slug) row.slug = name;
+    row.updated = Math.max(row.updated, Number(updated) || 0);
+    byId.set(key, row);
+  };
+
+  /* 工坊元数据覆盖全站地图；research 作为补充，二者按 workshopId 去重 */
+  if (fs.existsSync(WORKSHOP)) {
+    for (const file of fs.readdirSync(WORKSHOP)) {
+      if (!file.endsWith('.json')) continue;
+      let json;
+      try { json = JSON.parse(fs.readFileSync(path.join(WORKSHOP, file), 'utf8')); } catch { continue; }
+      add(json?.id ?? file.replace(/\.json$/, ''), json?.title, Date.parse(json?.timeUpdated ?? '') || 0);
+    }
+  }
   for (const file of fs.readdirSync(RESEARCH)) {
     if (!file.endsWith('.json')) continue;
     let json;
     try { json = JSON.parse(fs.readFileSync(path.join(RESEARCH, file), 'utf8')); } catch { continue; }
-    const id = String(json?.workshopId ?? '').trim();
-    const slug = String(json?.slug ?? file.replace(/\.json$/, '')).trim();
-    if (!/^\d+$/.test(id)) continue;
-    if (SLUG && slug !== SLUG) continue;
-    rows.push({ slug, id });
+    add(json?.workshopId, json?.slug ?? file.replace(/\.json$/, ''), 0);
   }
-  return rows.sort((a, b) => a.slug.localeCompare(b.slug));
+
+  let rows = [...byId.values()];
+  if (SLUG) {
+    const wanted = SLUG.toLowerCase();
+    rows = rows.filter((row) =>
+      row.id === SLUG ||
+      row.aliases.some((name) => name.toLowerCase() === wanted)
+    );
+  }
+  if (SORT === 'updated') {
+    rows.sort((a, b) => b.updated - a.updated || a.slug.localeCompare(b.slug));
+  } else {
+    rows.sort((a, b) => a.slug.localeCompare(b.slug));
+  }
+  return rows;
 }
 
 const fresh = (file) => {

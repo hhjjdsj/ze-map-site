@@ -1,0 +1,36 @@
+{
+  "workshopId": "3440619332",
+  "fetchedAt": "2026-12-05T15:08:47.675Z",
+  "entries": [
+    {
+      "date": "更新于：1 月 31 日 上午 2:29",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed func_door_rotating\nparticle adjustments"
+    },
+    {
+      "date": "更新于：2025 年 8 月 4 日 上午 8:48",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed soundevents\nfixed lighting"
+    },
+    {
+      "date": "更新于：2025 年 3 月 18 日 上午 1:26",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed lighting artifacts inside teleport building\nrocket sometimes had a chance to spawn invisible, this should be fixed now"
+    },
+    {
+      "date": "更新于：2025 年 3 月 9 日 上午 4:38",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed VIS issues\nchanged some model properties\nadded clipping to some furniture\nremoved clipping from hole trap"
+    },
+    {
+      "date": "更新于：2025 年 3 月 8 日 上午 5:45",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_lemonysnickets_p."
+    }
+  ]
+}

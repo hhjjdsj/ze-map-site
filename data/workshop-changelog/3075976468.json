@@ -1,0 +1,24 @@
+{
+  "workshopId": "3075976468",
+  "fetchedAt": "2026-12-05T15:09:07.106Z",
+  "entries": [
+    {
+      "date": "更新于：1 月 28 日 上午 8:55",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Fixed sun\nFixed CSM\nFixed grenades\nAdded underwater overlay"
+    },
+    {
+      "date": "更新于：2023 年 11 月 7 日 下午 4:25",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "new img"
+    },
+    {
+      "date": "更新于：2023 年 11 月 7 日 下午 4:24",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_icecap_escape_p."
+    }
+  ]
+}

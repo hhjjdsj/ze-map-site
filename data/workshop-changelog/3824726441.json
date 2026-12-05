@@ -1,0 +1,30 @@
+{
+  "workshopId": "3824726441",
+  "fetchedAt": "2026-12-05T14:58:45.450Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 23 日 下午 2:25",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Fixes"
+    },
+    {
+      "date": "更新于：10 月 22 日 下午 1:18",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Reworked SCP-173 because it never worked properly in css in the first place"
+    },
+    {
+      "date": "更新于：10 月 22 日 下午 1:14",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Reworked SCP-173 because it never worked properly in css in the first place"
+    },
+    {
+      "date": "更新于：10 月 22 日 上午 11:24",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Created ze_SCP."
+    }
+  ]
+}

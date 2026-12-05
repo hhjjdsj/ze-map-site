@@ -1,0 +1,30 @@
+{
+  "workshopId": "3830889701",
+  "fetchedAt": "2026-12-05T14:58:56.451Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 1 日 下午 6:54",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- First TP moved to make zm shortcut more obvious, also geometry/texture tidies\n- Ramp elevator crush (well, a trigger_hurt underneath)\n- Trigger rooms time limit\n- Tidied final room trap nukes\n- Minimap\n- Loading screens"
+    },
+    {
+      "date": "更新于：11 月 23 日 下午 6:25",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- Ramp spiders\n- Ramp elevator and trigger stuff\n- Increased pumpkins' HP and damage.\n- Enlarged pumpkin's trigger_hurt, and added Ignite.\n- Added a final pumpkin\n- Added a final door\n- Tidied some geometry"
+    },
+    {
+      "date": "更新于：11 月 8 日 上午 6:06",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- buyzone!\n- team_select\n- fix first fall tp\n- sv_airaccelerate 100 <shrug>\n- tidied some geometries\n- more traps\n- changed defender pathing after the dropdown\n- added missing spiders\n- full vis compile"
+    },
+    {
+      "date": "更新于：10 月 31 日 上午 7:30",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "Created ze_spooky_spider_surf."
+    }
+  ]
+}

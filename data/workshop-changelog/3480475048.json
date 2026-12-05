@@ -1,0 +1,60 @@
+{
+  "workshopId": "3480475048",
+  "fetchedAt": "2026-12-05T15:09:04.839Z",
+  "entries": [
+    {
+      "date": "更新于：1 月 28 日 上午 8:36",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed VIS issues"
+    },
+    {
+      "date": "更新于：2025 年 8 月 1 日 上午 4:40",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed map crash\nfixed soundevents\nadded minimap"
+    },
+    {
+      "date": "更新于：2025 年 7 月 22 日 上午 9:32",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed invisible barrels on trap minigame\nshifted one ZM teleport on frogger minigame\nfixed cubemaps"
+    },
+    {
+      "date": "更新于：2025 年 6 月 12 日 上午 3:33",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed weapon equip stations not stripping player weapons"
+    },
+    {
+      "date": "更新于：2025 年 6 月 9 日 上午 11:45",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "possible fix for platform on obstacle being stuck"
+    },
+    {
+      "date": "更新于：2025 年 6 月 5 日 上午 3:42",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed shadows on trap minigame\nfixed doors on deathrun not killing zombies\nplatform on obstacle starts moving as soon as a player steps on it\nzombies can't enter the weapon equip stations anymore\npossible fix for being stuck in game select phase"
+    },
+    {
+      "date": "更新于：2025 年 5 月 16 日 上午 7:20",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "humans can equip themselves with more than one weapon from the weapon stations per round\nadded particles and sound to the barrels at the trap minigame\nfixed zombies being able to spawn early into obstacle when they respawn"
+    },
+    {
+      "date": "更新于：2025 年 5 月 15 日 上午 4:15",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "replaced the weapon equip system\nfixed some lighting artifacts\nreplaced background images\nfixed some gaps in world geometry\nincreased dynamic shadow range\nadded teleport below castle defence ladders\nfixed infected players not receiving low gravity"
+    },
+    {
+      "date": "更新于：2025 年 5 月 12 日 上午 9:18",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_games_p."
+    }
+  ]
+}

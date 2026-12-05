@@ -1,0 +1,84 @@
+{
+  "workshopId": "3806209806",
+  "fetchedAt": "2026-12-05T14:58:54.470Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 5 日 上午 2:49",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "updated script API"
+    },
+    {
+      "date": "更新于：11 月 2 日 下午 8:07",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "changed it to logic_relay so that spawntime can be adjusted"
+    },
+    {
+      "date": "更新于：10 月 30 日 上午 2:35",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "stage 7: fix gravity isnt reset"
+    },
+    {
+      "date": "更新于：10 月 23 日 下午 9:34",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix script via update"
+    },
+    {
+      "date": "更新于：10 月 23 日 下午 9:26",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "remake level 10 and 17 gimic\n(since i couldn't resolve this issue in cs2, i created this after consulting with mapper)\nfix boss attacks collison\nadjusted health of some bosses(same csgo version)\nEX3: disable kamikaze during boss battles\nEX3: fix cant see layer after boss"
+    },
+    {
+      "date": "更新于：10 月 17 日 上午 6:57",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "on public\n\n- fix green fade\n- ex2: fix avoid teleport on boss\n- level 8: add trigger for stuck handling\n- fix items aren't spawning\n- ex1: fix collisions with some walls\n- adjust the bosses thruster\n- fix small issues\n\n- reworked level 17 area:\nadded one more platform to prevent a critical synchronization error(I discussed it with mapper)"
+    },
+    {
+      "date": "更新于：10 月 15 日 上午 9:31",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix missing texture"
+    },
+    {
+      "date": "更新于：10 月 12 日 上午 5:31",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "update"
+    },
+    {
+      "date": "更新于：10 月 9 日 下午 8:12",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix someone"
+    },
+    {
+      "date": "更新于：10 月 8 日 上午 4:29",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "update"
+    },
+    {
+      "date": "更新于：10 月 4 日 上午 8:21",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "update"
+    },
+    {
+      "date": "更新于：10 月 3 日 上午 9:38",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "update"
+    },
+    {
+      "date": "更新于：9 月 22 日 上午 6:18",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "Created ze_sky_athletic_adv."
+    }
+  ]
+}

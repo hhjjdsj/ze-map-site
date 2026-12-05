@@ -1,0 +1,78 @@
+{
+  "workshopId": "3630711229",
+  "fetchedAt": "2026-12-05T15:08:59.536Z",
+  "entries": [
+    {
+      "date": "更新于：1 月 29 日 下午 1:00",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed another vis issue"
+    },
+    {
+      "date": "更新于：1 月 24 日 上午 7:38",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "accidentally added something with the last upload"
+    },
+    {
+      "date": "更新于：1 月 24 日 上午 7:34",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed VIS issues"
+    },
+    {
+      "date": "更新于：1 月 1 日 下午 1:02",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "removed the damage filter from holy grenade"
+    },
+    {
+      "date": "更新于：2025 年 12 月 30 日 下午 6:31",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "added more boss health"
+    },
+    {
+      "date": "更新于：2025 年 12 月 29 日 上午 5:08",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "added pride flag\nconts force for phsy_thruster\nremoved some faces"
+    },
+    {
+      "date": "更新于：2025 年 12 月 28 日 上午 9:49",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed some sounds"
+    },
+    {
+      "date": "更新于：2025 年 12 月 27 日 上午 8:57",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2025 年 12 月 25 日 下午 9:27",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed zm cage issue"
+    },
+    {
+      "date": "更新于：2025 年 12 月 25 日 下午 8:11",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed zm health"
+    },
+    {
+      "date": "更新于：2025 年 12 月 25 日 下午 3:37",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed material bloat"
+    },
+    {
+      "date": "更新于：2025 年 12 月 24 日 下午 4:17",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "Created ze_rainbow_world_p."
+    }
+  ]
+}

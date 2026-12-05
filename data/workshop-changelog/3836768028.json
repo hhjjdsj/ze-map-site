@@ -1,0 +1,36 @@
+{
+  "workshopId": "3836768028",
+  "fetchedAt": "2026-12-05T14:58:39.899Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 4 日 上午 7:03",
+      "iso": null,
+      "author": "作者：Onono_Imouto",
+      "text": "湖の見た目を修正。"
+    },
+    {
+      "date": "更新于：11 月 30 日 上午 4:18",
+      "iso": null,
+      "author": "作者：Onono_Imouto",
+      "text": "湖のテクスチャ？が町のテクスチャになっている。"
+    },
+    {
+      "date": "更新于：11 月 30 日 上午 3:41",
+      "iso": null,
+      "author": "作者：Onono_Imouto",
+      "text": "ライトマップを抜いたファイナルコンパイルの実行"
+    },
+    {
+      "date": "更新于：11 月 30 日 上午 1:50",
+      "iso": null,
+      "author": "作者：Onono_Imouto",
+      "text": "ライティングの明るさを調節。\n最後の脱出方法をロープに触れる方法から、ヘリコプターに乗って脱出する方法に変更。"
+    },
+    {
+      "date": "更新于：11 月 9 日 上午 7:22",
+      "iso": null,
+      "author": "作者：Onono_Imouto",
+      "text": "Created ze_radio_tower."
+    }
+  ]
+}

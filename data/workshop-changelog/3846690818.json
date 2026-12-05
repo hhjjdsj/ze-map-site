@@ -1,48 +1,5 @@
 {
   "workshopId": "3846690818",
-  "fetchedAt": "2026-12-05T13:21:06.042Z",
-  "entries": [
-    {
-      "date": "更新于：12 月 1 日 上午 11:51",
-      "iso": null,
-      "author": "作者：Tsukasa",
-      "text": "converted remaining blocking platforms (m11, twindoor2, m10, m8, twinzombiem1/2) to unblockable tracktrains and fixed bosswall blocking\nfixed Stage 5 early admin buttons being overwritten by m13/stage5brush and RTV2 round 2 early restart causing an empty round\nstopped RTV2 arena timers after entering the laser hall and protected endbless from undine heal removal"
-    },
-    {
-      "date": "更新于：12 月 1 日 上午 7:51",
-      "iso": null,
-      "author": "作者：Tsukasa",
-      "text": "fixed Stage 5 and RTV2 triggering simultaneously after RTV2 round 1\nfixed admin stage buttons conflicting with pending RTV2 transitions"
-    },
-    {
-      "date": "更新于：12 月 1 日 上午 2:02",
-      "iso": null,
-      "author": "作者：Tsukasa",
-      "text": "fixed infinite ammo and zombie immunity\nchanged some boss attacks to func_door for better server performance\nfixed remaining platforms getting stuck"
-    },
-    {
-      "date": "更新于：11 月 30 日 上午 5:48",
-      "iso": null,
-      "author": "作者：Tsukasa",
-      "text": "fixed stage 1 door getting stuck\nfixed stage 4 wall breaking early\nreduced stage 2 ending fps drop"
-    },
-    {
-      "date": "更新于：11 月 29 日 上午 1:27",
-      "iso": null,
-      "author": "作者：Tsukasa",
-      "text": "fixed missing stage 4 boss particle, fixed stage 5 platform getting stuck"
-    },
-    {
-      "date": "更新于：11 月 28 日 下午 4:48",
-      "iso": null,
-      "author": "作者：Tsukasa",
-      "text": "soundevent fixed"
-    },
-    {
-      "date": "更新于：11 月 27 日 上午 4:21",
-      "iso": null,
-      "author": "作者：Tsukasa",
-      "text": "Created ze_naiads."
-    }
-  ]
+  "fetchedAt": "2026-12-05T15:00:49.242Z",
+  "entries": []
 }

@@ -1,0 +1,36 @@
+{
+  "workshopId": "3836876400",
+  "fetchedAt": "2026-12-05T14:58:51.093Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 29 日 上午 5:53",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "changes to bosshealth and hud"
+    },
+    {
+      "date": "更新于：11 月 9 日 下午 4:32",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "added auto bunnyhopping"
+    },
+    {
+      "date": "更新于：11 月 9 日 下午 4:03",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "minor script adjustments"
+    },
+    {
+      "date": "更新于：11 月 9 日 下午 2:09",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed an issue with case sensitivity"
+    },
+    {
+      "date": "更新于：11 月 9 日 上午 10:33",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "Created ze_Skibidi_Racers_n."
+    }
+  ]
+}

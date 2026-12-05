@@ -1,0 +1,36 @@
+{
+  "workshopId": "3637394225",
+  "fetchedAt": "2026-12-05T15:08:49.479Z",
+  "entries": [
+    {
+      "date": "更新于：1 月 31 日 上午 2:25",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed func_door_rotating"
+    },
+    {
+      "date": "更新于：1 月 17 日 上午 7:47",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "added teleport for players getting stuck on the train\nfixed incorrect light and sprite placement"
+    },
+    {
+      "date": "更新于：1 月 9 日 上午 4:39",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed props using the wrong material\nfixed elevator shortcut for zombies opening to soon"
+    },
+    {
+      "date": "更新于：1 月 3 日 上午 2:00",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed several delay and exploit spots\nfixed missing particle on env_spark\nvisual fixes"
+    },
+    {
+      "date": "更新于：1 月 2 日 上午 5:54",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_quiver_p."
+    }
+  ]
+}

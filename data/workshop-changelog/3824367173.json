@@ -1,0 +1,66 @@
+{
+  "workshopId": "3824367173",
+  "fetchedAt": "2026-12-05T14:59:03.971Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 29 日 上午 10:45",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "调低部分音效，以及给部分音效加范围"
+    },
+    {
+      "date": "更新于：10 月 29 日 上午 9:59",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "王者轨迹的跨回合补发问题已解决。"
+    },
+    {
+      "date": "更新于：10 月 29 日 上午 9:04",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "添加传送后速度清零"
+    },
+    {
+      "date": "更新于：10 月 29 日 上午 4:52",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "更新r8神器"
+    },
+    {
+      "date": "更新于：10 月 28 日 上午 6:03",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "修复天空盒和粒子，，缺少一个粒子的源文件"
+    },
+    {
+      "date": "更新于：10 月 27 日 上午 11:55",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "修复粒子和hud，更多实体由脚本实现不依赖fixes插件"
+    },
+    {
+      "date": "更新于：10 月 25 日 上午 11:46",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "调整音乐音量，修boss的跳刀，目前版本应该大部分场景io正常，如果哪部分有bug,关照不正常，讨论区联系我"
+    },
+    {
+      "date": "更新于：10 月 24 日 下午 10:52",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "修复func_brush的io,kill转设置无碰撞，确保第二局能正常进行"
+    },
+    {
+      "date": "更新于：10 月 24 日 上午 11:18",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "调整神器，上升40个单位\n优化神器mak，配合target而不是设置位置\n使用脚本完全替代game_player_equip，除了之前护甲崩server.dll，又发现不能剥离刀\n大幅减小编译时的vis密度，有奇怪的vis问题讨论区联系我"
+    },
+    {
+      "date": "更新于：10 月 22 日 下午 9:23",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "修复天空盒使用模板生成粒子导致退出时cs2释放不了资源出现等待清空信号的未响应（天空粒子模板预加载产生额外天空世界，退出时无法释放）\n修复cs2更新后，game_player_equip发放item_kevlar导致地图加载初始化时发生空指针调用"
+    }
+  ]
+}

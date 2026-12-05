@@ -1,0 +1,114 @@
+{
+  "workshopId": "3586775044",
+  "fetchedAt": "2026-12-05T15:08:56.022Z",
+  "entries": [
+    {
+      "date": "更新于：1 月 29 日 上午 6:12",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "fix somewhere can get outside of map\nfix the nuke will kill human\nthe speed zombie item is declined to 0.6"
+    },
+    {
+      "date": "更新于：1 月 15 日 上午 7:25",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "fix bugs of zm item\nadd clips in the final scene\nenhance the dominators\nremove the moving walls in escaping way\nadd an area to heal zombies when devide to two ways"
+    },
+    {
+      "date": "更新于：1 月 15 日 上午 7:12",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "add some clips in the final scene\nfix some item bugs\nenhance dominators\nadd an area to heal zombies when divide to two ways \nremove moving walls in escaping way"
+    },
+    {
+      "date": "更新于：2025 年 12 月 15 日 上午 8:05",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "changed item , fix respawn , fix some tps ,fix some defense"
+    },
+    {
+      "date": "更新于：2025 年 12 月 14 日 上午 7:19",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "fix some tp , changed zm item"
+    },
+    {
+      "date": "更新于：2025 年 12 月 12 日 上午 8:10",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "changed the zm item,add a new scene"
+    },
+    {
+      "date": "更新于：2025 年 12 月 8 日 上午 8:24",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "enhanced zm item, fix tps, fix some zombies can get into maze"
+    },
+    {
+      "date": "更新于：2025 年 12 月 8 日 上午 8:20",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "enhanced zm item, fix tps, fix some zombies can get into maze"
+    },
+    {
+      "date": "更新于：2025 年 12 月 2 日 上午 6:03",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "FIX materials , increase the transmission time , fix zm nuke , add dominator hurt"
+    },
+    {
+      "date": "更新于：2025 年 11 月 16 日 上午 3:44",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "the final version?"
+    },
+    {
+      "date": "更新于：2025 年 11 月 8 日 上午 5:04",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "fix bugs"
+    },
+    {
+      "date": "更新于：2025 年 11 月 5 日 上午 7:25",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "change tp"
+    },
+    {
+      "date": "更新于：2025 年 11 月 5 日 上午 7:01",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "hmmm nothingXD"
+    },
+    {
+      "date": "更新于：2025 年 11 月 5 日 上午 6:47",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "fix issues"
+    },
+    {
+      "date": "更新于：2025 年 11 月 3 日 上午 5:42",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "fix tp issues"
+    },
+    {
+      "date": "更新于：2025 年 11 月 1 日 上午 5:10",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "fix some issues"
+    },
+    {
+      "date": "更新于：2025 年 10 月 23 日 下午 7:52",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "fix issues"
+    },
+    {
+      "date": "更新于：2025 年 10 月 23 日 上午 2:14",
+      "iso": null,
+      "author": "作者：蒙娜丽蛙",
+      "text": "fix issues"
+    }
+  ]
+}
