@@ -26,11 +26,21 @@
   --bg: #171512;
   --panel: #1e1c18;
   --panel-2: #24211c;
+  --paper: #171512;
+  --paper-soft: #211e19;
+  --paper-sink: #2a2620;
+  --ink: #efe9dd;
+  --ink-soft: #d6cdbe;
   --text: #efe9dd;
   --muted: #b3aa9b;
-  --faint: #8a8172;
+  --faint: #948b7c;
   --line: rgba(239, 233, 221, .14);
+  --line-soft: rgba(239, 233, 221, .08);
   --line-strong: rgba(239, 233, 221, .26);
+  --link: #9db9d6;
+  --link-hover: #c3d6e8;
+  --brand: #d98b6a;
+  --brand-soft: rgba(217, 139, 106, .14);
   --accent: #d98b6a;
   --accent-2: #9db9d6;
   --accent-3: #9fbe9f;
@@ -120,9 +130,11 @@ a:hover { color: var(--accent); }
 .hero-title {
   font-family: var(--font-serif); font-size: clamp(32px, 4vw, 46px) !important;
   font-weight: 600; line-height: 1.2; letter-spacing: .01em; color: var(--text);
+  -webkit-text-fill-color: currentColor !important;
+  background-image: none !important;
 }
 .hero-title .gradient-text {
-  background: none; -webkit-text-fill-color: currentColor; color: var(--accent);
+  background: none !important; -webkit-text-fill-color: var(--accent) !important; color: var(--accent) !important;
 }
 .hero-sub { color: var(--muted); font-size: 14.5px; }
 
