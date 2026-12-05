@@ -9,9 +9,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </header>
 
     <section class="audit-login" id="login">
-      <label>管理密钥<input id="token" type="password" autocomplete="off" placeholder="ADMIN_TOKEN" /></label>
-      <label>审核人<input id="reviewer" maxlength="32" placeholder="站长" /></label>
-      <button id="connect" type="button">连接</button>
+      <div class="audit-login-fields" id="login-fields">
+        <label>管理密钥<input id="token" type="password" autocomplete="off" placeholder="ADMIN_TOKEN" /></label>
+        <label>审核人<input id="reviewer" maxlength="32" placeholder="站长" /></label>
+        <button id="connect" type="button">连接</button>
+      </div>
+      <div class="audit-login-summary" id="login-summary" hidden>
+        <span class="audit-dot" aria-hidden="true"></span>
+        <span>已连接</span>
+        <b id="login-reviewer"></b>
+        <button id="change-token" type="button">更换密钥</button>
+      </div>
       <p id="login-status"></p>
     </section>
 
@@ -30,9 +38,71 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <button id="forget" type="button">清除密钥</button>
         </div>
       </div>
+
+      <div class="audit-tools">
+        <input id="audit-search" type="search" placeholder="搜索地图 / 投稿人 / #编号　(/)" autocomplete="off" />
+        <select id="audit-mode" aria-label="修订类型">
+          <option value="">全部类型</option>
+          <option value="page">整页修订</option>
+          <option value="single">单项补充</option>
+        </select>
+        <select id="audit-sort" aria-label="排序">
+          <option value="old">等待最久</option>
+          <option value="new">最新提交</option>
+        </select>
+        <span id="audit-shown" class="audit-shown"></span>
+        <button id="audit-help" type="button" class="audit-ghost" title="键盘快捷键">快捷键 ?</button>
+      </div>
+
+      <div class="audit-bulk" id="bulk-bar" hidden>
+        <label class="audit-check"><input id="select-all" type="checkbox" /> 全选当前结果</label>
+        <span id="selected-count">已选 0 条</span>
+        <div class="audit-bulk-actions">
+          <button id="bulk-approve" type="button" class="audit-btn is-primary" disabled>批量通过</button>
+          <button id="bulk-reject" type="button" class="audit-btn" disabled>批量驳回</button>
+          <button id="bulk-clear" type="button" class="audit-ghost" disabled>取消选择</button>
+        </div>
+      </div>
+
       <p id="status" class="audit-status" role="status"></p>
       <div id="list"></div>
     </section>
+
+    <div id="toast" class="audit-toast" role="status" hidden></div>
+
+    <dialog id="reject-dialog" class="audit-dialog">
+      <form method="dialog" id="reject-form">
+        <h2 id="reject-title">驳回修订</h2>
+        <p class="audit-dialog-sub">理由会展示给投稿人，尽量写清楚缺什么、错在哪。</p>
+        <div class="audit-presets" id="reject-presets">
+          <button type="button" data-reason="资料不完整，缺少可核实的信息。">资料不完整</button>
+          <button type="button" data-reason="格式不符合条目规范，请按正文/神器表的要求填写。">格式不对</button>
+          <button type="button" data-reason="与当前条目或作者原始资料冲突，无法确认以哪边为准。">内容冲突</button>
+          <button type="button" data-reason="无法核实来源，暂不收录。">无法核实</button>
+        </div>
+        <textarea id="reject-note" rows="3" placeholder="驳回理由（必填）"></textarea>
+        <div class="audit-dialog-actions">
+          <button type="button" id="reject-cancel" class="audit-btn">取消</button>
+          <button type="button" id="reject-confirm" class="audit-btn is-danger">确认驳回</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="help-dialog" class="audit-dialog">
+      <form method="dialog">
+        <h2>键盘快捷键</h2>
+        <table class="audit-keys">
+          <tr><th>J / K</th><td>下一条 / 上一条</td></tr>
+          <tr><th>A</th><td>通过当前条目</td></tr>
+          <tr><th>R</th><td>驳回当前条目</td></tr>
+          <tr><th>U</th><td>撤回待审（已通过的条目）</td></tr>
+          <tr><th>F</th><td>写回已通过的修订</td></tr>
+          <tr><th>/</th><td>聚焦搜索框</td></tr>
+          <tr><th>Esc</th><td>关闭弹窗 / 取消焦点</td></tr>
+        </table>
+        <div class="audit-dialog-actions"><button type="submit" class="audit-btn is-primary">知道了</button></div>
+      </form>
+    </dialog>
   </main>
 </BaseLayout>
 
@@ -326,15 +396,128 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
 
+  type AuditItem = any;
+  let items: AuditItem[] = [];
+  const selected = new Set<number>();
+  let focused = -1;
+  let rejectTargets: number[] = [];
+  let busy = false;
+  let lastLoaded = 0;
+  let toastTimer = 0;
+
+  const STATUS_TEXT: Record<string, string> = {
+    pending: '待审', approved: '待写回', applied: '已写回', rejected: '已驳回', conflict: '冲突',
+  };
+  const searchEl = $('audit-search') as HTMLInputElement;
+  const modeEl = $('audit-mode') as HTMLSelectElement;
+  const sortEl = $('audit-sort') as HTMLSelectElement;
+  const selectAllEl = $('select-all') as HTMLInputElement;
+
+  const relTime = (ts: number) => {
+    const diff = Date.now() - ts;
+    if (!Number.isFinite(diff) || diff < 0) return '刚刚';
+    const min = Math.floor(diff / 60000);
+    if (min < 60) return min <= 1 ? '刚刚' : min + ' 分钟前';
+    const hour = Math.floor(min / 60);
+    if (hour < 24) return hour + ' 小时前';
+    const day = Math.floor(hour / 24);
+    if (day < 30) return day + ' 天前';
+    return new Date(ts).toLocaleDateString();
+  };
+
+  function toast(text: string, undo?: { label: string; run: () => void }) {
+    const box = $('toast')!;
+    box.replaceChildren(document.createTextNode(text));
+    if (undo) {
+      const btn = el('button', 'audit-toast-action', undo.label) as HTMLButtonElement;
+      btn.type = 'button';
+      btn.addEventListener('click', () => { box.hidden = true; undo.run(); });
+      box.append(btn);
+    }
+    box.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => { box.hidden = true; }, 6000);
+  }
+
+  function currentRows(): AuditItem[] {
+    const q = searchEl.value.trim().toLowerCase();
+    const mode = modeEl.value;
+    const rows = items.filter((row) => {
+      if (mode && row.mode !== mode) return false;
+      if (!q) return true;
+      return `${row.map_slug} ${row.submitter ?? ''} ${row.id} ${STATUS_TEXT[row.status] ?? row.status}`.toLowerCase().includes(q);
+    });
+    rows.sort((a, b) => {
+      const av = Number(a.created_at) || 0;
+      const bv = Number(b.created_at) || 0;
+      return sortEl.value === 'new' ? bv - av : av - bv;
+    });
+    return rows;
+  }
+
+  function updateBulk() {
+    const bar = $('bulk-bar')!;
+    const rows = currentRows();
+    const selectable = rows.filter((row) => row.status === 'pending' || row.status === 'approved');
+    bar.hidden = !(status === 'pending' || status === 'approved') || items.length === 0;
+    $('selected-count')!.textContent = `已选 ${selected.size} 条`;
+    const approveBtn = $('bulk-approve') as HTMLButtonElement;
+    const rejectBtn = $('bulk-reject') as HTMLButtonElement;
+    const clearBtn = $('bulk-clear') as HTMLButtonElement;
+    const isPending = status === 'pending';
+    approveBtn.textContent = isPending ? '批量通过' : '批量撤回待审';
+    rejectBtn.hidden = !isPending;
+    approveBtn.disabled = busy || selected.size === 0;
+    rejectBtn.disabled = busy || selected.size === 0;
+    clearBtn.disabled = busy || selected.size === 0;
+    selectAllEl.checked = selectable.length > 0 && selectable.every((row) => selected.has(row.id));
+    selectAllEl.indeterminate = !selectAllEl.checked && selectable.some((row) => selected.has(row.id));
+    $('audit-shown')!.textContent = `显示 ${rows.length} / 共 ${items.length}`;
+  }
+
+  function rowById(id: number): AuditItem | undefined {
+    return items.find((row) => row.id === id);
+  }
+
   function card(row: any): HTMLElement {
-    const box = el('article', 'audit-card');
+    const box = el('article', 'audit-card') as HTMLElement;
+    box.dataset.id = String(row.id);
+    box.dataset.status = row.status;
+    box.tabIndex = 0;
     let payload: Record<string, any> = {};
     try { payload = JSON.parse(String(row.payload ?? '{}')); } catch {}
     const head = el('div', 'audit-card-head');
-    head.append(el('strong', '', `${row.map_slug} · ${row.mode === 'single' ? '单项' : '整页'}修订 #${row.id}`));
+    const left = el('div', 'audit-card-title');
+    if (row.status === 'pending' || row.status === 'approved') {
+      const check = el('input', 'audit-row-check') as HTMLInputElement;
+      check.type = 'checkbox';
+      check.checked = selected.has(row.id);
+      check.setAttribute('aria-label', `选择修订 #${row.id}`);
+      check.addEventListener('click', (event) => event.stopPropagation());
+      check.addEventListener('change', () => {
+        if (check.checked) selected.add(row.id); else selected.delete(row.id);
+        updateBulk();
+      });
+      left.append(check);
+    }
+    const mapLink = el('a', 'audit-map', row.map_slug) as HTMLAnchorElement;
+    mapLink.href = `/maps/${encodeURIComponent(row.map_slug)}/`;
+    mapLink.target = '_blank';
+    mapLink.rel = 'noopener';
+    mapLink.addEventListener('click', (event) => event.stopPropagation());
+    left.append(mapLink);
+    left.append(el('span', 'audit-id', '#' + row.id));
+    left.append(el('span', 'audit-mode', row.mode === 'single' ? '单项' : '整页'));
+    head.append(left);
     head.append(badge(String(row.submitter ?? '匿名')));
     box.append(head);
-    box.append(el('p', 'audit-meta', `${new Date(Number(row.created_at)).toLocaleString()} · ${row.status}`));
+
+    const meta = el('p', 'audit-meta');
+    const time = el('time', '', relTime(Number(row.created_at)));
+    time.title = new Date(Number(row.created_at)).toLocaleString();
+    meta.append(time, document.createTextNode(' · ' + (STATUS_TEXT[row.status] ?? row.status)));
+    box.append(meta);
+
     const rows = el('div', 'audit-summary');
     for (const line of payloadSummary(payload)) rows.append(el('p', '', line));
     box.append(rows);
@@ -342,44 +525,59 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     diff.append(el('p', 'audit-current', '正在读取现在的值…'));
     box.append(diff);
     void revisionSnapshot(row.map_slug).then((snap) => paintRevisionDiff(diff, payload, snap));
+
     const acts = el('div', 'audit-card-actions');
     if (row.status === 'pending') {
       const ok = el('button', 'audit-btn is-primary', '通过，攒着');
       const no = el('button', 'audit-btn', '驳回');
       ok.addEventListener('click', () => void review(row.id, 'approve'));
-      no.addEventListener('click', () => {
-        const reason = window.prompt('驳回理由（会展示给投稿人）', '');
-        if (reason !== null) void review(row.id, 'reject', reason);
-      });
+      no.addEventListener('click', () => openReject([row.id]));
       acts.append(ok, no);
-    } else {
+    } else if (row.status === 'approved') {
       const undo = el('button', 'audit-btn', '撤回待审');
       undo.addEventListener('click', () => void review(row.id, 'unstage'));
       acts.append(undo);
     }
     box.append(acts);
+
+    box.addEventListener('click', () => {
+      const nodes = [...list.querySelectorAll<HTMLElement>('.audit-card')];
+      focused = nodes.indexOf(box);
+    });
     return box;
   }
 
-  function render(items: any[]) {
+  function renderRows() {
+    const rows = currentRows();
     list.replaceChildren();
-    if (!items.length) {
-    const msg = status === 'pending' ? '没有待审内容。' : status === 'approved' ? '没有待写回内容。' : '这一类暂时没有记录。';
-    list.append(el('p', 'audit-empty', msg));
-    return;
-  }
-    for (const row of items) list.append(card(row));
+    if (!rows.length) {
+      const msg = items.length
+        ? '当前筛选下没有结果，清空搜索或换一个类型试试。'
+        : status === 'pending' ? '没有待审内容。' : status === 'approved' ? '没有待写回内容。' : '这一类暂时没有记录。';
+      list.append(el('p', 'audit-empty', msg));
+      updateBulk();
+      return;
+    }
+    for (const row of rows) list.append(card(row));
+    if (focused >= rows.length) focused = rows.length - 1;
+    updateBulk();
   }
 
-  async function load() {
+  async function load(keepScroll = false, silent = false): Promise<boolean> {
+    const y = window.scrollY;
     const { status: code, data } = await api(`/api/admin/page-revisions?status=${status}`);
-    if (code !== 200) { setStatus(data?.error ?? '读取失败', true); return; }
+    if (code !== 200) { setStatus(data?.error ?? '读取失败', true); return false; }
     counts = data.counts ?? {};
+    items = Array.isArray(data.items) ? data.items : [];
+    for (const id of [...selected]) if (!rowById(id)) selected.delete(id);
     $('count-pending')!.textContent = String(counts.pending ?? 0);
     $('count-approved')!.textContent = String(counts.approved ?? 0);
     $('flush')!.hidden = !(counts.approved > 0);
-    render(Array.isArray(data.items) ? data.items : []);
-    setStatus(`已连接 · 待审 ${counts.pending ?? 0} · 待写回 ${counts.approved ?? 0}`);
+    renderRows();
+    lastLoaded = Date.now();
+    if (!silent) setStatus(`待审 ${counts.pending ?? 0} · 待写回 ${counts.approved ?? 0} · 已刷新 ${new Date(lastLoaded).toLocaleTimeString()}`);
+    if (keepScroll) requestAnimationFrame(() => window.scrollTo(0, y));
+    return true;
   }
 
   async function review(id: number, action: 'approve' | 'reject' | 'unstage', rejectNote = '') {
@@ -388,62 +586,317 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       body: JSON.stringify({ id, action, rejectNote, reviewer: reviewerEl.value.trim() || '审核员' }),
     });
     if (code !== 200) { setStatus(data?.error ?? '操作失败', true); return; }
-    await load();
+    selected.delete(id);
+    await load(true);
+    if (action === 'approve') toast(`已通过 #${id}，可继续审核或写回`, { label: '撤回', run: () => void review(id, 'unstage') });
+    if (action === 'reject') toast(`已驳回 #${id}`);
+    if (action === 'unstage') toast(`已撤回 #${id} 到待审`);
+  }
+
+  async function batchReview(action: 'approve' | 'reject' | 'unstage', note = '') {
+    const ids = [...selected];
+    if (!ids.length || busy) return;
+    busy = true;
+    updateBulk();
+    setStatus(`正在处理 ${ids.length} 条…`);
+    let ok = 0;
+    for (const id of ids) {
+      const { status: code } = await api('/api/admin/page-revisions', {
+        method: 'POST',
+        body: JSON.stringify({ id, action, rejectNote: note, reviewer: reviewerEl.value.trim() || '审核员' }),
+      });
+      if (code === 200) { ok += 1; selected.delete(id); }
+    }
+    busy = false;
+    await load(true);
+    updateBulk();
+    toast(`已处理 ${ok} / ${ids.length} 条`);
+  }
+
+  function openReject(ids: number[]) {
+    rejectTargets = ids;
+    $('reject-title')!.textContent = ids.length > 1 ? `批量驳回 ${ids.length} 条修订` : `驳回修订 #${ids[0]}`;
+    const note = $('reject-note') as HTMLTextAreaElement;
+    note.value = '';
+    ($('reject-confirm') as HTMLButtonElement).disabled = true;
+    const dlg = $('reject-dialog') as HTMLDialogElement;
+    dlg.showModal();
+    window.setTimeout(() => note.focus(), 30);
   }
 
   async function flush() {
     if (!window.confirm('把全部已通过的修订写回 data/content？会产生一个 commit，并触发一次重建。')) return;
     const { status: code, data } = await api('/api/admin/page-revisions/flush', { method: 'POST', body: '{}' });
     if (code !== 200) { setStatus(data?.error ?? '写回失败', true); return; }
-    await load();
-    setStatus(data.count ? `已写回 ${data.count} 条修订` : '没有待写回内容');
+    await load(true);
+    toast(data.count ? `已写回 ${data.count} 条修订，等待重新构建` : '没有待写回内容');
   }
 
-  $('connect')!.addEventListener('click', () => {
+  async function connect() {
     token = tokenEl.value.trim();
     reviewer = reviewerEl.value.trim();
+    if (!token) { $('login-status')!.textContent = '请先填管理密钥。'; return; }
     localStorage.setItem('ze-audit-token', token);
     localStorage.setItem('ze-audit-reviewer', reviewer);
     panel.hidden = false;
-    void load();
+    const ok = await load();
+    if (ok) {
+      $('login-fields')!.hidden = true;
+      $('login-summary')!.hidden = false;
+      $('login-reviewer')!.textContent = reviewer || '审核员';
+      $('login-status')!.textContent = '';
+    }
+  }
+
+  function forget() {
+    token = '';
+    localStorage.removeItem('ze-audit-token');
+    panel.hidden = true;
+    items = [];
+    selected.clear();
+    $('login-fields')!.hidden = false;
+    $('login-summary')!.hidden = true;
+    $('login-status')!.textContent = '已清除本机保存的密钥。';
+  }
+
+  $('connect')!.addEventListener('click', () => void connect());
+  $('change-token')!.addEventListener('click', () => {
+    $('login-fields')!.hidden = false;
+    $('login-summary')!.hidden = true;
+    tokenEl.focus();
   });
-  $('refresh')!.addEventListener('click', () => void load());
+  $('refresh')!.addEventListener('click', () => void load(true));
   $('flush')!.addEventListener('click', () => void flush());
-  $('forget')!.addEventListener('click', () => { token = ''; localStorage.removeItem('ze-audit-token'); panel.hidden = true; });
+  $('forget')!.addEventListener('click', forget);
+  searchEl.addEventListener('input', renderRows);
+  modeEl.addEventListener('change', renderRows);
+  sortEl.addEventListener('change', renderRows);
+  selectAllEl.addEventListener('change', () => {
+    const rows = currentRows().filter((row) => row.status === 'pending' || row.status === 'approved');
+    if (selectAllEl.checked) for (const row of rows) selected.add(row.id);
+    else selected.clear();
+    for (const check of list.querySelectorAll<HTMLInputElement>('.audit-row-check')) {
+      const id = Number(check.closest<HTMLElement>('.audit-card')?.dataset.id);
+      check.checked = selected.has(id);
+    }
+    updateBulk();
+  });
+  $('bulk-clear')!.addEventListener('click', () => {
+    selected.clear();
+    for (const check of list.querySelectorAll<HTMLInputElement>('.audit-row-check')) check.checked = false;
+    updateBulk();
+  });
+  $('bulk-approve')!.addEventListener('click', () => void batchReview(status === 'pending' ? 'approve' : 'unstage'));
+  $('bulk-reject')!.addEventListener('click', () => { if (selected.size) openReject([...selected]); });
+  $('audit-help')!.addEventListener('click', () => ($('help-dialog') as HTMLDialogElement).showModal());
+
+  const rejectNote = $('reject-note') as HTMLTextAreaElement;
+  rejectNote.addEventListener('input', () => {
+    ($('reject-confirm') as HTMLButtonElement).disabled = !rejectNote.value.trim();
+  });
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('#reject-presets button')) {
+    btn.addEventListener('click', () => {
+      rejectNote.value = btn.dataset.reason ?? '';
+      rejectNote.dispatchEvent(new Event('input'));
+      rejectNote.focus();
+    });
+  }
+  $('reject-cancel')!.addEventListener('click', () => ($('reject-dialog') as HTMLDialogElement).close());
+  $('reject-confirm')!.addEventListener('click', () => {
+    const note = rejectNote.value.trim();
+    if (!note) return;
+    const ids = [...rejectTargets];
+    ($('reject-dialog') as HTMLDialogElement).close();
+    if (ids.length === 1) void review(ids[0], 'reject', note);
+    else void batchReview('reject', note);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (document.querySelector('dialog[open]')) return;
+    const target = event.target as HTMLElement | null;
+    if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) {
+      if (event.key === 'Escape') target.blur();
+      return;
+    }
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const nodes = [...list.querySelectorAll<HTMLElement>('.audit-card')];
+    if (event.key === '/') { event.preventDefault(); searchEl.focus(); return; }
+    if (event.key === '?') { event.preventDefault(); ($('help-dialog') as HTMLDialogElement).showModal(); return; }
+    if (!nodes.length) return;
+    const move = (step: number) => {
+      event.preventDefault();
+      focused = Math.max(0, Math.min(nodes.length - 1, focused + step));
+      nodes.forEach((node, index) => node.classList.toggle('is-focus', index === focused));
+      nodes[focused].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    if (event.key === 'j' || event.key === 'J') { if (focused < 0) focused = -1; move(1); return; }
+    if (event.key === 'k' || event.key === 'K') { if (focused < 0) focused = 0; move(-1); return; }
+    if (focused < 0) return;
+    const row = rowById(Number(nodes[focused]?.dataset.id));
+    if (!row) return;
+    if (event.key === 'a' || event.key === 'A') { if (row.status === 'pending') { event.preventDefault(); void review(row.id, 'approve'); } return; }
+    if (event.key === 'r' || event.key === 'R') { if (row.status === 'pending') { event.preventDefault(); openReject([row.id]); } return; }
+    if (event.key === 'u' || event.key === 'U') { if (row.status === 'approved') { event.preventDefault(); void review(row.id, 'unstage'); } return; }
+    if (event.key === 'f' || event.key === 'F') { event.preventDefault(); void flush(); }
+  });
+
   for (const btn of document.querySelectorAll<HTMLButtonElement>('.audit-tabs button')) btn.addEventListener('click', () => {
     status = btn.dataset.status || 'pending';
+    selected.clear();
+    focused = -1;
     for (const other of document.querySelectorAll('.audit-tabs button')) other.classList.toggle('is-on', other === btn);
     void load();
   });
-  if (token) { panel.hidden = false; void load(); }
+
+  window.setInterval(() => {
+    if (panel.hidden || busy || document.visibilityState !== 'visible') return;
+    if (document.querySelector('dialog[open]')) return;
+    if (selected.size || focused >= 0 || window.scrollY > 80) return;
+    const active = document.activeElement as HTMLElement | null;
+    if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) return;
+    void load(true, true);
+  }, 60000);
+
+  if (token) {
+    panel.hidden = false;
+    void load().then((ok) => {
+      if (!ok) return;
+      $('login-fields')!.hidden = true;
+      $('login-summary')!.hidden = false;
+      $('login-reviewer')!.textContent = reviewer || '审核员';
+    });
+  }
+
 </script>
 
 <style is:global>
-  .audit-page { max-width: 1080px; margin: 0 auto; padding: 96px 20px 80px; }
-  .audit-head { display:flex; justify-content:space-between; gap:24px; align-items:flex-end; margin-bottom:24px; }
-  .audit-head h1 { margin:0; font-size:clamp(30px,4vw,46px); }
-  .audit-head p { margin:8px 0 0; color:var(--muted); line-height:1.7; }
-  .audit-kicker { font-size:11px; letter-spacing:.16em; font-weight:800; color:var(--accent); }
-  .audit-link { color:var(--accent); text-decoration:none; font-size:13px; }
-  .audit-login, .audit-card, .audit-bar { border:1px solid var(--border); border-radius:12px; background:var(--card); }
-  .audit-login { display:flex; flex-wrap:wrap; gap:12px; align-items:end; padding:16px; }
-  .audit-login label { display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--muted); }
-  .audit-login input { width:240px; padding:9px 10px; border:1px solid var(--border); border-radius:7px; background:var(--input); color:var(--text); }
-  .audit-login button, .audit-btn, .audit-actions button { border:1px solid var(--border); border-radius:7px; padding:8px 12px; background:var(--card); color:var(--text); cursor:pointer; }
-  .audit-login button, .audit-btn.is-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .audit-login p, .audit-status { flex-basis:100%; margin:0; color:var(--muted); font-size:13px; }
-  .audit-status.is-bad { color:#e5484d; }
-  .audit-bar { position:sticky; top:12px; z-index:2; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:12px; margin:16px 0; }
-  .audit-tabs, .audit-actions { display:flex; gap:8px; flex-wrap:wrap; }
-  .audit-tabs button { border:1px solid var(--border); border-radius:999px; padding:7px 12px; background:transparent; color:var(--muted); cursor:pointer; }
-  .audit-tabs button.is-on { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .audit-card { padding:16px; margin:12px 0; }
-  .audit-card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .audit-badge { padding:2px 8px; border:1px solid var(--border); border-radius:999px; color:var(--muted); font-size:11px; }
-  .audit-meta, .audit-current { color:var(--muted); font-size:12px; margin:6px 0; }
-  .audit-summary { font-size:13px; line-height:1.8; }
-  .audit-summary p { margin:0; }
-  .audit-card-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-  .audit-empty { padding:36px 0; text-align:center; color:var(--muted); }
-  @media (max-width:640px) { .audit-head { flex-direction:column; align-items:flex-start; } .audit-login input { width:100%; } }
+/* ---------- 审核台 ---------- */
+.audit-page { max-width: 1120px; margin: 0 auto; padding: 84px 20px 72px; }
+.audit-head { display:flex; justify-content:space-between; gap:24px; align-items:flex-end; margin-bottom:22px; }
+.audit-head h1 { margin:0; font-family:var(--font-serif); font-size:clamp(30px,4vw,44px); font-weight:600; color:var(--text); }
+.audit-head p { margin:8px 0 0; color:var(--muted); line-height:1.7; }
+.audit-head code { padding:1px 5px; border:1px solid var(--line); background:var(--panel-2); border-radius:3px; font-size:12px; }
+.audit-kicker { font-size:11px; letter-spacing:.16em; font-weight:800; color:var(--accent); }
+.audit-link { color:var(--link); text-decoration:none; font-size:13px; }
+
+.audit-login, .audit-card, .audit-bar, .audit-tools, .audit-bulk {
+  border:1px solid var(--line); border-radius:4px; background:var(--panel);
+}
+.audit-login { padding:14px 16px; margin-bottom:14px; }
+.audit-login-fields { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; }
+.audit-login label { display:flex; flex-direction:column; gap:5px; font-size:12px; color:var(--muted); }
+.audit-login input { width:260px; padding:8px 10px; border:1px solid var(--line-strong); border-radius:4px; background:var(--paper); color:var(--text); font:inherit; font-size:13px; }
+.audit-login-summary { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); }
+.audit-login-summary b { color:var(--text); font-weight:600; }
+.audit-dot { width:7px; height:7px; border-radius:50%; background:var(--accent-3); display:inline-block; }
+.audit-login p, .audit-status { margin:8px 0 0; color:var(--muted); font-size:12.5px; }
+.audit-status { margin:10px 2px 4px; }
+.audit-status.is-bad { color:#b4413b; }
+
+.audit-bar { position:sticky; top:64px; z-index:5; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding:10px 12px; margin:12px 0 10px; backdrop-filter:blur(6px); }
+.audit-tabs, .audit-actions { display:flex; gap:6px; flex-wrap:wrap; }
+.audit-tabs button, .audit-actions button {
+  border:1px solid var(--line-strong); border-radius:999px; padding:6px 12px;
+  background:transparent; color:var(--muted); font:inherit; font-size:12.5px; cursor:pointer;
+}
+.audit-tabs button:hover, .audit-actions button:hover { border-color:var(--accent); color:var(--accent); }
+.audit-tabs button.is-on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.audit-tabs b { font-weight:600; margin-left:3px; }
+
+.audit-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 12px; margin-bottom:8px; }
+.audit-tools input[type="search"] { flex:1 1 280px; min-width:200px; padding:8px 10px; border:1px solid var(--line-strong); border-radius:4px; background:var(--paper); color:var(--text); font:inherit; font-size:13px; }
+.audit-tools select { padding:8px 9px; border:1px solid var(--line-strong); border-radius:4px; background:var(--paper); color:var(--text); font:inherit; font-size:12.5px; }
+.audit-shown { color:var(--faint); font-size:12px; margin-left:auto; }
+.audit-ghost { border:0; background:none; color:var(--muted); font:inherit; font-size:12.5px; cursor:pointer; padding:6px 8px; }
+.audit-ghost:hover { color:var(--accent); }
+
+.audit-bulk { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:9px 12px; margin-bottom:10px; background:var(--panel-2); }
+.audit-check { display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted); cursor:pointer; }
+.audit-bulk > span { font-size:12px; color:var(--faint); }
+.audit-bulk-actions { display:flex; gap:6px; margin-left:auto; }
+
+.audit-btn {
+  border:1px solid var(--line-strong); border-radius:4px; padding:7px 12px;
+  background:var(--panel); color:var(--text); font:inherit; font-size:12.5px; cursor:pointer;
+}
+.audit-btn:hover { border-color:var(--accent); color:var(--accent); }
+.audit-btn:disabled { opacity:.45; cursor:not-allowed; }
+.audit-btn.is-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.audit-btn.is-primary:hover { filter:brightness(1.06); color:#fff; }
+.audit-btn.is-danger { background:#a63d33; border-color:#a63d33; color:#fff; }
+
+.audit-card { padding:16px 18px; margin:10px 0; scroll-margin:90px; }
+.audit-card.is-focus { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+.audit-card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.audit-card-title { display:flex; align-items:center; gap:9px; min-width:0; flex-wrap:wrap; }
+.audit-row-check { width:15px; height:15px; accent-color:var(--accent); cursor:pointer; }
+.audit-map { font-family:var(--font-mono); font-size:14px; font-weight:600; color:var(--link); text-decoration:none; }
+.audit-map:hover { text-decoration:underline; }
+.audit-id { color:var(--faint); font-size:12px; font-family:var(--font-mono); }
+.audit-mode { padding:1px 6px; border:1px solid var(--line-strong); border-radius:3px; color:var(--muted); font-size:11px; }
+.audit-badge { padding:2px 8px; border:1px solid var(--line-strong); border-radius:999px; color:var(--muted); font-size:11px; white-space:nowrap; }
+.audit-meta { color:var(--faint); font-size:12px; margin:6px 0; }
+.audit-meta time { color:var(--muted); }
+.audit-summary { font-size:13px; line-height:1.8; color:var(--ink-soft); }
+.audit-summary p { margin:0; }
+.audit-current { color:var(--faint); font-size:12px; margin:6px 0; }
+.audit-card-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+
+/* 修订对比 */
+.page-revision-change { margin-top:14px; }
+.page-revision-change:first-child { margin-top:4px; }
+.page-revision-label { margin:0 0 6px; font-size:12.5px; font-weight:600; color:var(--text); }
+.admin-diff { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.admin-pane { border:1px solid var(--line); border-radius:4px; padding:8px 10px; background:var(--paper); min-width:0; }
+.admin-pane.is-old { border-left:3px solid var(--line-strong); }
+.admin-pane.is-new { border-left:3px solid var(--accent); }
+.admin-pane-label { display:block; font-size:11px; letter-spacing:.04em; color:var(--faint); margin-bottom:4px; }
+.admin-pane-text { color:var(--text); font-size:13px; line-height:1.75; white-space:pre-wrap; word-break:break-word; }
+.admin-pane-text.is-clamped { display:-webkit-box; -webkit-line-clamp:8; -webkit-box-orient:vertical; overflow:hidden; }
+.admin-pane-rich { color:var(--text); font-size:13px; line-height:1.75; }
+.admin-pane-rich p { margin:0 0 8px; }
+.admin-pane-more { margin-top:6px; border:0; background:none; color:var(--link); font:inherit; font-size:12px; cursor:pointer; padding:0; }
+.audit-empty { padding:36px 0; text-align:center; color:var(--muted); }
+
+/* 弹窗 / 提示 */
+.audit-dialog { width:min(520px, calc(100vw - 32px)); border:1px solid var(--line-strong); border-radius:6px; background:var(--panel); color:var(--text); padding:20px 22px; }
+.audit-dialog::backdrop { background:rgba(20,16,12,.45); }
+.audit-dialog h2 { margin:0 0 4px; font-family:var(--font-serif); font-size:20px; font-weight:600; }
+.audit-dialog-sub { margin:0 0 12px; color:var(--muted); font-size:12.5px; }
+.audit-presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.audit-presets button { border:1px solid var(--line-strong); border-radius:999px; background:var(--paper); color:var(--muted); font:inherit; font-size:12px; padding:5px 10px; cursor:pointer; }
+.audit-presets button:hover { border-color:var(--accent); color:var(--accent); }
+.audit-dialog textarea { width:100%; box-sizing:border-box; border:1px solid var(--line-strong); border-radius:4px; background:var(--paper); color:var(--text); font:inherit; font-size:13px; padding:9px 10px; resize:vertical; }
+.audit-dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+.audit-keys { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0 4px; }
+.audit-keys th { text-align:left; width:110px; padding:6px 0; font-family:var(--font-mono); color:var(--accent); font-weight:600; border-bottom:1px solid var(--line); }
+.audit-keys td { padding:6px 0; color:var(--ink-soft); border-bottom:1px solid var(--line); }
+.audit-toast {
+  position:fixed; left:22px; bottom:22px; z-index:20;
+  display:flex; align-items:center; gap:12px;
+  padding:10px 14px; border:1px solid var(--line-strong); border-radius:4px;
+  background:var(--panel); color:var(--text); font-size:13px;
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+.audit-toast[hidden] { display:none; }
+.audit-toast-action { border:0; background:none; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; padding:0; }
+
+@media (max-width:760px) {
+  .audit-page { padding-top:76px; }
+  .audit-head { flex-direction:column; align-items:flex-start; }
+  .audit-login input { width:100%; }
+  .audit-bar { position:static; }
+  .admin-diff { grid-template-columns:1fr; }
+  .audit-shown { margin-left:0; }
+}
+
+.audit-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+
 </style>
