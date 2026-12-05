@@ -513,3 +513,19 @@ body.preview-page { background: #0e1116; }
   border-left: 3px solid var(--line-strong);
   color: var(--muted);
 }
+
+/* 首页底部贡献区：两种主题都保证可读 */
+.wk-contrib h2 { color: var(--text); }
+.wk-contrib p { color: var(--muted); }
+.wk-contrib .wk-btn-primary { color: #fff; }
+:root[data-theme="dark"] .wk-contrib {
+  background: var(--panel) !important;
+  border-color: var(--line-strong) !important;
+}
+:root[data-theme="dark"] .wk-contrib h2 { color: var(--text); }
+:root[data-theme="dark"] .wk-contrib p { color: var(--muted); }
+:root[data-theme="dark"] .wk-contrib .wk-btn-primary {
+  background: #b4553a !important;
+  border-color: #b4553a !important;
+  color: #fff !important;
+}

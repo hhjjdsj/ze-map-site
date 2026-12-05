@@ -12,6 +12,8 @@ const tagCounts = new Map<string, number>();
 for (const map of maps) for (const tag of map.data.tags ?? []) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
 const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 16);
 const totalEntities = maps.reduce((sum, m) => sum + (Number(m.data.entityCount) || 0), 0);
+const nameOf = (m: any) => String(m.data.title || m.data.titleEn || m.id).trim();
+const enOf = (m: any) => (m.data.titleEn && m.data.titleEn !== nameOf(m) ? m.data.titleEn : '');
 
 const authorName = spotlight?.data.author ?? spotlight?.data.uploader ?? '未知';
 const spotlightSummary = String(spotlight?.data.summary ?? '').replace(/\*\*/g, '').replace(/\n+/g, ' ').trim()
@@ -69,8 +71,8 @@ const spotlightSummary = String(spotlight?.data.summary ?? '').replace(/\*\*/g, 
             {updated.map(({ map, date }) => (
               <li>
                 <div>
-                  <a href={`/maps/${map.id}/`}>{map.data.title}</a>
-                  <small>{map.data.titleEn} · {map.data.difficulty}</small>
+                  <a href={`/maps/${map.id}/`}>{nameOf(map)}</a>
+                  {enOf(map) && <small>{enOf(map)} · {map.data.difficulty}</small>}
                 </div>
                 <span class="wk-list-meta">{date}</span>
               </li>
@@ -87,8 +89,8 @@ const spotlightSummary = String(spotlight?.data.summary ?? '').replace(/\*\*/g, 
                 {added.map(({ map, date }) => (
                   <li>
                     <div>
-                      <a href={`/maps/${map.id}/`}>{map.data.title}</a>
-                      <small>{map.data.titleEn} · 工坊发布</small>
+                      <a href={`/maps/${map.id}/`}>{nameOf(map)}</a>
+                      {enOf(map) && <small>{enOf(map)} · 工坊发布</small>}
                     </div>
                     <span class="wk-list-meta">{date}</span>
                   </li>
