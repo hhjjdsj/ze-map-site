@@ -1,5 +1,66 @@
 {
   "workshopId": "3615320619",
-  "fetchedAt": "2026-12-06T10:27:10.826Z",
-  "entries": []
+  "fetchedAt": "2026-12-07T04:47:34.191Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 24 日 下午 3:10",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "修复game player equip\n修复脚本"
+    },
+    {
+      "date": "更新于：10 月 18 日 下午 5:06",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "更新sky_occluder，解决透视问题。\n更新音频文件，控制台不再报错。"
+    },
+    {
+      "date": "更新于：10 月 14 日 上午 10:47",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "重新打包"
+    },
+    {
+      "date": "更新于：10 月 14 日 上午 10:03",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "修复hud歌词可能存在的问题"
+    },
+    {
+      "date": "更新于：10 月 9 日 上午 12:52",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "更新另外两首歌的hud\n加了点神兵的血量"
+    },
+    {
+      "date": "更新于：9 月 30 日 下午 11:05",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "更新了hud血条，歌词\n删除了每一关的僵尸地速加成\n门关闭的时候夹到僵尸就处死僵尸"
+    },
+    {
+      "date": "更新于：9 月 11 日 上午 11:24",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "some fixes"
+    },
+    {
+      "date": "更新于：9 月 4 日 下午 4:50",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "重做血条\n修复秒杀粒子\n删除一首额外歌曲"
+    },
+    {
+      "date": "更新于：8 月 22 日 上午 2:02",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "恢复0.8-1.4的默认刀频"
+    },
+    {
+      "date": "更新于：8 月 20 日 下午 12:17",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "fix bug"
+    }
+  ]
 }

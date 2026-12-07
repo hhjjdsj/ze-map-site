@@ -1,5 +1,54 @@
 {
   "workshopId": "3813957018",
-  "fetchedAt": "2026-12-06T10:27:16.011Z",
-  "entries": []
+  "fetchedAt": "2026-12-07T04:47:53.902Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 13 日 上午 12:49",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "-逃亡路肌肉男出现时间延后2s\n-增加了灯光的亮灭提示"
+    },
+    {
+      "date": "更新于：11 月 7 日 下午 5:25",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "-修改了一些灯光效果（太暗了）\n-修复了一个双开门\n本来想压缩一下音频但感觉听感不行 所以不作修改"
+    },
+    {
+      "date": "更新于：10 月 14 日 下午 5:14",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "-再次尝试修复tp BUG"
+    },
+    {
+      "date": "更新于：10 月 13 日 下午 11:32",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "-修复了exg社区第二轮轮回的bugTp\n-拉高了地板高度方便让神秘超母操作"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 11:34",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "-修复了左右为男的问题（真的很吓人\n-修复了第二周!ztele 僵尸可以到健身房外面的问题"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 3:09",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "-改个预览图片"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 3:02",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "-修复了传送多次fade黑屏\n-修复了结尾vent概率压死人\n-增加了逃亡路方向提示\n-增加了bgm的数量\n谁还有多余obj"
+    },
+    {
+      "date": "更新于：10 月 5 日 下午 5:58",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "Created ze_grm_or_jail."
+    }
+  ]
 }

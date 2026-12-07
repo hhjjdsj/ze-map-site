@@ -1,5 +1,54 @@
 {
   "workshopId": "3534202620",
-  "fetchedAt": "2026-12-06T10:27:05.297Z",
-  "entries": []
+  "fetchedAt": "2026-12-07T04:47:09.784Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 14 日 上午 11:14",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "修复可能出现的hud问题"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 1:49",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "用hud更新地图关卡提示与僵尸神器提示"
+    },
+    {
+      "date": "更新于：4 月 26 日 上午 3:44",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "FIX bug"
+    },
+    {
+      "date": "更新于：2025 年 9 月 18 日 下午 1:24",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "fix bug"
+    },
+    {
+      "date": "更新于：2025 年 9 月 2 日 上午 1:49",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "fix bug\nadd infinite_ammo in stage1 end"
+    },
+    {
+      "date": "更新于：2025 年 7 月 27 日 下午 12:26",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "fix bugs"
+    },
+    {
+      "date": "更新于：2025 年 7 月 26 日 上午 3:25",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "fix bug"
+    },
+    {
+      "date": "更新于：2025 年 7 月 25 日 下午 6:33",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "Created ze_hsc."
+    }
+  ]
 }

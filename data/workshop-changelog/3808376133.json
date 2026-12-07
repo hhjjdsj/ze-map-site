@@ -1,5 +1,66 @@
 {
   "workshopId": "3808376133",
-  "fetchedAt": "2026-12-06T10:26:36.109Z",
-  "entries": []
+  "fetchedAt": "2026-12-07T04:45:30.218Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 16 日 上午 1:49",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "Fixed the Memories parry sword not appearing in first-person after pickup."
+    },
+    {
+      "date": "更新于：10 月 10 日 上午 1:31",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "rename vpk/workshop name"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 8:03",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "test"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 9:57",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "test"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 6:51",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "test"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 3:20",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "test"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 2:59",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "test"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 2:16",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "test"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 12:18",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "test"
+    },
+    {
+      "date": "更新于：10 月 2 日 下午 11:18",
+      "iso": null,
+      "author": "作者：123456789012345",
+      "text": "test build"
+    }
+  ]
 }

@@ -1,5 +1,66 @@
 {
   "workshopId": "3425595150",
-  "fetchedAt": "2026-12-06T10:26:58.297Z",
-  "entries": []
+  "fetchedAt": "2026-12-07T04:46:50.147Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 24 日 下午 3:31",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "更新脚本替换game player equip"
+    },
+    {
+      "date": "更新于：10 月 19 日 上午 10:03",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "修复场景泄露问题\n修复音频炸控制台问题"
+    },
+    {
+      "date": "更新于：10 月 14 日 下午 11:46",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "修复hud不显示的问题"
+    },
+    {
+      "date": "更新于：10 月 6 日 上午 2:32",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "可能修复了第一关最后的一个bug传送，如果没有修复还请联系我"
+    },
+    {
+      "date": "更新于：10 月 3 日 下午 7:47",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "添加hud的信息，歌词。(仅测试，有bug请反馈)"
+    },
+    {
+      "date": "更新于：7 月 12 日 下午 3:43",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "修复特效 陆行鸟 灯光等相关问题"
+    },
+    {
+      "date": "更新于：5 月 26 日 上午 1:22",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "可能修复了特效很卡的问题。"
+    },
+    {
+      "date": "更新于：4 月 28 日 上午 12:36",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "修复奶特效太高\n修复僵尸刀太低 导致看不到僵尸神器在哪里"
+    },
+    {
+      "date": "更新于：4 月 26 日 下午 6:09",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "FIX BUG"
+    },
+    {
+      "date": "更新于：4 月 26 日 下午 3:06",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "remake somethings"
+    }
+  ]
 }

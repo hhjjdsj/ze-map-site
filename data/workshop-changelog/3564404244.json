@@ -1,5 +1,66 @@
 {
   "workshopId": "3564404244",
-  "fetchedAt": "2026-12-06T10:27:21.809Z",
-  "entries": []
+  "fetchedAt": "2026-12-07T04:48:13.234Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 13 日 下午 7:14",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Fix level_case ,,,,,,,,,,,\n\nFor real? valve?"
+    },
+    {
+      "date": "更新于：9 月 1 日 上午 4:17",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Fix point_teleport Angle\n\n- Nerf post_processing_volume bloom\n\n- Fix L2_MainTrain lag server\n\n- Set light_environment Brightness 0.25 to 0.5"
+    },
+    {
+      "date": "更新于：4 月 22 日 下午 11:00",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Fix L3_ct_add_hp_1\n\n- Fixed some errors caused by CS2 updates (😅..)"
+    },
+    {
+      "date": "更新于：4 月 10 日 下午 2:29",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Fixed the issue where the Level 1 Boss fight did not adjust Health to 150\n﻿\n- Adjusted the style of some particles to make them closer to the look of CSGO.\n﻿\n- Filled in some missing countdown text And You can now see the BGM name in Consolo.\n﻿\n- You can't stand on the level 2 laser now LOL\n﻿\n- A slight change in visual effects"
+    },
+    {
+      "date": "更新于：2025 年 12 月 3 日 下午 3:23",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Fix L1_tp_case_1\n\n- ADD Cytus 184 bg lol"
+    },
+    {
+      "date": "更新于：2025 年 11 月 16 日 上午 3:23",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Fix the location of the boss fight CT teleport point.\n\nThe missing game_text entity will be replaced with screen particles in the future...(maybe?)"
+    },
+    {
+      "date": "更新于：2025 年 11 月 15 日 下午 3:19",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Adjust light_environment\n\n- Delete useless entity and info\n\n- Fix bug"
+    },
+    {
+      "date": "更新于：2025 年 10 月 14 日 下午 11:53",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Fix error materials\n\n- Fix L2_break"
+    },
+    {
+      "date": "更新于：2025 年 10 月 14 日 上午 12:39",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Fix L1_fall_tp_1\n\n- Fix L2_laserbreak_1\n\n- Fix L4_add_hp\n\n- Fix L4 Final Part Toplaser damage\n\n- Add light_environment\n\n- Adjust lighting\n\n- Re build 4k lighting"
+    },
+    {
+      "date": "更新于：2025 年 9 月 28 日 下午 9:41",
+      "iso": null,
+      "author": "作者：AntiLockwise",
+      "text": "- Fix Particles Size\n\n- L4 Final laser boss Death add Tips\n\nI think this is the final stable version because I played this map on the Lupercalia server today..."
+    }
+  ]
 }
