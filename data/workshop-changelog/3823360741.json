@@ -1,5 +1,66 @@
 {
   "workshopId": "3823360741",
-  "fetchedAt": "2026-12-03T06:13:52.740Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:07:20.592Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 5 日 上午 4:45",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：11 月 14 日 上午 2:18",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "delay ex2 last boss nuke\nfix health delay"
+    },
+    {
+      "date": "更新于：11 月 10 日 上午 12:33",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "fix ex2 boss"
+    },
+    {
+      "date": "更新于：11 月 10 日 上午 12:29",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "fix ex2 boss"
+    },
+    {
+      "date": "更新于：11 月 6 日 上午 8:55",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "fix bug\nwall can stop EX2 boss Dr.X move in 6 seconds"
+    },
+    {
+      "date": "更新于：11 月 6 日 上午 8:09",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "fix laser too fast"
+    },
+    {
+      "date": "更新于：11 月 3 日 上午 7:55",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "fix bug"
+    },
+    {
+      "date": "更新于：11 月 2 日 上午 6:05",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "fix stage1 tp\n\nfix particles"
+    },
+    {
+      "date": "更新于：10 月 29 日 上午 2:40",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "fix bugbugbugbug"
+    },
+    {
+      "date": "更新于：10 月 28 日 上午 1:43",
+      "iso": null,
+      "author": "作者：Lingdu",
+      "text": "add poison cd(60 to 70)"
+    }
+  ]
 }

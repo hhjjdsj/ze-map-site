@@ -1,5 +1,60 @@
 {
   "workshopId": "3819161711",
-  "fetchedAt": "2026-12-03T06:13:46.339Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:12:46.660Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 16 日 下午 8:38",
+      "iso": null,
+      "author": "作者：PandaAwAke",
+      "text": "【游戏流程改动】\n火车大门和大运时间均提前了 5 秒\n\n【其他改动】\n修复 skybox\n修复尸笼文字指示问题"
+    },
+    {
+      "date": "更新于：10 月 14 日 上午 8:16",
+      "iso": null,
+      "author": "作者：PandaAwAke",
+      "text": "HUD"
+    },
+    {
+      "date": "更新于：10 月 14 日 上午 8:09",
+      "iso": null,
+      "author": "作者：PandaAwAke",
+      "text": "HUD"
+    },
+    {
+      "date": "更新于：10 月 14 日 上午 7:29",
+      "iso": null,
+      "author": "作者：PandaAwAke",
+      "text": "优化 HUD 卡顿"
+    },
+    {
+      "date": "更新于：10 月 14 日 上午 4:14",
+      "iso": null,
+      "author": "作者：PandaAwAke",
+      "text": "将倒数第 3 个点的新侧路再延后 5 秒，现在车碎前 5 秒开；为卡车增加了空气墙防止僵尸进车"
+    },
+    {
+      "date": "更新于：10 月 13 日 下午 6:02",
+      "iso": null,
+      "author": "作者：PandaAwAke",
+      "text": "修复 Vis 问题，调整 Hud 效果"
+    },
+    {
+      "date": "更新于：10 月 13 日 上午 8:53",
+      "iso": null,
+      "author": "作者：PandaAwAke",
+      "text": "修复了一个地方水碰撞的问题"
+    },
+    {
+      "date": "更新于：10 月 13 日 上午 8:33",
+      "iso": null,
+      "author": "作者：PandaAwAke",
+      "text": "文 艺 复 兴\nMake ze_obj_redemption Great Again\n\n【游戏流程改动】\n- 将前期 5 个旋转门重置为初版形态\n- 为毒池二楼的侧路守点回调了 push\n- 双电梯前的木箱子会在撤退前破碎，以防止可能的箱子卡死电梯门的问题\n- 将火车大门的门开时间回调到初版时间（打板子-40秒），注意火车开的时间没变\n- 倒数第 3 个点（一二楼守点后的长直道）人类贴卡车处，最后 10 秒右边的侧路会开（该侧路以前为废案，现在重新启用）\n\n【Bug 修复】\n- 修复了几个板子有伤害的 bug\n- 将大风扇处中间的斜坡拉平以修复大飞问题\n\n【游戏体验优化】\n- 毒池后开庭的提前触发点位增加了文字提示\n- 双电梯的头顶电梯板增加了血量提醒\n- CG 电影黑条效果回归\n- 为结局歌曲增加了 HUD 字幕\n- 为部分僵尸传送进行了文字标注"
+    },
+    {
+      "date": "更新于：10 月 13 日 上午 8:22",
+      "iso": null,
+      "author": "作者：PandaAwAke",
+      "text": "Created ze_obj_redemption."
+    }
+  ]
 }

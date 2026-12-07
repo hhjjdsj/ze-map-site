@@ -1,5 +1,66 @@
 {
   "workshopId": "3802056008",
-  "fetchedAt": "2026-12-05T15:01:09.079Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T10:25:03.577Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 19 日 下午 8:33",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed"
+    },
+    {
+      "date": "更新于：11 月 13 日 下午 9:38",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed light"
+    },
+    {
+      "date": "更新于：11 月 12 日 下午 1:20",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed teleport"
+    },
+    {
+      "date": "更新于：10 月 17 日 下午 2:40",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed cam"
+    },
+    {
+      "date": "更新于：10 月 16 日 上午 1:02",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed"
+    },
+    {
+      "date": "更新于：10 月 14 日 上午 12:41",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed feixingqi\n-fixed start camera\n-fixed door open"
+    },
+    {
+      "date": "更新于：10 月 13 日 上午 12:57",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed stage1 2 nuke_hurt\n-fixed models collision"
+    },
+    {
+      "date": "更新于：10 月 10 日 上午 1:30",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-update"
+    },
+    {
+      "date": "更新于：10 月 9 日 上午 1:29",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-update"
+    },
+    {
+      "date": "更新于：10 月 3 日 下午 2:35",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed"
+    }
+  ]
 }

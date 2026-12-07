@@ -1,5 +1,42 @@
 {
   "workshopId": "3817115462",
-  "fetchedAt": "2026-12-03T06:13:37.891Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:07:41.080Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 22 日 上午 4:22",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "adjustment Item particle position\nfixed ZM Freeze"
+    },
+    {
+      "date": "更新于：10 月 19 日 上午 7:06",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.2.2 】\n\n・[Push] increased the distance\n・[ZM Freeze] Changed so it cannot be used before the boss fight\n\n - Black Phase\n・Reduced the zmtp time"
+    },
+    {
+      "date": "更新于：10 月 12 日 上午 9:42",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.2.1 】\n\nfixed stack item in elevator\nadjustment vscript (maybe?)"
+    },
+    {
+      "date": "更新于：10 月 10 日 下午 7:50",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "item fix\nupdate author text"
+    },
+    {
+      "date": "更新于：10 月 10 日 上午 10:02",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "maybe fix maybe"
+    },
+    {
+      "date": "更新于：10 月 10 日 上午 8:25",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "test fix"
+    }
+  ]
 }

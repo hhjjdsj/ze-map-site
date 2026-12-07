@@ -1,5 +1,66 @@
 {
   "workshopId": "3472829484",
-  "fetchedAt": "2026-12-05T15:01:05.132Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:13:28.552Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 5 日 上午 3:22",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "updated script API"
+    },
+    {
+      "date": "更新于：10 月 18 日 上午 4:02",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix small issue"
+    },
+    {
+      "date": "更新于：10 月 17 日 上午 12:58",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix small issue"
+    },
+    {
+      "date": "更新于：9 月 22 日 下午 11:33",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix soundevents, level system"
+    },
+    {
+      "date": "更新于：5 月 22 日 上午 7:46",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix particle"
+    },
+    {
+      "date": "更新于：4 月 16 日 上午 8:29",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "optimize props"
+    },
+    {
+      "date": "更新于：3 月 5 日 上午 1:48",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix rendermode"
+    },
+    {
+      "date": "更新于：2025 年 12 月 28 日 上午 9:20",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix some prop lighting\nre-adjust lighting"
+    },
+    {
+      "date": "更新于：2025 年 12 月 1 日 上午 7:11",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "what did you pack?"
+    },
+    {
+      "date": "更新于：2025 年 11 月 6 日 上午 8:01",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "adjust lighting\nfix leak wall"
+    }
+  ]
 }

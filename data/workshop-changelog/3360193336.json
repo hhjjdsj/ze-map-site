@@ -1,5 +1,66 @@
 {
   "workshopId": "3360193336",
-  "fetchedAt": "2026-12-05T15:00:57.171Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:09:46.728Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 17 日 上午 11:25",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed logic_case issue"
+    },
+    {
+      "date": "更新于：10 月 7 日 下午 10:06",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed an issue in boss fights where the boss could become invincible when using attack2 and attack3. The root cause: math_counter gets disabled while a new health increase triggers. This prevents values from being added to math_counter, so the boss health cannot be reduced\nUpdated soundevents file"
+    },
+    {
+      "date": "更新于：4 月 29 日 上午 4:08",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed item issue caused by Valve update\nFixed particles dark issue"
+    },
+    {
+      "date": "更新于：3 月 25 日 上午 12:38",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed one column height in stage 2 bossroom\nFixed nuke issue\nFixed booster borad issue,due to special skill(duck-jump) may casue big fly,now added speed reset trigger if u make a big fly\nFixed errormodel issue in stage 2 bossfight"
+    },
+    {
+      "date": "更新于：2025 年 8 月 12 日 上午 4:28",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed map lighting (Valve broken env_combined_light_probe_volume)"
+    },
+    {
+      "date": "更新于：2025 年 8 月 4 日 上午 10:26",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed postprocess\nImproved particles"
+    },
+    {
+      "date": "更新于：2025 年 3 月 29 日 下午 10:57",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed S2 sideroad glitch"
+    },
+    {
+      "date": "更新于：2025 年 3 月 22 日 上午 1:13",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Improved particles"
+    },
+    {
+      "date": "更新于：2024 年 11 月 15 日 上午 12:16",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Added boss hitbox health\nImproved fog performance in stage 2 ending"
+    },
+    {
+      "date": "更新于：2024 年 11 月 7 日 下午 5:12",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Deleted Stage 1 side way at the ending road, humans must defend the last platform\nFixed item filter"
+    }
+  ]
 }

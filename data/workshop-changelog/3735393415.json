@@ -1,5 +1,36 @@
 {
   "workshopId": "3735393415",
-  "fetchedAt": "2026-12-05T15:01:11.034Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T10:25:34.070Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 12 日 上午 2:34",
+      "iso": null,
+      "author": "作者：Charlie",
+      "text": "harmony"
+    },
+    {
+      "date": "更新于：10 月 17 日 上午 1:00",
+      "iso": null,
+      "author": "作者：Charlie",
+      "text": "harmony"
+    },
+    {
+      "date": "更新于：6 月 19 日 上午 12:17",
+      "iso": null,
+      "author": "作者：Charlie",
+      "text": "1.increase damage in water\n2.try to fix teleport?"
+    },
+    {
+      "date": "更新于：6 月 7 日 上午 1:27",
+      "iso": null,
+      "author": "作者：Charlie",
+      "text": "1.fix problem that health of rats and vent can't be increased by number of humen\n2.fix problem that some server repeats hinting at the beginning of game"
+    },
+    {
+      "date": "更新于：5 月 30 日 下午 3:41",
+      "iso": null,
+      "author": "作者：Charlie",
+      "text": "Created ze_rats_escape."
+    }
+  ]
 }

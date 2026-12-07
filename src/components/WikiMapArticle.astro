@@ -72,6 +72,9 @@ const summaryText = String(d.summary ?? '').replace(/\*\*/g, '').replace(/\n+/g,
   || String(research.intro ?? research.summary ?? '').trim()
   || `${d.title} 是一张 CS2 僵尸逃跑地图${d.stages ? `，共 ${d.stages} 关` : ''}，作者 ${authorName}。`;
 const sources = Array.isArray(d.sources) ? d.sources : [];
+const changelogUrl = d.workshopId
+  ? `https://steamcommunity.com/sharedfiles/filedetails/changelog/${d.workshopId}`
+  : '';
 
 const toc = [
   ['overview', '概述'],
@@ -80,7 +83,7 @@ const toc = [
   ...(stageEntries.length ? [['stages', `关卡流程（${stageEntries.length}）`]] : []),
   ...(itemRows.length ? [['items', `神器与皮肤（${itemRows.length}）`]] : []),
   ['guide', '攻略'],
-  ...(changelog.length ? [['changelog', `作者更新（${changelog.length}）`]] : []),
+  ...(changelog.length ? [['changelog', `作者更新（${changelog.length}）`]] : changelogUrl ? [['changelog', '作者更新']] : []),
   ...(displayVideos.length ? [['videos', `视频（${displayVideos.length}）`]] : []),
   ...(sources.length ? [['refs', '参考资料']] : []),
 ];
@@ -203,9 +206,9 @@ const toc = [
           )}
         </section>
 
-        {changelog.length > 0 && (
+        {changelog.length > 0 ? (
           <section id="changelog">
-            <h2>作者更新 <a class="wk-edit" href={d.workshopUrl ?? '#'} target="_blank" rel="noopener">来源</a></h2>
+            <h2>作者更新 <a class="wk-edit" href={changelogUrl || d.workshopUrl || '#'} target="_blank" rel="noopener">Steam 历史</a></h2>
             {changelog.slice(0, 3).map((item) => (
               <div class="wk-changelog-item">
                 <div class="wk-changelog-head"><time>{item.date}</time>{item.author && <span>{item.author}</span>}</div>
@@ -224,7 +227,13 @@ const toc = [
               </details>
             )}
           </section>
-        )}
+        ) : changelogUrl ? (
+          <section id="changelog">
+            <h2>作者更新</h2>
+            <p>本站还没有同步到这张图的逐条改动说明，作者的历史更新可在 Steam 创意工坊查看。</p>
+            <p><a class="wk-btn" href={changelogUrl} target="_blank" rel="noopener">在 Steam 查看历史改动</a></p>
+          </section>
+        ) : null}
 
         {displayVideoGroups.length > 0 && (
           <section id="videos">
@@ -289,6 +298,7 @@ const toc = [
           <a class="wk-btn" href={`/submit/edit/?map=${entry.id}`}>补一条资料</a>
           <a class="wk-btn" href={`/edit/${entry.id}/`}>编辑整页</a>
           {d.workshopUrl && <a class="wk-btn" href={d.workshopUrl} target="_blank" rel="noopener">Steam 创意工坊</a>}
+          {changelogUrl && <a class="wk-btn" href={changelogUrl} target="_blank" rel="noopener">作者改动说明</a>}
         </div>
       </aside>
     </div>

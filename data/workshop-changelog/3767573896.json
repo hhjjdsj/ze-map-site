@@ -1,5 +1,66 @@
 {
   "workshopId": "3767573896",
-  "fetchedAt": "2026-12-05T15:00:59.400Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:10:28.386Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 2 日 下午 12:05",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "What would be an update without another update just behind"
+    },
+    {
+      "date": "更新于：12 月 2 日 下午 12:03",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Map optimization\n\nBroken HUD fixes"
+    },
+    {
+      "date": "更新于：11 月 24 日 下午 6:48",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Optimizations fixes"
+    },
+    {
+      "date": "更新于：11 月 16 日 上午 10:57",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "small fixes"
+    },
+    {
+      "date": "更新于：11 月 16 日 上午 5:29",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "."
+    },
+    {
+      "date": "更新于：11 月 16 日 上午 3:45",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "."
+    },
+    {
+      "date": "更新于：11 月 16 日 上午 2:38",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Afterpatch fixees"
+    },
+    {
+      "date": "更新于：11 月 15 日 上午 8:59",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "- Negev (from Girls FrontLine) playerskin added, can be activated on the island.\n\n- Weapons models fixes\n- Every Playerskins easter eggs around the map now grants bonus HP upon activation\n- Some changes made to items and unlimited ammo special guns."
+    },
+    {
+      "date": "更新于：11 月 13 日 上午 3:06",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Special Jewish Day update\n\nNew model for Galilar \"IDF PEACEKEEPER\"\nNew model for Negev \"IDF ENFORCER\"\nNew model for Deagle \"JUDA'S RIGHT HAND\"\n\nBody pillows easter egg added\n  - Tifa (FFVII)\n  - Sephiroth (FFVII)\n  - Negev (GFL)\n  - Astolfo (Fate)\n\nNew DJ songs added\n  - \"Spin me round remix\" standard song added\n  - Netanyahu's song easter egg added\n  - AI Tormacoy song easter egg added\n\nMany weapons stats change (new thread created on the map page)"
+    },
+    {
+      "date": "更新于：10 月 24 日 下午 6:47",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Afterpatch"
+    }
+  ]
 }

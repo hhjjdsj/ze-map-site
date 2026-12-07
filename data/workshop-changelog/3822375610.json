@@ -1,5 +1,30 @@
 {
   "workshopId": "3822375610",
-  "fetchedAt": "2026-12-03T06:13:39.469Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:08:02.424Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 29 日 上午 6:47",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- door Texture,sound fix\n- logo add\n- prop add"
+    },
+    {
+      "date": "更新于：10 月 25 日 上午 7:51",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- afk tp fix (add delay) 2ea\n- admin room add\n- Server Bulletin Board add"
+    },
+    {
+      "date": "更新于：10 月 20 日 上午 6:35",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- compare fix\n- Custom HUD add\n- button fix\n- logo fix"
+    },
+    {
+      "date": "更新于：10 月 18 日 上午 9:00",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "Created ze_gardens_of_babylon."
+    }
+  ]
 }

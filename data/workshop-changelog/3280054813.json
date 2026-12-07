@@ -1,5 +1,66 @@
 {
   "workshopId": "3280054813",
-  "fetchedAt": "2026-12-05T15:01:01.626Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:11:41.351Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 16 日 下午 11:26",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed bgm issue"
+    },
+    {
+      "date": "更新于：10 月 10 日 上午 6:58",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed logic_case issue\nUpdated soundevents file\nAdded hud text"
+    },
+    {
+      "date": "更新于：6 月 20 日 下午 9:48",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed deadcore issue"
+    },
+    {
+      "date": "更新于：6 月 15 日 上午 2:47",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed deadcore board invisible issue in sometimes(People finally reported the bug?replaced by particles)\nFixed deadcore final skyboard cant kill players issue(zed feature, replaced by func_door\nFixed multi bgm issue(looks this is the important one\nFixed genesis model invisible issue"
+    },
+    {
+      "date": "更新于：6 月 10 日 上午 1:56",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed some render-rope particles and improved some partilces of deadcore part"
+    },
+    {
+      "date": "更新于：5 月 1 日 下午 12:53",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed item issue caused by Valve update\nFixed particles dark issue"
+    },
+    {
+      "date": "更新于：3 月 30 日 上午 1:34",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed skybox model\nFixed minimap radar"
+    },
+    {
+      "date": "更新于：1 月 12 日 上午 2:33",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed filter issue"
+    },
+    {
+      "date": "更新于：1 月 7 日 上午 3:19",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Added 2 new bgm from ff14\nDeleted secret button to trigger item <Train>\nNow item <Train> will stationary spawn at 2rd defence point\nFixed item <Train> pick issue(?"
+    },
+    {
+      "date": "更新于：2025 年 10 月 16 日 上午 5:17",
+      "iso": null,
+      "author": "作者：Ayano",
+      "text": "Fixed minimap\nFixed vis issue"
+    }
+  ]
 }

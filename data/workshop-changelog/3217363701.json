@@ -1,5 +1,66 @@
 {
   "workshopId": "3217363701",
-  "fetchedAt": "2026-12-05T15:11:15.737Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T03:58:14.391Z",
+  "entries": [
+    {
+      "date": "更新于：2025 年 7 月 12 日 上午 11:14",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "_ fixed C4 model\n_ fixed platform switching solid to non solid without reason"
+    },
+    {
+      "date": "更新于：2025 年 7 月 12 日 上午 11:13",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "_ fixed C4 model\n_ fixed platform switching solid to non solid without reason"
+    },
+    {
+      "date": "更新于：2024 年 12 月 11 日 上午 7:47",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "_ Zombie's truck re-opens later\n_ larger area to cover for the final defense"
+    },
+    {
+      "date": "更新于：2024 年 12 月 3 日 上午 4:59",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "_ same issue with the zombie truck, trying something new with trigger_teleport"
+    },
+    {
+      "date": "更新于：2024 年 11 月 22 日 上午 5:15",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "_ fixed that end truck's door that didn't kill players blocking it"
+    },
+    {
+      "date": "更新于：2024 年 9 月 8 日 下午 12:39",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "_ Rework the final truck\n_ Add player clip on some spaces to avoid trolling\n_ Replace collisions of some props with unclimbable geometry"
+    },
+    {
+      "date": "更新于：2024 年 6 月 25 日 下午 1:54",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "_ Invisible wall added to prevent zombies reaching the end before humans\n_ Zombie's truck sealed once closed (maybe...)"
+    },
+    {
+      "date": "更新于：2024 年 6 月 21 日 上午 10:07",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "_ Fixed the last truck, it now kills zombies in front of it\n_ Balancing the defense in the truck\n_ Lights fixes"
+    },
+    {
+      "date": "更新于：2024 年 6 月 13 日 下午 12:12",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "added loading screen"
+    },
+    {
+      "date": "更新于：2024 年 6 月 2 日 上午 7:18",
+      "iso": null,
+      "author": "作者：Blue Blue",
+      "text": "fixed c4 button"
+    }
+  ]
 }

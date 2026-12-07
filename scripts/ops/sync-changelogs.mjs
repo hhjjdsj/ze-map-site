@@ -17,6 +17,7 @@
  *   - 新结果会与旧记录合并，抓取异常返回空页时不会清空已有历史。
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +44,7 @@ const SORT = arg('--sort', 'updated');
 const ALL_PAGES = has('--all-pages');
 const ONLY_EXISTING = has('--only-existing');
 const ONLY_EMPTY = has('--only-empty');
+const EMPTY_RETRY_DAYS = Number(arg('--empty-retry-days', '3'));
 const DELAY = Math.max(400, Number(arg('--delay', '1200')));
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -92,25 +94,65 @@ function parsePage(html) {
   return entries;
 }
 
+const COOKIE_JAR = path.join(os.tmpdir(), 'ze-steam-cookies.txt');
+let cookieHeader = '';
+let cookieReady = false;
+
+/** 先访问社区首页拿 session cookie；Steam 对无 cookie 的工坊页经常直接 429。
+ *  固定复用同一个 cookie 文件，避免每次进程都新建会话反而更容易被限流。 */
+async function ensureCookies() {
+  if (cookieReady) return;
+  cookieReady = true;
+  try {
+    if (fs.existsSync(COOKIE_JAR) && fs.readFileSync(COOKIE_JAR, 'utf8').includes('sessionid')) return;
+  } catch {
+    /* 读不到就重新拿 */
+  }
+  const proxy = process.env.HTTPS_PROXY || process.env.https_proxy || '';
+  try {
+    if (proxy) {
+      execFileSync('curl.exe', ['-sS', '--ssl-no-revoke', '--compressed', '--max-time', '30', '--proxy', proxy, '-A', UA, '-c', COOKIE_JAR, '-b', COOKIE_JAR, '-o', 'NUL', 'https://steamcommunity.com/'], { encoding: 'utf8' });
+    } else {
+      const res = await fetch('https://steamcommunity.com/', { headers: { 'user-agent': UA } });
+      const setCookies = res.headers.getSetCookie?.() ?? [];
+      cookieHeader = setCookies.map((line) => line.split(';')[0]).join('; ');
+    }
+  } catch {
+    /* 拿不到 cookie 也继续，页面本身可能仍可访问 */
+  }
+}
+
 async function fetchPage(id, page) {
   const url = `https://steamcommunity.com/sharedfiles/filedetails/changelog/${id}${page > 1 ? `?p=${page}` : ''}`;
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy || '';
+  await ensureCookies();
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
       if (proxy) {
         /* 本地调试走代理：Windows 上 curl 需要 --ssl-no-revoke 绕过代理证书吊销检查；
            --fail 让 429/5xx 直接失败，避免把限流页当成「没有改动」写进数据 */
-        return execFileSync('curl.exe', ['-sS', '--fail', '--compressed', '--ssl-no-revoke', '--max-time', '60', '--proxy', proxy, '-A', UA, '-H', 'accept-language: zh-CN,zh;q=0.9,en;q=0.8', url], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+        return execFileSync('curl.exe', ['-sS', '--fail', '--compressed', '--ssl-no-revoke', '--max-time', '60', '--proxy', proxy, '-A', UA, '-c', COOKIE_JAR, '-b', COOKIE_JAR, '-H', 'accept-language: zh-CN,zh;q=0.9,en;q=0.8', '-H', 'referer: https://steamcommunity.com/', url], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
       }
-      const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' } });
+      const res = await fetch(url, {
+        headers: {
+          'user-agent': UA,
+          'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8',
+          referer: 'https://steamcommunity.com/',
+          ...(cookieHeader ? { cookie: cookieHeader } : {}),
+        },
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.text();
     } catch (error) {
       lastError = error;
       const message = error instanceof Error ? error.message : String(error);
-      /* 429 不要继续撞：立刻抛给上层，让整批任务停下 */
-      if (message.includes('429')) throw error;
+      /* 429 是短时限流：等一分钟再试，不写空数据，也不立刻放弃整批 */
+      if (message.includes('429')) {
+        console.warn(`Steam 429，等待 60 秒后重试（${attempt}/3）`);
+        await sleep(60000);
+        continue;
+      }
       await sleep(5000 * attempt);
     }
   }
@@ -186,6 +228,8 @@ for (const map of maps) {
   })();
   if (ONLY_EMPTY) {
     if (!(previous && Array.isArray(previous.entries) && previous.entries.length === 0)) { skipped += 1; continue; }
+    const checkedAt = Date.parse(previous?.checkedAt ?? '');
+    if (Number.isFinite(checkedAt) && Date.now() - checkedAt < EMPTY_RETRY_DAYS * 86400000) { skipped += 1; continue; }
   } else if (ONLY_EXISTING && !(previous?.entries?.length > 0)) { skipped += 1; continue; }
 
   try {
@@ -220,9 +264,15 @@ for (const map of maps) {
       entries.sort((a, b) => String(b.iso).localeCompare(String(a.iso)));
     }
 
-    const next = { workshopId: map.id, fetchedAt: new Date().toISOString(), entries };
+    const next = {
+      workshopId: map.id,
+      fetchedAt: new Date().toISOString(),
+      ...(entries.length ? {} : { checkedAt: new Date().toISOString() }),
+      entries,
+    };
     const changed = JSON.stringify(previous?.entries ?? []) !== JSON.stringify(entries);
-    if (changed || !previous) fs.writeFileSync(outFile, JSON.stringify(next, null, 2) + '\n');
+    const needMark = !entries.length && !previous?.checkedAt;
+    if (changed || !previous || needMark) fs.writeFileSync(outFile, JSON.stringify(next, null, 2) + '\n');
     done += 1;
     console.log(`${changed ? '更新' : '无变化'} ${map.slug} (${map.id}) ${entries.length} 条`);
     await sleep(DELAY);

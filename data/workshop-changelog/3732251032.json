@@ -1,5 +1,66 @@
 {
   "workshopId": "3732251032",
-  "fetchedAt": "2026-12-05T15:01:04.013Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:13:07.948Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 5 日 上午 10:56",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "now you can take heal, wall and ice item without lose time before zmtp \n\nstage 2 after boss fight humans can defend even if they are more zm\n\nstage 3 you have more timer before some zmtp\nyou have more timer for taking ice item before zmtp"
+    },
+    {
+      "date": "更新于：10 月 17 日 上午 1:11",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "some quality of life"
+    },
+    {
+      "date": "更新于：10 月 16 日 上午 2:09",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "boss hp for each humans\nst1  257 >> 307\nst2 204 >> 254\nst3 525 725"
+    },
+    {
+      "date": "更新于：10 月 14 日 下午 2:42",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "all elevator have been deleted and replace by something else\n\nsome fixed stage 3"
+    },
+    {
+      "date": "更新于：9 月 4 日 上午 7:50",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "stage 3 can now be play after stage 2"
+    },
+    {
+      "date": "更新于：8 月 22 日 上午 1:09",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "all items collision now disable. Items dont block bullets you can shoot now"
+    },
+    {
+      "date": "更新于：8 月 22 日 上午 12:41",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "stage 3 fixed door timer"
+    },
+    {
+      "date": "更新于：8 月 20 日 上午 8:30",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "heal can heal 250 maxhp"
+    },
+    {
+      "date": "更新于：8 月 20 日 上午 6:33",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "stage 3 now can be test \n\nboss stage 1 rework arena \n\nheal item rework particles and duration increase \n\nshield item spawn on stage 3 \nice item spawn on stage 3\n\nfixed timer zmtp"
+    },
+    {
+      "date": "更新于：8 月 1 日 上午 2:53",
+      "iso": null,
+      "author": "作者：patmat",
+      "text": "zombie shortcut and music fixed"
+    }
+  ]
 }

@@ -1,5 +1,66 @@
 {
   "workshopId": "3812543077",
-  "fetchedAt": "2026-12-05T15:01:07.890Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T10:25:08.786Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 23 日 上午 12:40",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "尝试修复传送bug"
+    },
+    {
+      "date": "更新于：11 月 17 日 上午 9:05",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "调整部分传送终点的位置"
+    },
+    {
+      "date": "更新于：11 月 16 日 下午 2:19",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "添加作者去调关房的通道"
+    },
+    {
+      "date": "更新于：11 月 15 日 下午 3:57",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "调整选关房的位置，添加跳刀出刀的音效，修复跳刀不结束的bug，修复stg木板不下降的bug"
+    },
+    {
+      "date": "更新于：11 月 15 日 下午 3:47",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "调整选关房的位置，添加跳刀出刀的音效，修复跳刀不结束的bug，修复stg木板不下降的bug。"
+    },
+    {
+      "date": "更新于：11 月 12 日 上午 1:34",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "修改近路，，改神器"
+    },
+    {
+      "date": "更新于：11 月 8 日 下午 2:36",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "选关房添加god，delay清空\nstg传送修复"
+    },
+    {
+      "date": "更新于：11 月 7 日 下午 8:18",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "僵尸跳刀"
+    },
+    {
+      "date": "更新于：11 月 7 日 下午 7:54",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "修复god，修复结尾关卡没有增加，重新编译声音文件"
+    },
+    {
+      "date": "更新于：11 月 7 日 下午 7:38",
+      "iso": null,
+      "author": "作者：QAQmolingQAQ",
+      "text": "尝试修复传送bug"
+    }
+  ]
 }

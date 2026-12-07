@@ -1,5 +1,66 @@
 {
   "workshopId": "3194494417",
-  "fetchedAt": "2026-12-05T15:01:23.636Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T10:25:50.946Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 15 日 下午 6:46",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "fixed level system"
+    },
+    {
+      "date": "更新于：4 月 26 日 上午 2:52",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2024 年 11 月 14 日 下午 10:07",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2024 年 6 月 5 日 上午 3:15",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "added zr_toggle_respawn."
+    },
+    {
+      "date": "更新于：2024 年 5 月 2 日 下午 10:17",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2024 年 4 月 30 日 上午 3:20",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2024 年 4 月 29 日 下午 7:45",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2024 年 4 月 27 日 下午 7:35",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2024 年 3 月 27 日 下午 11:05",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2024 年 3 月 27 日 上午 5:55",
+      "iso": null,
+      "author": "作者：NiceShot",
+      "text": "1"
+    }
+  ]
 }

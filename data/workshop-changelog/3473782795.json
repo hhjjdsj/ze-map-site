@@ -1,5 +1,66 @@
 {
   "workshopId": "3473782795",
-  "fetchedAt": "2026-12-05T15:00:56.007Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:09:05.580Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 17 日 下午 6:44",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "made some adjustments to the third person car camera"
+    },
+    {
+      "date": "更新于：10 月 3 日 下午 6:44",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed all player models\nfixed all particles\nfixed item height\nfixed level system\nreworked car"
+    },
+    {
+      "date": "更新于：2 月 22 日 上午 4:40",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed invisible entities caused by rendermode"
+    },
+    {
+      "date": "更新于：1 月 28 日 上午 8:45",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed VIS issues"
+    },
+    {
+      "date": "更新于：2025 年 11 月 3 日 上午 8:15",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "updated playermodel materials\nfixed missing shadows"
+    },
+    {
+      "date": "更新于：2025 年 10 月 27 日 下午 1:37",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed humans not being able to use their items after stepping over TMNT pizza"
+    },
+    {
+      "date": "更新于：2025 年 10 月 24 日 上午 11:17",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed playermodels"
+    },
+    {
+      "date": "更新于：2025 年 10 月 24 日 上午 5:37",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed script\nfixed carman not getting teleported\nincreased underwater brightness"
+    },
+    {
+      "date": "更新于：2025 年 9 月 25 日 上午 11:33",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "removed parts of script that broke after recent update"
+    },
+    {
+      "date": "更新于：2025 年 9 月 21 日 上午 7:43",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "replaced thirdperson cam with script teleporting carman to car"
+    }
+  ]
 }

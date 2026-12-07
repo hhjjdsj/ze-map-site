@@ -1,5 +1,66 @@
 {
   "workshopId": "3785936407",
-  "fetchedAt": "2026-12-05T15:01:06.245Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T07:13:49.477Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 3 日 上午 12:18",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Minor fixes & Modifications"
+    },
+    {
+      "date": "更新于：11 月 29 日 上午 4:18",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Fixed the Adminroom restart button causing a server restart on community servers & a map restart on local server.\nFixed lever animations to keep them in their pulled state instead of resetting to idle. (except those 2 that need to be pulled simultaneously for trigger in Chapter One)\nRelocated the giant angel statue to the right side of the sky in Chapter Three to prevent visual glitches caused by its 3D skybox model overlapping the playable area.\nReplaced the three staircases beyond the giant dead tree in Chapter Two with ramps.\nChanged the round restart system for Adminroom restart button to killing-all-players."
+    },
+    {
+      "date": "更新于：11 月 26 日 上午 12:29",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Fixed the bugged map's loading screen"
+    },
+    {
+      "date": "更新于：11 月 25 日 下午 11:05",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Updated the map's loading screen"
+    },
+    {
+      "date": "更新于：11 月 25 日 下午 10:44",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Replaced several statue models with new ones\nFixed the bridge appearance timer in the HUD in Chapter Three\nChanged the boat models in Chapter Three\nChanged the spinning laser's color in Chapter Two (after the boss fight)\nChanged the sphere particle's color during the final encounter of Chapter Three\nMade several general map improvements and adjustments"
+    },
+    {
+      "date": "更新于：10 月 17 日 上午 7:03",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Fixed an issue where certain lasers spawned invisible in Chapter Two's practice mode.\nChanged the sphere particle color in Chapter Three's final encounter back to red.\nFixed sunlight leaking into the tunnels through certain areas.\nAdded landing rocks beneath each ladder in Chapter Three's arrival boat area to prevent players from dying if they miss the jump.\nRemoved the player skin from the ZM item taker, as it prevented humans from shooting him.\nIncreased the push and pull forces of Chapter One's boss attacks."
+    },
+    {
+      "date": "更新于：10 月 8 日 上午 10:49",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Fixed an issue where the boss HP system of Chapter One could glitch or become bugged during the fight\nChanged the arena fall mechanic: falling off the boss arena will now result in death instead of teleporting the player back onto the platform with slight damage\nSignificantly reduced the push/pull forces applied by the Chapter One boss attacks\nIncreased the spawn interval of the white vertical lasers in Chapter Two’s final encounter to give players more time to dodge them"
+    },
+    {
+      "date": "更新于：10 月 1 日 上午 12:49",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Minor Adjustments"
+    },
+    {
+      "date": "更新于：9 月 28 日 上午 6:22",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Minor Fixes"
+    },
+    {
+      "date": "更新于：9 月 26 日 上午 8:57",
+      "iso": null,
+      "author": "作者：๖ۣۜScott",
+      "text": "Fixed several lighting issues"
+    }
+  ]
 }

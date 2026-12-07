@@ -1,5 +1,36 @@
 {
   "workshopId": "3779633445",
-  "fetchedAt": "2026-12-05T15:01:10.243Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T10:25:39.358Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 16 日 下午 3:27",
+      "iso": null,
+      "author": "作者：Hwaka0",
+      "text": "修复出口4僵尸掉入陷阱声音反复播放问题"
+    },
+    {
+      "date": "更新于：8 月 9 日 下午 2:57",
+      "iso": null,
+      "author": "作者：Hwaka0",
+      "text": "屏蔽了方便测试用的热身指令"
+    },
+    {
+      "date": "更新于：8 月 9 日 下午 2:43",
+      "iso": null,
+      "author": "作者：Hwaka0",
+      "text": "1.人类TP区域添加过滤器，只TP人类\n2.添加部分贴图和僵尸TP目的地标识\n3.出口2、3和5人类TP区域扩大至通道两边可见的STOP标识之间\n4.僵尸区域性大TP统一延时4或者5s"
+    },
+    {
+      "date": "更新于：8 月 8 日 下午 3:12",
+      "iso": null,
+      "author": "作者：Hwaka0",
+      "text": "墙体泄露修复"
+    },
+    {
+      "date": "更新于：8 月 8 日 下午 2:47",
+      "iso": null,
+      "author": "作者：Hwaka0",
+      "text": "Created ze_exit8."
+    }
+  ]
 }

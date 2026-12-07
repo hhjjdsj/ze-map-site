@@ -1,5 +1,30 @@
 {
   "workshopId": "3767941399",
-  "fetchedAt": "2026-12-05T15:01:13.827Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T10:26:25.612Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 14 日 下午 5:54",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "删除env_beam"
+    },
+    {
+      "date": "更新于：10 月 10 日 下午 6:14",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "11"
+    },
+    {
+      "date": "更新于：7 月 20 日 下午 9:36",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "暂时删除激光"
+    },
+    {
+      "date": "更新于：7 月 20 日 上午 1:53",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "Created ze_hive_complex_xyy."
+    }
+  ]
 }

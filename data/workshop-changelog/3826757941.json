@@ -1,5 +1,18 @@
 {
   "workshopId": "3826757941",
-  "fetchedAt": "2026-12-05T14:59:08.710Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T03:58:40.898Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 25 日 下午 9:04",
+      "iso": null,
+      "author": "作者：Lazlo",
+      "text": "- set zombie knockback to 25%, give zombies 1.125 runspeed\n - physics optimizations\n - more zombie spawns near the ending\n - add a trigger in the grave for humans who fall down"
+    },
+    {
+      "date": "更新于：10 月 24 日 下午 10:50",
+      "iso": null,
+      "author": "作者：Lazlo",
+      "text": "Created ze_trick_or_treat."
+    }
+  ]
 }

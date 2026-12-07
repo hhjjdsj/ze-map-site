@@ -1,5 +1,66 @@
 {
   "workshopId": "3788756557",
-  "fetchedAt": "2026-12-05T15:01:09.663Z",
-  "entries": []
+  "fetchedAt": "2026-12-06T10:25:44.661Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 2 日 下午 4:39",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- brush error fix\n- texture fix\n- I’ve placed an HE grenade in a spot that’s difficult to defend.\n- fun prop add"
+    },
+    {
+      "date": "更新于：12 月 1 日 上午 3:38",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- prop add fix\n- light fix\n- secret trigger add\n- hard boss replace image [Add effect]"
+    },
+    {
+      "date": "更新于：11 月 30 日 上午 12:25",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- replace all music\n- optimization tasks (Verify FPS improvements)\n- add front room\n- add snow effect"
+    },
+    {
+      "date": "更新于：11 月 29 日 上午 1:51",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- music fix\n- prop fix"
+    },
+    {
+      "date": "更新于：11 月 28 日 下午 11:44",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- v2.0 Remaster\n- Change Material\n- Normal, hard laser boss Change image\n- Partial mitigation of teleportation (TP)\n- Added frost environmental effect\n- Optimization in progress (Work on this part will continue if any issues arise.)\n- Add 4 pieces of music"
+    },
+    {
+      "date": "更新于：11 月 22 日 下午 5:36",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- light map Optimization (Optimization work will continue as issues arise.)\n- material changes\n- Fix block errors\n\n- Chapter 1 victory condition change: For the human side, surviving until the end results in being teleported to a safe zone, securing a victory."
+    },
+    {
+      "date": "更新于：10 月 17 日 上午 5:10",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- hard mode add\n- prop fix"
+    },
+    {
+      "date": "更新于：10 月 16 日 上午 6:48",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "Prop bug"
+    },
+    {
+      "date": "更新于：10 月 15 日 下午 10:17",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- admin room add\n- laser hard mode add"
+    },
+    {
+      "date": "更新于：10 月 12 日 上午 12:07",
+      "iso": null,
+      "author": "作者：ELvEN",
+      "text": "- prop add\n- fixed door collision issue."
+    }
+  ]
 }
