@@ -1,5 +1,66 @@
 {
   "workshopId": "3786929106",
-  "fetchedAt": "2026-12-06T10:27:33.198Z",
-  "entries": []
+  "fetchedAt": "2026-12-07T13:03:58.992Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 20 日 下午 8:29",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix vote stage fence"
+    },
+    {
+      "date": "更新于：10 月 13 日 下午 10:03",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix 1 particles (change material)"
+    },
+    {
+      "date": "更新于：10 月 12 日 下午 3:49",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix logic_case Properties"
+    },
+    {
+      "date": "更新于：10 月 10 日 下午 8:37",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix boss countdown timer"
+    },
+    {
+      "date": "更新于：8 月 28 日 上午 1:36",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：8 月 27 日 下午 10:34",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "delete item_test.vpk"
+    },
+    {
+      "date": "更新于：8 月 26 日 下午 10:37",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "-All-\nConvert all trams to props.(thanks azel)\nAdded an angle specification for teleporting.\nAdjusted the timing for triggering certain map-effect particles (because some players were experiencing a drop in FPS and lag).\n\n-Item\nChanged the textures of some particles to different ones.\n\n\n-Boss-\nAdjusted the hitbox and opening duration of the vent that opens during the boss fight.\nThe amount of contact damage taken from bosses while using “Heal” has been changed from 50,000 to 85 (experimental change).\nFine-tune the movement speed.\nDelayed the boss's movement slightly. (This is to make it easier to hit it with a grenade at the start of the battle.)"
+    },
+    {
+      "date": "更新于：8 月 25 日 下午 5:08",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：8 月 23 日 下午 10:54",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "delete some file ( sorry ... )"
+    },
+    {
+      "date": "更新于：8 月 23 日 下午 10:51",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix particles , outputs."
+    }
+  ]
 }

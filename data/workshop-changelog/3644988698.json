@@ -1,5 +1,66 @@
 {
   "workshopId": "3644988698",
-  "fetchedAt": "2026-12-06T10:27:53.221Z",
-  "entries": []
+  "fetchedAt": "2026-12-07T13:04:50.367Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 5 日 下午 6:30",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "updated script API"
+    },
+    {
+      "date": "更新于：10 月 18 日 下午 10:47",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix miniboss teleport"
+    },
+    {
+      "date": "更新于：10 月 13 日 上午 12:04",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "rework item phybox to button\nfix small issue"
+    },
+    {
+      "date": "更新于：9 月 24 日 下午 10:04",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix logic_case"
+    },
+    {
+      "date": "更新于：9 月 24 日 下午 10:01",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix soundevents"
+    },
+    {
+      "date": "更新于：7 月 14 日 下午 10:50",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix move entites collision\nfix unlimited ammo\nscript Optimization a bit"
+    },
+    {
+      "date": "更新于：5 月 27 日 下午 11:02",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "nice test.vpk"
+    },
+    {
+      "date": "更新于：5 月 27 日 下午 10:30",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "finfix particle"
+    },
+    {
+      "date": "更新于：5 月 24 日 下午 11:47",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "forgot to remove debug lines"
+    },
+    {
+      "date": "更新于：5 月 24 日 下午 5:51",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix vis issue\nfix particle\nrework miniboss teleport system"
+    }
+  ]
 }

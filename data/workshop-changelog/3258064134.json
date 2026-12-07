@@ -1,5 +1,66 @@
 {
   "workshopId": "3258064134",
-  "fetchedAt": "2026-12-06T10:27:39.033Z",
-  "entries": []
+  "fetchedAt": "2026-12-07T13:04:16.362Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 12 日 下午 11:32",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "- The Level 3 boss has been completely reworked. It can now move freely around the area and head straight for its target.\n- The level system has been fixed."
+    },
+    {
+      "date": "更新于：2025 年 8 月 23 日 上午 12:58",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "- fixed collision with crate lid at end of level 2\n- increased speed for boss at level 3"
+    },
+    {
+      "date": "更新于：2025 年 8 月 22 日 上午 1:12",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "Fixed pallet collision 1 lvl"
+    },
+    {
+      "date": "更新于：2025 年 8 月 22 日 上午 1:05",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "-----------------\n- Fixed pallet collision on boss 2 lvl\n- Fixed a collision of garbage bags 2 lvl\n-----------------"
+    },
+    {
+      "date": "更新于：2025 年 3 月 21 日 下午 2:09",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "fix lvl 3 jump skip"
+    },
+    {
+      "date": "更新于：2025 年 2 月 21 日 下午 5:56",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "- Now the last boss (3rd level) will have a time limit: it takes 5 minutes to kill the boss, after which zombies can infect human.\n- At the last boss level, the boss now gets 300 hp per person instead of 450"
+    },
+    {
+      "date": "更新于：2024 年 12 月 18 日 下午 6:38",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "fix s1"
+    },
+    {
+      "date": "更新于：2024 年 11 月 19 日 下午 5:38",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "Fixed the rope"
+    },
+    {
+      "date": "更新于：2024 年 11 月 14 日 下午 5:22",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "fix material error (water overpass texture)"
+    },
+    {
+      "date": "更新于：2024 年 11 月 4 日 下午 12:06",
+      "iso": null,
+      "author": "作者：R1cko27",
+      "text": "fix vent lvl 3"
+    }
+  ]
 }
