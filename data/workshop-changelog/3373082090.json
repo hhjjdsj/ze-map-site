@@ -1,5 +1,60 @@
 {
   "workshopId": "3373082090",
-  "fetchedAt": "2026-12-05T15:01:45.300Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T17:58:49.284Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 22 日 下午 8:08",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "adjustment Item particle position\nadjustment postprocess"
+    },
+    {
+      "date": "更新于：10 月 11 日 下午 12:16",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "sound/item/logic_case fix"
+    },
+    {
+      "date": "更新于：2025 年 8 月 9 日 下午 6:47",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a03_f7 】\n\n・fixed fade particle"
+    },
+    {
+      "date": "更新于：2025 年 6 月 27 日 下午 11:22",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a03_f6 】\n\n・Changed behavior when picking up ZM items\n　 - Changed HP when picking up ZM items to 100,000"
+    },
+    {
+      "date": "更新于：2025 年 5 月 11 日 上午 12:59",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a03_f5 】\n\n・[Secret] Fixed hp limit and no recovery in ending\n・[Secret] Adjustment of some particles"
+    },
+    {
+      "date": "更新于：2025 年 2 月 20 日 下午 10:26",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a03_f4 】\n\n・Fixed a problem with Secret Trigger that tp is in the wrong place\n・Changed the rising push so that only humans can touch it"
+    },
+    {
+      "date": "更新于：2024 年 12 月 24 日 上午 12:54",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a03_f3 】\n\n・一部のfadeをparticleに変更\n・一部のparticleを調整\n・ZM Starを修正"
+    },
+    {
+      "date": "更新于：2024 年 11 月 29 日 下午 12:11",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a03_f2 】\n\n・Fixed boss push attack"
+    },
+    {
+      "date": "更新于：2024 年 11 月 28 日 下午 8:26",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a03_f 】\n\n・Fixed a server crash issue (maybe?)"
+    }
+  ]
 }

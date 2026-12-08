@@ -1,5 +1,60 @@
 {
   "workshopId": "3755407501",
-  "fetchedAt": "2026-12-05T15:01:47.416Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T18:02:41.908Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 10 日 下午 8:00",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "-微调了存档点"
+    },
+    {
+      "date": "更新于：10 月 5 日 下午 5:08",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "V社我真是喜欢你 爱死你了 我还哦喜欢你的穆青"
+    },
+    {
+      "date": "更新于：10 月 5 日 上午 2:53",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "-修复存档点tp过快的问题\nv14.2"
+    },
+    {
+      "date": "更新于：9 月 25 日 下午 3:52",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "存档点处僵尸tp时间延后\n修改了一些特效\n修复了v社更新后的神秘bug"
+    },
+    {
+      "date": "更新于：9 月 18 日 下午 8:29",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "更新了一种扔砖baka\n修改了部分细节\nlasergun增加一把但削弱参数\n我们得到了扁担的支援"
+    },
+    {
+      "date": "更新于：8 月 28 日 上午 9:08",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "修复boss技能残留"
+    },
+    {
+      "date": "更新于：8 月 10 日 下午 5:29",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "结尾删除神器防止肘人\n新增bossRGB炫彩变化\n削弱lasergun至1个，且增加了cd\n新增一个奶\n奶改成每s回35血"
+    },
+    {
+      "date": "更新于：7 月 28 日 上午 7:55",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "略微增强了水技能和boss血量\n可能修复了光束枪和人类皮肤碰撞箱\n降低了大baka的伤害和血量并增加了血量显示\n僵尸皮肤蓄能时间延长至20s"
+    },
+    {
+      "date": "更新于：7 月 25 日 下午 3:41",
+      "iso": null,
+      "author": "作者：Ko1sHi",
+      "text": "修复了一点小bug\n增大了僵尸拿皮肤的容错时间"
+    }
+  ]
 }

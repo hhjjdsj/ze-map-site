@@ -1,5 +1,60 @@
 {
   "workshopId": "3524889413",
-  "fetchedAt": "2026-12-05T15:01:40.433Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T18:00:20.674Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 22 日 下午 7:42",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "adjustment Item particle position\nadjustment postprocess"
+    },
+    {
+      "date": "更新于：10 月 11 日 上午 11:33",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "sound/item/logic_case fix"
+    },
+    {
+      "date": "更新于：2025 年 9 月 16 日 下午 4:29",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.2.2a 】\n\n・[Stage 5] Fixed where zm wouldn't teleport after defeating the boss"
+    },
+    {
+      "date": "更新于：2025 年 8 月 17 日 下午 11:14",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "[Stage 5] fixed fade\n[rtv4] fixed cc timing"
+    },
+    {
+      "date": "更新于：2025 年 8 月 9 日 下午 6:13",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.2.2 】\n\n・[Stage 5] adjusting Ending zm speed (x1 -> x0.85)\n・[ZM White] change particle\n・fixed fade particles"
+    },
+    {
+      "date": "更新于：2025 年 7 月 29 日 下午 6:06",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Due to Valve's disruptive update, reverting the particle changes"
+    },
+    {
+      "date": "更新于：2025 年 7 月 28 日 下午 10:39",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Change lyrics particle"
+    },
+    {
+      "date": "更新于：2025 年 7 月 15 日 下午 11:11",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "adjust some particles\n\nPS: It seems difficult to fix the lighting issue at this point"
+    },
+    {
+      "date": "更新于：2025 年 7 月 15 日 下午 6:39",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.2.1 】\n\n・Remove steamaudio\n・[Stage 4] Fixed bottom tp\n・[Stage 5] Adjust ending speed\n　- Adjust while checking the clear status. Please leave a comment if you have any opinions.\n\nwhy does lighting bug out"
+    }
+  ]
 }

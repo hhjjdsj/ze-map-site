@@ -1,5 +1,36 @@
 {
   "workshopId": "3535868994",
-  "fetchedAt": "2026-12-05T15:01:43.805Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T18:00:38.007Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 11 日 下午 12:04",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "sound/logic_case fix"
+    },
+    {
+      "date": "更新于：2025 年 11 月 24 日 上午 1:21",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "[Inane] added wall HP (2500→3500)\n[Inane] thinned the wall thickness (32→16)\n[Inane] nerf zm speed attack (x1.2→x1.15)\nadjust postprocess\nadjust some particles"
+    },
+    {
+      "date": "更新于：2025 年 8 月 8 日 下午 11:40",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Fixed screen particle"
+    },
+    {
+      "date": "更新于：2025 年 7 月 27 日 下午 11:59",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "rebuild cubemaps"
+    },
+    {
+      "date": "更新于：2025 年 7 月 27 日 下午 9:44",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Created ze_sakuzyo."
+    }
+  ]
 }

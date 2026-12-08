@@ -1,5 +1,42 @@
 {
   "workshopId": "3392374432",
-  "fetchedAt": "2026-12-05T15:01:37.440Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T17:59:23.509Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 11 日 上午 11:14",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "sound fix"
+    },
+    {
+      "date": "更新于：2025 年 10 月 31 日 下午 9:48",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "fixed where some doors might not close"
+    },
+    {
+      "date": "更新于：2025 年 10 月 12 日 下午 5:36",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "fixed falldamage in boss room"
+    },
+    {
+      "date": "更新于：2025 年 9 月 26 日 上午 1:15",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "adjust some particle\ntrying to fix nuke"
+    },
+    {
+      "date": "更新于：2024 年 12 月 29 日 上午 1:27",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Change some particle"
+    },
+    {
+      "date": "更新于：2024 年 12 月 26 日 下午 11:14",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Created ze_colorful."
+    }
+  ]
 }

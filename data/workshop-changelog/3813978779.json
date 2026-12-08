@@ -1,5 +1,42 @@
 {
   "workshopId": "3813978779",
-  "fetchedAt": "2026-12-03T06:13:35.876Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T17:57:57.819Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 12 日 下午 5:57",
+      "iso": null,
+      "author": "作者：vxlentine",
+      "text": "- Stripper fixes from csgo applied\n- Safe spots in stage 4 lasers blocked off\n- Kill wall added in stage 4 lasers to punish players hiding\n- Vis issues should be fixed\n- Outside area slightly darker\n- Void teleports in stage 2 fixed\n- Afk teleports on stage 2 fixed\n- Thunder item improved\n- Quiet volume for few songs have been fixed\n- Water area in stage 4 phase 1 boss fight now kill humans\n- Slight visual improvement\n- Fall damage removed\n- Missing push from water attack for stage 4 phase 1 boss re-added\n- Missing particle for stage 4 phase 2 boss re-added ( i think )\n- Few particles now have standard light ( look prettier )\n- New geometry added to empty areas in skybox\n- Small bug fixes I'm probably forgetting"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 11:31",
+      "iso": null,
+      "author": "作者：vxlentine",
+      "text": "ready for testing :clueless:"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 7:45",
+      "iso": null,
+      "author": "作者：vxlentine",
+      "text": "- lol"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 7:35",
+      "iso": null,
+      "author": "作者：vxlentine",
+      "text": "- fixed things\n- things fixed"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 6:39",
+      "iso": null,
+      "author": "作者：vxlentine",
+      "text": "- dont worry about it"
+    },
+    {
+      "date": "更新于：10 月 5 日 下午 7:05",
+      "iso": null,
+      "author": "作者：vxlentine",
+      "text": "Created ze_FFXII_Mt_Bur_Omisace_v5."
+    }
+  ]
 }

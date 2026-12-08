@@ -1,5 +1,66 @@
 {
   "workshopId": "3733078281",
-  "fetchedAt": "2026-12-05T15:01:49.706Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T18:02:24.792Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 15 日 下午 8:02",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "FIX"
+    },
+    {
+      "date": "更新于：11 月 15 日 下午 7:57",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "FIX"
+    },
+    {
+      "date": "更新于：11 月 4 日 下午 2:13",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "add song\nfix strip\nfix sth"
+    },
+    {
+      "date": "更新于：10 月 29 日 下午 12:34",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "被脚本整蛊了"
+    },
+    {
+      "date": "更新于：10 月 21 日 下午 10:21",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "1 修复控制台刷屏报错的问题\n2 移动了扁担位置\n3 更新了音频 和一个歌词hud，后面再不断增加"
+    },
+    {
+      "date": "更新于：10 月 10 日 下午 11:40",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "fix level\nadd script"
+    },
+    {
+      "date": "更新于：10 月 8 日 下午 1:41",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "add hud"
+    },
+    {
+      "date": "更新于：10 月 1 日 下午 3:28",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：9 月 29 日 下午 11:17",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "复活币加速"
+    },
+    {
+      "date": "更新于：9 月 21 日 下午 11:16",
+      "iso": null,
+      "author": "作者：161熟睡的米库",
+      "text": "fix music\nfix level"
+    }
+  ]
 }

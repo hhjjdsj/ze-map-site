@@ -1,5 +1,54 @@
 {
   "workshopId": "3357121032",
-  "fetchedAt": "2026-12-05T15:01:38.182Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T17:58:32.416Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 22 日 下午 7:50",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "adjustment postprocess"
+    },
+    {
+      "date": "更新于：10 月 22 日 下午 7:28",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Adjustment Item particle position"
+    },
+    {
+      "date": "更新于：10 月 11 日 上午 11:16",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "sound/item/logic_case fix"
+    },
+    {
+      "date": "更新于：10 月 11 日 上午 11:08",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "sound/item/logic_case fix"
+    },
+    {
+      "date": "更新于：2025 年 9 月 2 日 下午 7:50",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v2.1.3 】\n\n・[Overdrive Mode] Removed hitbox for Chapter 2 mg\n　- Changed for balance adjustment. Appearance remains unchanged."
+    },
+    {
+      "date": "更新于：2025 年 8 月 9 日 上午 1:12",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v2.1.2 】\n\n・Fixed fade particle"
+    },
+    {
+      "date": "更新于：2025 年 6 月 27 日 下午 10:58",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v2.1.1 】\n\n・Changed behavior when picking up ZM items\n　 - Prevented one person from picking up multiple items\n　 - Changed HP when picking up ZM items to 100,000\n・[Chapter Ex] Fixed zmtp"
+    },
+    {
+      "date": "更新于：2025 年 6 月 20 日 下午 5:15",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v2.1 】\n\n・Corrected lighting/cubemap\n・Adjusted some particles\n・Displayed the current stage\n・[Chapter 2] Changed mg wires to particles"
+    }
+  ]
 }

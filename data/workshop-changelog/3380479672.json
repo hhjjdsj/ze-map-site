@@ -1,5 +1,54 @@
 {
   "workshopId": "3380479672",
-  "fetchedAt": "2026-12-05T15:01:45.898Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T17:59:06.391Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 11 日 下午 12:25",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "sound/logic_case fix"
+    },
+    {
+      "date": "更新于：2025 年 7 月 27 日 下午 5:38",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Adjust light_environment"
+    },
+    {
+      "date": "更新于：2025 年 6 月 19 日 下午 7:23",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.1.3b 】\n\n・Fixed cubemap"
+    },
+    {
+      "date": "更新于：2025 年 6 月 18 日 下午 12:43",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.1.3a 】\n\n・Fixed prop position"
+    },
+    {
+      "date": "更新于：2025 年 6 月 17 日 上午 2:09",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.1.3 】\n\n・Fixed lighting issues\n・Added light source processing to some particles (will be removed if it slows down performance)"
+    },
+    {
+      "date": "更新于：2024 年 12 月 14 日 上午 2:14",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.1.2 】\n\n・[Boss] Damage of tetris attack changed to 80\n　- If you can't see them, you will be just fine if you can avoid other attacks\n・[Ending] Delete ball and laser trails\n　- I think it would improve visibility and a little fps\n　- If we reduce it any further, there will be many problems, so please deal with them on your own..."
+    },
+    {
+      "date": "更新于：2024 年 12 月 10 日 下午 5:33",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.1.1 】\n\n・Fixed some textures\n・Trying to fix the boss's tetris attack not being visible (probably not fixed)\n\n(I can't quite figure out what is wrong with some of the lighting on doors and such)"
+    },
+    {
+      "date": "更新于：2024 年 12 月 8 日 下午 2:31",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 v1.1 】\n\nRelease"
+    }
+  ]
 }

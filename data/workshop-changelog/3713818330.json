@@ -1,5 +1,66 @@
 {
   "workshopId": "3713818330",
-  "fetchedAt": "2026-12-05T15:01:50.448Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T18:02:07.953Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 10 日 下午 9:35",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "add missing sound files\nrework items phybox to button\nrework movement entity to tracktrain"
+    },
+    {
+      "date": "更新于：9 月 24 日 下午 10:13",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix soundevents"
+    },
+    {
+      "date": "更新于：9 月 4 日 下午 9:08",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix vent size for the underground route"
+    },
+    {
+      "date": "更新于：5 月 26 日 上午 12:35",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "adjust lighting for underground route"
+    },
+    {
+      "date": "更新于：5 月 24 日 下午 6:34",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix issue where the trigger does not activate if infected at the same time as teleporting\nfix error model after ag2 update"
+    },
+    {
+      "date": "更新于：5 月 6 日 下午 9:37",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "rollback elevator doors\ndisable physical damage via script"
+    },
+    {
+      "date": "更新于：5 月 6 日 下午 8:41",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "-.-"
+    },
+    {
+      "date": "更新于：5 月 6 日 下午 8:39",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "change item button to physbox(hopefully fix elevator stuck)\nadjust lighting\nchanged a few props"
+    },
+    {
+      "date": "更新于：5 月 3 日 上午 12:52",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix particles"
+    },
+    {
+      "date": "更新于：5 月 2 日 下午 3:50",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "on public\nfix movement entites(hope)"
+    }
+  ]
 }

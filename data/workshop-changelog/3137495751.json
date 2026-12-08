@@ -1,5 +1,48 @@
 {
   "workshopId": "3137495751",
-  "fetchedAt": "2026-12-05T15:01:44.550Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T17:58:14.857Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 11 日 下午 12:10",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "music fix"
+    },
+    {
+      "date": "更新于：2024 年 3 月 20 日 下午 10:57",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a01_fix3 】\n\nBugfix:\n・Fix to not be able to climb the wall in the second area\n・Fix tp avoidable areas"
+    },
+    {
+      "date": "更新于：2024 年 3 月 20 日 下午 7:59",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Update - a01_fix3\n\nCheck the log above for details."
+    },
+    {
+      "date": "更新于：2024 年 1 月 20 日 下午 9:36",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a01_fix2 】\n\n・Data was lost and re-imported. Bugs that did not occur in previous versions may occur.\n\nBugfix:\n・Disable respawn after nuke\n・Fixed spawntime (maybe?)\n\nAdjustment:\n・Last push strength changed to 2000\n・Changed some particles\n・Changed loading screen image to 1080p"
+    },
+    {
+      "date": "更新于：2024 年 1 月 20 日 下午 9:23",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Update - a01_fix2\n\nCheck the log above for details."
+    },
+    {
+      "date": "更新于：2024 年 1 月 17 日 上午 12:50",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "【 a01_fix 】\n\nBugfix:\n・Adjust the strength of the last push\n・Avoid displaying multiple consoles\n・Fixed spawntime\n・No loading screen background (maybe)\n\nAdjustment:\n・Changed some particles\n・Added postprocess"
+    },
+    {
+      "date": "更新于：2024 年 1 月 16 日 下午 4:30",
+      "iso": null,
+      "author": "作者：kur4yam1",
+      "text": "Update - a01_fix\n\nCheck the log above for details."
+    }
+  ]
 }

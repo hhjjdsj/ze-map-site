@@ -1,5 +1,66 @@
 {
   "workshopId": "3425744076",
-  "fetchedAt": "2026-12-05T15:01:41.894Z",
-  "entries": []
+  "fetchedAt": "2026-12-08T17:59:45.675Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 1 日 下午 9:07",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "delete sese"
+    },
+    {
+      "date": "更新于：10 月 11 日 上午 10:54",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "删除部分多余材质"
+    },
+    {
+      "date": "更新于：8 月 24 日 上午 12:26",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "修复bug"
+    },
+    {
+      "date": "更新于：8 月 19 日 下午 1:04",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "emmmmm"
+    },
+    {
+      "date": "更新于：7 月 29 日 下午 11:00",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "z"
+    },
+    {
+      "date": "更新于：6 月 9 日 上午 12:58",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "0609"
+    },
+    {
+      "date": "更新于：5 月 26 日 下午 9:59",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "再次修复boss房免抓"
+    },
+    {
+      "date": "更新于：5 月 19 日 下午 7:47",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "lv3boss 修复物理碰撞即死"
+    },
+    {
+      "date": "更新于：5 月 17 日 下午 6:26",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "修复皮肤异常bug"
+    },
+    {
+      "date": "更新于：5 月 10 日 下午 5:44",
+      "iso": null,
+      "author": "作者：Z",
+      "text": "回档boss"
+    }
+  ]
 }
