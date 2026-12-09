@@ -32,6 +32,7 @@ const pool = maps
       year,
       tags: Array.isArray(d.tags) ? d.tags : [],
       author: d.author ?? d.uploader ?? '未知',
+      subs: Number(d.workshopSubs) || 0,
       cover: d.cover ?? '',
       summary: String(d.summary ?? '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim().slice(0, 180),
     };
@@ -41,7 +42,7 @@ const pool = maps
 const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
 ---
 
-<BaseLayout title="ZE 猜图 | ZE 地图资料站" description="从有完整资料的地图里猜一张：难度、关卡、年份、标签、作者，六次机会。" noindex>
+<BaseLayout title="ZE 猜图 | ZE 地图资料站" description="从有完整资料的地图里猜一张：难度、关卡、年份、标签、作者，八次机会。" noindex>
   <main class="guess-page">
     <header class="guess-head">
       <p class="guess-kicker">ZE GUESS · 每日一图</p>
@@ -52,7 +53,7 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
       <div class="guess-meta">
         <span id="guess-mode">今日题目</span>
         <span><b id="guess-pool">{pool.length}</b> 张候选</span>
-        <span>六次机会</span>
+        <span>八次机会</span>
         <button id="guess-help" type="button">玩法</button>
       </div>
     </header>
@@ -72,6 +73,11 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
     </form>
     <p id="guess-msg" class="guess-msg" role="status"></p>
 
+    <div class="guess-hint-row">
+      <button id="guess-hint" class="guess-hint-btn" type="button">给点提示（消耗 1 次机会）</button>
+      <div id="guess-hint-list" class="guess-hint-list"></div>
+    </div>
+
     <section id="guess-result" class="guess-result" hidden></section>
 
     <div class="guess-actions">
@@ -85,8 +91,9 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
     <form method="dialog">
       <h2>怎么玩</h2>
       <ul>
-        <li>系统从有完整资料的地图里选一张，六次机会。</li>
-        <li>每猜一张，会显示难度、关卡数、年份、标签、作者的接近程度。</li>
+        <li>系统从有完整资料、订阅较多的地图里选一张，八次机会。</li>
+        <li>每猜一张，会显示难度、关卡数、年份、标签、作者的接近程度；标签会列出相同的具体名称。</li>
+        <li>卡住时可以点“给点提示”，每条提示消耗 1 次机会。</li>
         <li>绿色 = 完全一致；黄色 = 部分接近；箭头表示目标更大或更小。</li>
         <li>实体数量不参与出题，也不会出现在反馈里。</li>
       </ul>
@@ -115,21 +122,26 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
     const msgEl = document.getElementById('guess-msg');
     const resultEl = document.getElementById('guess-result');
     const modeEl = document.getElementById('guess-mode');
+    const hintBtn = document.getElementById('guess-hint');
+    const hintListEl = document.getElementById('guess-hint-list');
 
-    const MAX = 6;
+    const MAX = 8;
+    const targetPool = [...pool].sort((a, b) => (b.subs ?? 0) - (a.subs ?? 0)).slice(0, 120);
     let target = null;
     let guesses = [];
+    let hints = [];
     let finished = false;
     let mode = 'daily';
 
+    const remaining = () => MAX - guesses.length - hints.length;
     const dateKey = () => new Date().toLocaleDateString('sv-SE');
     const seedOf = (text) => {
       let hash = 2166136261;
       for (let i = 0; i < text.length; i += 1) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
       return hash >>> 0;
     };
-    const dailyTarget = () => pool[seedOf('ze-guess-' + dateKey()) % pool.length];
-    const randomTarget = () => pool[Math.floor(Math.random() * pool.length)];
+    const dailyTarget = () => targetPool[seedOf('ze-guess-' + dateKey()) % targetPool.length];
+    const randomTarget = () => targetPool[Math.floor(Math.random() * targetPool.length)];
 
     const diffIndex = (value) => {
       const i = difficulties.indexOf(value);
@@ -152,8 +164,11 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
       mode = nextMode;
       target = mode === 'daily' ? dailyTarget() : randomTarget();
       guesses = [];
+      hints = [];
       finished = false;
       rowsEl.replaceChildren();
+      hintListEl?.replaceChildren();
+      if (hintBtn) hintBtn.disabled = false;
       resultEl.hidden = true;
       resultEl.replaceChildren();
       msgEl.textContent = '';
@@ -184,7 +199,10 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
 
       const shared = sameTags(map.tags, target.tags);
       const tagsEqual = map.tags.length === target.tags.length && shared.length === target.tags.length;
-      row.append(cell(shared.length ? `${shared.length} 个相同` : '无相同', tagsEqual ? 'is-right' : shared.length ? 'is-near' : ''));
+      const tagText = shared.length
+        ? `${shared.length} 个相同${shared.length <= 2 ? `：${shared.join('、')}` : ''}`
+        : '无相同';
+      row.append(cell(tagText, tagsEqual ? 'is-right' : shared.length ? 'is-near' : ''));
 
       const aEqual = map.author === target.author;
       row.append(cell(map.author, aEqual ? 'is-right' : ''));
@@ -210,7 +228,7 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
             <p><a href="/maps/${target.id}/" target="_blank" rel="noopener">打开条目页 →</a></p>
           </div>
         </div>
-        <p class="guess-result-note">${win ? `用了 ${attempts} 次机会。` : '六次都没猜中，下次再来。'} 实体数量不参与本局。</p>
+        <p class="guess-result-note">${win ? `用了 ${attempts} 次猜测${hints.length ? `、${hints.length} 条提示` : ''}。` : '八次都没猜中，下次再来。'} 实体数量不参与本局。</p>
       `;
     }
 
@@ -236,12 +254,28 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
       if (map.id === target.id) {
         reveal(true);
         msgEl.textContent = `对了，就是 ${target.title}。`;
-      } else if (guesses.length >= MAX) {
+      } else if (remaining() <= 0) {
         reveal(false);
         msgEl.textContent = `机会用完了，答案是 ${target.title}。`;
       } else {
-        msgEl.textContent = `还差一点，剩余 ${MAX - guesses.length} 次。`;
+        msgEl.textContent = `还差一点，剩余 ${remaining()} 次。`;
       }
+    });
+
+    hintBtn?.addEventListener('click', () => {
+      if (finished || hints.length >= 3 || remaining() <= 1) return;
+      let text = '';
+      if (hints.length === 0) {
+        text = `难度 ${target.difficulty} · 关卡 ${target.stages || '—'} · 年份 ${target.year ?? '—'}`;
+      } else if (hints.length === 1) {
+        text = target.tags?.length ? `目标带标签：${target.tags[0]}` : '目标没有标签记录';
+      } else {
+        text = `作者：${target.author}；中文名 ${target.title.length} 个字，首字「${target.title[0]}」`;
+      }
+      hints.push(text);
+      hintListEl?.append(cell(text, 'guess-hint-item'));
+      hintBtn.disabled = hints.length >= 3 || remaining() <= 1;
+      msgEl.textContent = `用掉 1 次机会看提示，剩余 ${remaining()} 次。`;
     });
 
     document.getElementById('guess-new')?.addEventListener('click', () => reset('random'));
@@ -294,6 +328,12 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
     .guess-form input { flex: 1; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper); color: var(--text); font: inherit; font-size: 14px; }
     .guess-form button, .guess-actions button, .guess-dialog button { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 4px; padding: 10px 16px; font: inherit; font-size: 13px; cursor: pointer; }
     .guess-msg { min-height: 20px; margin: 8px 2px 0; color: var(--muted); font-size: 12.5px; }
+    .guess-hint-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+    .guess-hint-btn { border: 1px solid var(--line-strong); background: var(--panel); color: var(--muted); border-radius: 4px; padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+    .guess-hint-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .guess-hint-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .guess-hint-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .guess-hint-item { min-height: 0; padding: 6px 9px; font-size: 12px; background: var(--panel-2); border-color: var(--line); }
     .guess-actions { display: flex; gap: 8px; margin-top: 14px; }
     .guess-actions button { background: var(--panel); color: var(--text); border-color: var(--line-strong); }
     .guess-result { margin-top: 18px; border: 1px solid var(--line); border-radius: 4px; padding: 16px; background: var(--panel); }
