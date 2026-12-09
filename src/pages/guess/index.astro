@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getMaps } from '../../lib/maps';
 import { changelogFor } from '../../lib/changelog';
 import { DIFFICULTIES } from '../../../shared/difficulty.mjs';
+import { parseResearchBody } from '../../../shared/research-body.mjs';
 
 const maps = await getMaps();
 const pool = maps
@@ -22,6 +23,21 @@ const pool = maps
   .map((entry) => {
     const d = entry.data;
     const year = Number(String(d.releaseDate ?? d.lastUpdated ?? '').slice(0, 4)) || null;
+    const research = parseResearchBody(entry.body);
+    const docText = (node: any): string =>
+      Array.isArray(node?.content)
+        ? node.content.map(docText).join(node.type === 'paragraph' ? '\n' : '')
+        : String(node?.text ?? '');
+    const storyBlock = Array.isArray(d.playerContent?.blocks)
+      ? d.playerContent.blocks.find((block: any) => block.type === 'story')
+      : null;
+    const story = String(storyBlock ? docText(storyBlock.doc) : research.story || research.intro || d.summary || '')
+      .replace(/[#>*_`]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replaceAll(String(d.title ?? ''), '这张图')
+      .replaceAll(String(d.titleEn ?? ''), '这张图')
+      .slice(0, 180);
     return {
       id: entry.id,
       title: d.title,
@@ -34,6 +50,7 @@ const pool = maps
       author: d.author ?? d.uploader ?? '未知',
       subs: Number(d.workshopSubs) || 0,
       cover: d.cover ?? '',
+      story,
       summary: String(d.summary ?? '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim().slice(0, 180),
     };
   })
@@ -93,7 +110,7 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
       <ul>
         <li>系统从有完整资料、订阅较多的地图里选一张，八次机会。</li>
         <li>每猜一张，会显示难度、关卡数、年份、标签、作者的接近程度；标签会列出相同的具体名称。</li>
-        <li>卡住时可以点“给点提示”，每条提示消耗 1 次机会。</li>
+        <li>卡住时可以点“给点提示”，依次给属性、故事片段、标签、作者；每条消耗 1 次机会。</li>
         <li>绿色 = 完全一致；黄色 = 部分接近；箭头表示目标更大或更小。</li>
         <li>实体数量不参与出题，也不会出现在反馈里。</li>
       </ul>
@@ -263,18 +280,26 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
     });
 
     hintBtn?.addEventListener('click', () => {
-      if (finished || hints.length >= 3 || remaining() <= 1) return;
+      if (finished || hints.length >= 4 || remaining() <= 1) return;
       let text = '';
+      let cls = 'guess-hint-item';
       if (hints.length === 0) {
         text = `难度 ${target.difficulty} · 关卡 ${target.stages || '—'} · 年份 ${target.year ?? '—'}`;
       } else if (hints.length === 1) {
+        if (target.story) {
+          text = `故事线索：${target.story}…`;
+          cls += ' is-story';
+        } else {
+          text = '这张图没有收录背景故事，试试标签线索。';
+        }
+      } else if (hints.length === 2) {
         text = target.tags?.length ? `目标带标签：${target.tags[0]}` : '目标没有标签记录';
       } else {
         text = `作者：${target.author}；中文名 ${target.title.length} 个字，首字「${target.title[0]}」`;
       }
       hints.push(text);
-      hintListEl?.append(cell(text, 'guess-hint-item'));
-      hintBtn.disabled = hints.length >= 3 || remaining() <= 1;
+      hintListEl?.append(cell(text, cls));
+      hintBtn.disabled = hints.length >= 4 || remaining() <= 1;
       msgEl.textContent = `用掉 1 次机会看提示，剩余 ${remaining()} 次。`;
     });
 
@@ -334,6 +359,7 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
     .guess-hint-btn:disabled { opacity: .45; cursor: not-allowed; }
     .guess-hint-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .guess-hint-item { min-height: 0; padding: 6px 9px; font-size: 12px; background: var(--panel-2); border-color: var(--line); }
+    .guess-hint-item.is-story { flex: 1 0 100%; line-height: 1.75; white-space: normal; }
     .guess-actions { display: flex; gap: 8px; margin-top: 14px; }
     .guess-actions button { background: var(--panel); color: var(--text); border-color: var(--line-strong); }
     .guess-result { margin-top: 18px; border: 1px solid var(--line); border-radius: 4px; padding: 16px; background: var(--panel); }
