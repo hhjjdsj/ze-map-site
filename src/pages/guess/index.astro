@@ -1,0 +1,316 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getMaps } from '../../lib/maps';
+import { changelogFor } from '../../lib/changelog';
+import { DIFFICULTIES } from '../../../shared/difficulty.mjs';
+
+const maps = await getMaps();
+const pool = maps
+  .filter((entry) => {
+    const d = entry.data;
+    if (d.stub) return false;
+    const title = String(d.title ?? '').trim();
+    if (!title || title === d.titleEn || !/[\u4e00-\u9fff]/.test(title)) return false;
+    const rich =
+      (d.playerContent?.blocks?.length ?? 0) > 0 ||
+      (d.items?.length ?? 0) > 0 ||
+      changelogFor(d.workshopId).length > 0 ||
+      String(entry.body ?? '').length > 2000 ||
+      (d.tags?.length ?? 0) >= 3;
+    return rich;
+  })
+  .map((entry) => {
+    const d = entry.data;
+    const year = Number(String(d.releaseDate ?? d.lastUpdated ?? '').slice(0, 4)) || null;
+    return {
+      id: entry.id,
+      title: d.title,
+      en: d.titleEn,
+      aliases: Array.isArray(d.aliases) ? d.aliases : [],
+      difficulty: d.difficulty ?? '未知',
+      stages: Number(d.stages) || 0,
+      year,
+      tags: Array.isArray(d.tags) ? d.tags : [],
+      author: d.author ?? d.uploader ?? '未知',
+      cover: d.cover ?? '',
+      summary: String(d.summary ?? '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim().slice(0, 180),
+    };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title, 'zh-Hans-CN'));
+
+const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
+---
+
+<BaseLayout title="ZE 猜图 | ZE 地图资料站" description="从有完整资料的地图里猜一张：难度、关卡、年份、标签、作者，六次机会。" noindex>
+  <main class="guess-page">
+    <header class="guess-head">
+      <p class="guess-kicker">ZE GUESS · 每日一图</p>
+      <h1>猜一张 ZE 地图</h1>
+      <p class="guess-sub">
+        从有完整资料的地图里随机一张。每次猜完会告诉你难度、关卡、年份、标签、作者的接近程度；<b>实体数量不参与出题和反馈</b>。
+      </p>
+      <div class="guess-meta">
+        <span id="guess-mode">今日题目</span>
+        <span><b id="guess-pool">{pool.length}</b> 张候选</span>
+        <span>六次机会</span>
+        <button id="guess-help" type="button">玩法</button>
+      </div>
+    </header>
+
+    <section class="guess-board" aria-live="polite">
+      <div class="guess-labels" aria-hidden="true">
+        <span>地图</span><span>难度</span><span>关卡</span><span>年份</span><span>标签</span><span>作者</span>
+      </div>
+      <div id="guess-rows" class="guess-rows"></div>
+      <p id="guess-empty" class="guess-empty">还没有猜测。输入一张地图的中文名开始。</p>
+    </section>
+
+    <form id="guess-form" class="guess-form" autocomplete="off">
+      <input id="guess-input" list="guess-names" placeholder="输入地图中文名，例如：鬼泣 / 飞常电影院" aria-label="输入地图名" />
+      <datalist id="guess-names"></datalist>
+      <button type="submit" id="guess-submit">猜这张</button>
+    </form>
+    <p id="guess-msg" class="guess-msg" role="status"></p>
+
+    <section id="guess-result" class="guess-result" hidden></section>
+
+    <div class="guess-actions">
+      <button id="guess-new" type="button">换一题</button>
+      <button id="guess-daily" type="button">回到今日</button>
+      <button id="guess-share" type="button">复制战绩</button>
+    </div>
+  </main>
+
+  <dialog id="guess-dialog" class="guess-dialog">
+    <form method="dialog">
+      <h2>怎么玩</h2>
+      <ul>
+        <li>系统从有完整资料的地图里选一张，六次机会。</li>
+        <li>每猜一张，会显示难度、关卡数、年份、标签、作者的接近程度。</li>
+        <li>绿色 = 完全一致；黄色 = 部分接近；箭头表示目标更大或更小。</li>
+        <li>实体数量不参与出题，也不会出现在反馈里。</li>
+      </ul>
+      <div class="guess-dialog-actions"><button class="primary" type="submit">知道了</button></div>
+    </form>
+  </dialog>
+
+  <script type="application/json" id="guess-payload" set:html={payload}></script>
+  <script>
+    const raw = document.getElementById('guess-payload')?.textContent ?? '{}';
+    const data = JSON.parse(raw);
+    const pool = Array.isArray(data.pool) ? data.pool : [];
+    const difficulties = Array.isArray(data.difficulties) ? data.difficulties : [];
+    const byTitle = new Map();
+    for (const map of pool) {
+      byTitle.set(map.title.trim().toLowerCase(), map);
+      for (const alias of map.aliases ?? []) byTitle.set(String(alias).trim().toLowerCase(), map);
+    }
+
+    const rowsEl = document.getElementById('guess-rows');
+    const emptyEl = document.getElementById('guess-empty');
+    const formEl = document.getElementById('guess-form');
+    const inputEl = document.getElementById('guess-input');
+    const msgEl = document.getElementById('guess-msg');
+    const resultEl = document.getElementById('guess-result');
+    const modeEl = document.getElementById('guess-mode');
+
+    const MAX = 6;
+    let target = null;
+    let guesses = [];
+    let finished = false;
+    let mode = 'daily';
+
+    const dateKey = () => new Date().toLocaleDateString('sv-SE');
+    const seedOf = (text) => {
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i += 1) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+      return hash >>> 0;
+    };
+    const dailyTarget = () => pool[seedOf('ze-guess-' + dateKey()) % pool.length];
+    const randomTarget = () => pool[Math.floor(Math.random() * pool.length)];
+
+    const diffIndex = (value) => {
+      const i = difficulties.indexOf(value);
+      return i < 0 ? difficulties.length - 1 : i;
+    };
+    const sameTags = (a, b) => {
+      const set = new Set(a);
+      return b.filter((tag) => set.has(tag));
+    };
+    const cell = (text, cls = '') => {
+      const el = document.createElement('span');
+      el.className = 'guess-cell ' + cls;
+      el.textContent = text;
+      return el;
+    };
+    const arrow = (value: number, targetValue: number) => (value === targetValue ? '' : targetValue > value ? ' ↑' : ' ↓');
+    const known = (value: unknown) => value !== null && value !== undefined && value !== '';
+
+    function reset(nextMode = 'daily') {
+      mode = nextMode;
+      target = mode === 'daily' ? dailyTarget() : randomTarget();
+      guesses = [];
+      finished = false;
+      rowsEl.replaceChildren();
+      resultEl.hidden = true;
+      resultEl.replaceChildren();
+      msgEl.textContent = '';
+      inputEl.value = '';
+      inputEl.disabled = false;
+      formEl.querySelector('button').disabled = false;
+      modeEl.textContent = mode === 'daily' ? `今日题目 · ${dateKey()}` : '随机题目';
+      emptyEl.hidden = false;
+      inputEl.focus();
+    }
+
+    function renderRow(map) {
+      const row = document.createElement('div');
+      row.className = 'guess-row';
+      row.append(cell(map.title, 'is-name'));
+
+      const dEqual = map.difficulty === target.difficulty;
+      const dArrow = map.difficulty !== '未知' && target.difficulty !== '未知' ? arrow(diffIndex(map.difficulty), diffIndex(target.difficulty)) : '';
+      row.append(cell(map.difficulty + (dEqual ? '' : dArrow), dEqual ? 'is-right' : 'is-near'));
+
+      const sEqual = map.stages === target.stages;
+      const sArrow = map.stages > 0 && target.stages > 0 ? arrow(map.stages, target.stages) : '';
+      row.append(cell(String(map.stages || '—') + (sEqual ? '' : sArrow), sEqual ? 'is-right' : 'is-near'));
+
+      const yEqual = map.year === target.year;
+      const yArrow = known(map.year) && known(target.year) ? arrow(Number(map.year), Number(target.year)) : '';
+      row.append(cell(String(map.year ?? '—') + (yEqual ? '' : yArrow), yEqual ? 'is-right' : 'is-near'));
+
+      const shared = sameTags(map.tags, target.tags);
+      const tagsEqual = map.tags.length === target.tags.length && shared.length === target.tags.length;
+      row.append(cell(shared.length ? `${shared.length} 个相同` : '无相同', tagsEqual ? 'is-right' : shared.length ? 'is-near' : ''));
+
+      const aEqual = map.author === target.author;
+      row.append(cell(map.author, aEqual ? 'is-right' : ''));
+
+      return row;
+    }
+
+    function reveal(win) {
+      finished = true;
+      inputEl.disabled = true;
+      formEl.querySelector('button').disabled = true;
+      resultEl.hidden = false;
+      const attempts = guesses.length;
+      const title = win ? `猜中了：${target.title}` : `答案是：${target.title}`;
+      resultEl.innerHTML = `
+        <div class="guess-result-head">
+          ${target.cover ? `<img src="${target.cover}" alt="${target.title}" />` : ''}
+          <div>
+            <h2>${title}</h2>
+            <p>${target.en} · ${target.difficulty} · ${target.stages || '—'} 关 · ${target.year ?? '—'} · ${target.author}</p>
+            <p class="guess-result-tags">${(target.tags ?? []).map((tag) => `<span>${tag}</span>`).join('')}</p>
+            ${target.summary ? `<p>${target.summary}</p>` : ''}
+            <p><a href="/maps/${target.id}/" target="_blank" rel="noopener">打开条目页 →</a></p>
+          </div>
+        </div>
+        <p class="guess-result-note">${win ? `用了 ${attempts} 次机会。` : '六次都没猜中，下次再来。'} 实体数量不参与本局。</p>
+      `;
+    }
+
+    formEl.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (finished) return;
+      const value = inputEl.value.trim().toLowerCase();
+      if (!value) return;
+      const map = byTitle.get(value);
+      if (!map) {
+        msgEl.textContent = '候选里没有这张图，试试中文名或别名。';
+        return;
+      }
+      if (guesses.some((item) => item.id === map.id)) {
+        msgEl.textContent = '这张已经猜过了。';
+        return;
+      }
+      msgEl.textContent = '';
+      guesses.push(map);
+      rowsEl.append(renderRow(map));
+      emptyEl.hidden = true;
+      inputEl.value = '';
+      if (map.id === target.id) {
+        reveal(true);
+        msgEl.textContent = `对了，就是 ${target.title}。`;
+      } else if (guesses.length >= MAX) {
+        reveal(false);
+        msgEl.textContent = `机会用完了，答案是 ${target.title}。`;
+      } else {
+        msgEl.textContent = `还差一点，剩余 ${MAX - guesses.length} 次。`;
+      }
+    });
+
+    document.getElementById('guess-new')?.addEventListener('click', () => reset('random'));
+    document.getElementById('guess-daily')?.addEventListener('click', () => reset('daily'));
+    document.getElementById('guess-help')?.addEventListener('click', () => document.getElementById('guess-dialog')?.showModal());
+    document.getElementById('guess-share')?.addEventListener('click', async () => {
+      const grid = guesses.map((map) => (map.id === target.id ? '🟩' : '⬜')).join('');
+      const text = `ZE 猜图 ${mode === 'daily' ? dateKey() : '随机'}\n${grid}\n${guesses.length}/${MAX}${finished && guesses.at(-1)?.id === target.id ? ' 猜中' : ''}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        msgEl.textContent = '战绩已复制。';
+      } catch {
+        msgEl.textContent = text;
+      }
+    });
+
+    const names = document.getElementById('guess-names');
+    for (const map of pool) {
+      const option = document.createElement('option');
+      option.value = map.title;
+      names?.append(option);
+    }
+    reset('daily');
+  </script>
+
+  <style is:global>
+    .guess-page { max-width: 1080px; margin: 0 auto; padding: 84px 20px 72px; }
+    .guess-head { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
+    .guess-kicker { margin: 0; font-size: 11px; letter-spacing: .16em; font-weight: 700; color: var(--accent); }
+    .guess-head h1 { margin: 8px 0 6px; font-family: var(--font-serif); font-size: clamp(30px, 4vw, 44px); font-weight: 600; color: var(--text); }
+    .guess-sub { margin: 0; max-width: 760px; color: var(--muted); font-size: 13.5px; line-height: 1.8; }
+    .guess-meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 12.5px; color: var(--faint); align-items: center; }
+    .guess-meta b { color: var(--text); }
+    .guess-meta button { border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; padding: 0; }
+    .guess-labels, .guess-row { display: grid; grid-template-columns: 1.6fr .9fr .6fr .6fr 1fr 1fr; gap: 6px; }
+    .guess-labels { padding: 0 4px 6px; font-size: 11px; color: var(--faint); letter-spacing: .04em; }
+    .guess-rows { display: grid; gap: 6px; }
+    .guess-row { font-size: 13px; }
+    .guess-cell { border: 1px solid var(--line); background: var(--panel); border-radius: 4px; padding: 10px 8px; min-height: 42px; display: flex; align-items: center; color: var(--text); }
+    .guess-cell.is-name { font-weight: 600; }
+    .guess-cell.is-right { background: #e3efe4; border-color: #a9c9af; color: #1f4b2a; }
+    .guess-cell.is-near { background: #f5edda; border-color: #d8c28e; color: #5e4a1d; }
+    .guess-empty { margin: 12px 2px 0; color: var(--faint); font-size: 13px; }
+    .guess-form { display: flex; gap: 8px; margin-top: 18px; }
+    .guess-form input { flex: 1; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--paper); color: var(--text); font: inherit; font-size: 14px; }
+    .guess-form button, .guess-actions button, .guess-dialog button { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 4px; padding: 10px 16px; font: inherit; font-size: 13px; cursor: pointer; }
+    .guess-msg { min-height: 20px; margin: 8px 2px 0; color: var(--muted); font-size: 12.5px; }
+    .guess-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .guess-actions button { background: var(--panel); color: var(--text); border-color: var(--line-strong); }
+    .guess-result { margin-top: 18px; border: 1px solid var(--line); border-radius: 4px; padding: 16px; background: var(--panel); }
+    .guess-result-head { display: flex; gap: 16px; align-items: flex-start; }
+    .guess-result-head img { width: 180px; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: 3px; }
+    .guess-result h2 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 22px; color: var(--text); }
+    .guess-result p { margin: 4px 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .guess-result-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .guess-result-tags span { border: 1px solid var(--line); padding: 1px 6px; border-radius: 3px; font-size: 11px; }
+    .guess-result-note { margin-top: 10px; color: var(--faint); }
+    .guess-dialog { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line-strong); border-radius: 6px; background: var(--panel); color: var(--text); padding: 20px 22px; }
+    .guess-dialog::backdrop { background: rgba(20, 16, 12, .45); }
+    .guess-dialog h2 { margin: 0 0 8px; font-family: var(--font-serif); }
+    .guess-dialog ul { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+    .guess-dialog-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .guess-dialog button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    @media (max-width: 760px) {
+      .guess-page { padding-top: 72px; }
+      .guess-labels { display: none; }
+      .guess-row { grid-template-columns: 1fr 1fr; }
+      .guess-cell.is-name { grid-column: 1 / -1; }
+      .guess-form { flex-direction: column; }
+      .guess-result-head { flex-direction: column; }
+      .guess-result-head img { width: 100%; }
+    }
+  </style>
+</BaseLayout>
