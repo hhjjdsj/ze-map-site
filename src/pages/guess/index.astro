@@ -66,7 +66,7 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
     </section>
 
     <form id="guess-form" class="guess-form" autocomplete="off">
-      <input id="guess-input" list="guess-names" placeholder="输入地图中文名，例如：鬼泣 / 飞常电影院" aria-label="输入地图名" />
+      <input id="guess-input" list="guess-names" placeholder="输入中文名或英文代码，例如：鬼泣 / ze_devil_may_cry" aria-label="输入地图名或英文代码" />
       <datalist id="guess-names"></datalist>
       <button type="submit" id="guess-submit">猜这张</button>
     </form>
@@ -103,6 +103,8 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
     const byTitle = new Map();
     for (const map of pool) {
       byTitle.set(map.title.trim().toLowerCase(), map);
+      if (map.en) byTitle.set(String(map.en).trim().toLowerCase(), map);
+      byTitle.set(String(map.id).trim().toLowerCase(), map);
       for (const alias of map.aliases ?? []) byTitle.set(String(alias).trim().toLowerCase(), map);
     }
 
@@ -219,7 +221,7 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
       if (!value) return;
       const map = byTitle.get(value);
       if (!map) {
-        msgEl.textContent = '候选里没有这张图，试试中文名或别名。';
+        msgEl.textContent = '候选里没有这张图，试试中文名、英文代码或别名。';
         return;
       }
       if (guesses.some((item) => item.id === map.id)) {
@@ -261,6 +263,11 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
       const option = document.createElement('option');
       option.value = map.title;
       names?.append(option);
+      if (map.en && map.en !== map.title) {
+        const enOption = document.createElement('option');
+        enOption.value = map.en;
+        names?.append(enOption);
+      }
     }
     reset('daily');
   </script>
