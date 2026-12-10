@@ -1,7 +1,13 @@
 {
   "workshopId": "3817797509",
-  "fetchedAt": "2026-12-03T06:12:50.592Z",
+  "fetchedAt": "2026-12-10T19:43:03.178Z",
   "entries": [
+    {
+      "date": "更新于：12 月 8 日 上午 11:23",
+      "iso": null,
+      "author": "作者：sky",
+      "text": "Synced the levels.\nReworked how tils and many gameplay objects spawn using CS2’s native spawning system.\nImproved cleanup for pressed buttons, Squid ink, Bomb Chuck, and item effects so they’re less likely to linger.\nRestored the Finale vote sign in Infinite mode and the VIP station labels.\nFixed theme music cutting out when the same track was selected twice in a row.\nCorrected the timing of the first tower door closure in Finale and adjusted when the elevator countdown starts."
+    },
     {
       "date": "更新于：11 月 4 日 上午 7:31",
       "iso": null,
