@@ -1,5 +1,66 @@
 {
   "workshopId": "3751568047",
-  "fetchedAt": "2026-12-05T15:01:51.648Z",
-  "entries": []
+  "fetchedAt": "2026-12-11T07:10:14.299Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 21 日 上午 5:01",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Items fixes"
+    },
+    {
+      "date": "更新于：11 月 20 日 上午 5:16",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "item fixes"
+    },
+    {
+      "date": "更新于：11 月 20 日 上午 12:44",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Item fixes"
+    },
+    {
+      "date": "更新于：10 月 24 日 上午 4:06",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "Fixed issue that crashed some servers."
+    },
+    {
+      "date": "更新于：10 月 9 日 下午 8:37",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "TP issue fixed.\nOrb of will (freeze) immunity removed from zm default class"
+    },
+    {
+      "date": "更新于：10 月 3 日 上午 6:38",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "ZM Classes reworked\nVPK updated to last engine update."
+    },
+    {
+      "date": "更新于：9 月 21 日 上午 12:11",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "pragmatism item fix"
+    },
+    {
+      "date": "更新于：9 月 11 日 上午 11:18",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "slay trigger problem fixed"
+    },
+    {
+      "date": "更新于：9 月 11 日 上午 11:16",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "orb of valor trial rework.\n\nSomeone must pick the deactivated item below the tree and bring it to the top of the tree, while having reduced speed.\n\nIf the item holder dies during the trial. The round will be lost for humans.\n\nDropping the item to someone else wil not cause a trial failure."
+    },
+    {
+      "date": "更新于：9 月 9 日 上午 10:55",
+      "iso": null,
+      "author": "作者：DLM",
+      "text": "ZE_MOUNT_SEELA REWORK\n\n////////////////////////////////////////\n\n- Clipping overhaul / anti-boost countermeasures added\n\n- Each orb now has its own item with various abilities:\n\nORB OF WILL (cyan): Significantly reduce ZM speed and gravity in the orb's area.\nORB OF RESILIENCE (purple): Provide infinite ammo buff for humans in the orb's area.\nORB OF DEVOTION (yellow): Provide invisibility and speed buff for humans in the orb's area.\nORB OF PRAGMATISM (orange): Significantly reduce ZM maximum HP in the orb's area.\nORB OF VALOR (white): Attract any ZM close to the orb to its center.\nORB OF PERSPICACITY (green): Place a wall that can push back zombies.\nORB OF PERSEVERENCE (red): Kill all ZMs in the map but also kill the item user in return.\n\nAll items work the same way: an orb is deployed but ZMs are also able to destroy the deployed orb, cancelling the item's effect upon breaking. Each orb have itw own HP values.\n\n- New ZM items that throw smokes.\n\n- ZMs can now choose between 3 classes upon spawn; each with its own buffs and debuffs.\n\n- Heaven ending now requires ALL 7 items to be placed at the end."
+    }
+  ]
 }

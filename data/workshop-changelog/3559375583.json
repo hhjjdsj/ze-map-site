@@ -1,5 +1,66 @@
 {
   "workshopId": "3559375583",
-  "fetchedAt": "2026-12-05T15:01:51.044Z",
-  "entries": []
+  "fetchedAt": "2026-12-11T07:09:39.799Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 10 日 上午 2:15",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-added pigs hide"
+    },
+    {
+      "date": "更新于：9 月 4 日 下午 8:56",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed"
+    },
+    {
+      "date": "更新于：9 月 4 日 下午 5:50",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-added book trigger tips\n-added a pig chest\n-modified some teleprot on zm mode"
+    },
+    {
+      "date": "更新于：8 月 25 日 下午 10:49",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed got pigs"
+    },
+    {
+      "date": "更新于：8 月 25 日 上午 1:22",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed"
+    },
+    {
+      "date": "更新于：8 月 21 日 上午 5:07",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-update"
+    },
+    {
+      "date": "更新于：8 月 13 日 下午 10:48",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed"
+    },
+    {
+      "date": "更新于：8 月 10 日 上午 12:32",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed"
+    },
+    {
+      "date": "更新于：8 月 9 日 下午 3:50",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed nuke"
+    },
+    {
+      "date": "更新于：8 月 9 日 下午 1:12",
+      "iso": null,
+      "author": "作者：Ēxter",
+      "text": "-fixed"
+    }
+  ]
 }

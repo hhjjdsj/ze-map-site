@@ -1,5 +1,36 @@
 {
   "workshopId": "3799576818",
-  "fetchedAt": "2026-12-05T15:01:48.928Z",
-  "entries": []
+  "fetchedAt": "2026-12-11T07:09:22.899Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 26 日 下午 7:42",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed music\nreplaced deprecated API calls\nadded an invisible wall to prevent early trigger on pyramid on stage 2"
+    },
+    {
+      "date": "更新于：10 月 11 日 上午 2:03",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed zombies only getting teleported to one side during stage 4 & 5"
+    },
+    {
+      "date": "更新于：10 月 2 日 上午 9:41",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed several delay spots at the end of stage 2"
+    },
+    {
+      "date": "更新于：9 月 26 日 上午 9:40",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "zombie trigger in garden on stage 1 stays enabled even after destroying the fruits\nadded a trigger that checks for zombie presence at stage 2 ending\nadded another song to stage 3\npossible fix for wrong boss health scaling on stage 4 and 5\npossible fix for server lag on stage 5"
+    },
+    {
+      "date": "更新于：9 月 11 日 下午 7:52",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_Bible_Adventure_OT_p."
+    }
+  ]
 }
