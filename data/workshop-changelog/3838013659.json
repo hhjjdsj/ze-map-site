@@ -1,7 +1,19 @@
 {
   "workshopId": "3838013659",
-  "fetchedAt": "2026-12-04T13:53:54.752Z",
+  "fetchedAt": "2026-12-11T20:54:32.684Z",
   "entries": [
+    {
+      "date": "更新于：12 月 11 日 上午 7:19",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "- volume of all sounds from the musicbox item has been reduced by half\n- trigger push(boost) at stages 2 and 4, prior to the Famfrit encounter, has been increased\n- timing for the final afk teleport has been reduced at stages 2 and 4\n- minor fixed"
+    },
+    {
+      "date": "更新于：12 月 8 日 上午 9:00",
+      "iso": null,
+      "author": "作者：Kuroki",
+      "text": "- fixed a bug with cutscene playback in stage 2\n- fixed an issue where extra points were being awarded for matter levels at the end of stages 1 and 2\n- the beam particle effect at the end of stage 4 is synchronized with the damage trigger (0.6s)\n- the main door after crystal now has a 25s timer on stages 1 and 2, and a 35s timer on stages 3 and 4\n- add new sounds to the musicbox item ( All commands: !ghoul, !lb, !pendulum1,!pendulum2,\n!papercut, !phonk, !gta, !run, !car, !stop, !pendulum3, !push, !taxi, !ready, !monkey)\n- the interval between lasers has been increased from 1 to 1.1\n- minor changes"
+    },
     {
       "date": "更新于：12 月 3 日 上午 9:47",
       "iso": null,
