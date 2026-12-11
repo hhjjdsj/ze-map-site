@@ -1,5 +1,24 @@
 {
   "workshopId": "3730157359",
-  "fetchedAt": "2026-12-05T15:02:05.654Z",
-  "entries": []
+  "fetchedAt": "2026-12-11T07:24:16.683Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 8 日 上午 3:26",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Fixed broken texts with number values after Rush game update"
+    },
+    {
+      "date": "更新于：5 月 26 日 下午 5:14",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Fixed players getting permament low gravity on returning to spawn room after 10 seconds round start period"
+    },
+    {
+      "date": "更新于：5 月 21 日 下午 10:14",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_flex_p."
+    }
+  ]
 }

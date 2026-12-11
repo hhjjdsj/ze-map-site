@@ -1,7 +1,13 @@
 {
   "workshopId": "3846690818",
-  "fetchedAt": "2026-12-07T13:00:44.232Z",
+  "fetchedAt": "2026-12-11T07:21:01.575Z",
   "entries": [
+    {
+      "date": "更新于：12 月 11 日 下午 3:16",
+      "iso": null,
+      "author": "作者：Tsukasa",
+      "text": "fixed underwater fog blocking vision\nreduced fog script load\nremoved a periodic all-player scan loop"
+    },
     {
       "date": "更新于：12 月 6 日 上午 11:07",
       "iso": null,

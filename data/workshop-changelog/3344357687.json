@@ -1,5 +1,66 @@
 {
   "workshopId": "3344357687",
-  "fetchedAt": "2026-12-05T15:02:05.062Z",
-  "entries": []
+  "fetchedAt": "2026-12-11T07:23:08.029Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 4 日 上午 1:44",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：12 月 1 日 下午 11:14",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "fix math&case"
+    },
+    {
+      "date": "更新于：10 月 7 日 下午 2:38",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "adjust human electric slow\nadjust postprocess brightness\nfix chaos's electric metor damage\n=\n调整了电的减速逻辑，使其更为有效并且符合定位；\n现在限速脚本默认关闭，有需要的服务器请自行写stp开启；\n调整了滤镜的亮度，修复了关闭滤镜和背景音乐的控制台报错问题；\n重新启用了大电的爆炸伤害，删除了trigger伤害（降低伤害）；\n一些小优化；\n\n请启用counter&case fix游玩本地图\n\nby 月见团子"
+    },
+    {
+      "date": "更新于：7 月 30 日 下午 2:54",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "some issues fixes\n=\n阳台掉落 vis和土神器优化 添加尸笼血条显示 by 月见团子"
+    },
+    {
+      "date": "更新于：7 月 26 日 下午 4:48",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "fix earth item may stuck boss gabranth‌ in stage 3/4\nfix some vis issues\nfix ag2 item issues\nfix one-way door issues\nfix broken fade effect\nimprove music quality\n=\n修复损坏的屏幕渐变\n修复土神器能卡伽布拉斯的问题\n修复3 4关跳刀部分的透视问题\n修复僵尸火电奶为吃到奶后才免疫\n修复人类电的减速改为减跳跃\n修复AG2神器高度 双开门 竞技场的阶梯卡脚问题\n\n新增不限速相关脚本(限制上限440)\n提高全部音乐的音质\n\n感谢 月见团子 的优化修复"
+    },
+    {
+      "date": "更新于：2025 年 8 月 15 日 上午 12:06",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "fix rest of broken trigger_hurt"
+    },
+    {
+      "date": "更新于：2025 年 8 月 14 日 上午 3:07",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "fix broken trigger_hurt that has overhigh dmg value"
+    },
+    {
+      "date": "更新于：2025 年 8 月 14 日 上午 1:58",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "fix door missing,no dmg laser and random shlt?\nfix screen particle\n\ndidnt see boss room lava got issues yet"
+    },
+    {
+      "date": "更新于：2025 年 2 月 27 日 上午 12:40",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "fix some weird collision in guard boss room that block boss and player's movement\nadjust guard boss's movement,his turn should be more smooth now"
+    },
+    {
+      "date": "更新于：2024 年 12 月 30 日 下午 5:58",
+      "iso": null,
+      "author": "作者：@Seth.",
+      "text": "fix zm heal fire/electro (broken for no reason?\nsome boss's physbox health adjust"
+    }
+  ]
 }

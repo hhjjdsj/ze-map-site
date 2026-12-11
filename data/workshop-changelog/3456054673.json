@@ -1,5 +1,42 @@
 {
   "workshopId": "3456054673",
-  "fetchedAt": "2026-12-05T15:02:07.717Z",
-  "entries": []
+  "fetchedAt": "2026-12-11T07:23:25.130Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 7 日 下午 11:54",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "adjustments to thirdperson camera"
+    },
+    {
+      "date": "更新于：10 月 8 日 上午 12:53",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "reworked helicopter"
+    },
+    {
+      "date": "更新于：2025 年 8 月 5 日 上午 12:01",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed soundevents\nfixed lighting"
+    },
+    {
+      "date": "更新于：2025 年 4 月 7 日 下午 11:09",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "removed mp_roundtime command\nhelicopter gamer_ui gets deactivated 10 seconds after blades have been killed"
+    },
+    {
+      "date": "更新于：2025 年 4 月 2 日 下午 7:18",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "helicopter blades get killed 1 minute after nuke goes off instead of immediately after nuke"
+    },
+    {
+      "date": "更新于：2025 年 4 月 1 日 下午 4:16",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_mountain_escape_p."
+    }
+  ]
 }

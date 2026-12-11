@@ -1,5 +1,66 @@
 {
   "workshopId": "3734385165",
-  "fetchedAt": "2026-12-05T15:01:57.659Z",
-  "entries": []
+  "fetchedAt": "2026-12-11T07:24:39.476Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 7 日 下午 10:49",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "delete 1 entity"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 10:20",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 9:51",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：6 月 7 日 上午 3:02",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "Adjusted the lighting to brighten the dark areas.\n(Since I based the adjustments on _p2)"
+    },
+    {
+      "date": "更新于：6 月 3 日 上午 12:01",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "delete 1 file"
+    },
+    {
+      "date": "更新于：6 月 2 日 下午 10:20",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "Fix boss hp add trigger\nFine-tuning to avoid dying from a door hug\nAdjusted the game so that players can obtain hidden items at the spawn point.\n\n( Thanks test RSS server )"
+    },
+    {
+      "date": "更新于：6 月 1 日 下午 7:45",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "I've made it so that the trigger_push for AFK players is disabled at the same time that teleportation at the spawn point becomes enabled.(thx debug and report : prolixg)"
+    },
+    {
+      "date": "更新于：6 月 1 日 下午 6:49",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix (thx lpr server!)"
+    },
+    {
+      "date": "更新于：5 月 28 日 下午 10:49",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：5 月 28 日 下午 9:23",
+      "iso": null,
+      "author": "作者：kulu",
+      "text": "Created ze_doom."
+    }
+  ]
 }
