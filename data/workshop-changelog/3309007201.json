@@ -1,5 +1,66 @@
 {
   "workshopId": "3309007201",
-  "fetchedAt": "2026-12-05T15:02:10.083Z",
-  "entries": []
+  "fetchedAt": "2026-12-12T13:03:47.333Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 6 日 下午 1:00",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "修复一些光影特效、修复天谴提示"
+    },
+    {
+      "date": "更新于：6 月 23 日 下午 1:43",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "更新材质，降低ex3boss某些技能伤害，修复某些特效"
+    },
+    {
+      "date": "更新于：4 月 26 日 下午 4:27",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "fix button and particle origin"
+    },
+    {
+      "date": "更新于：3 月 2 日 上午 8:49",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "1"
+    },
+    {
+      "date": "更新于：3 月 2 日 上午 8:37",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "fix bug"
+    },
+    {
+      "date": "更新于：2025 年 1 月 25 日 下午 10:15",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "1.ex3尸笼增加箱子以便于僵尸回到看台上。\n2.修复了一些已知的贴图丢失。"
+    },
+    {
+      "date": "更新于：2025 年 1 月 19 日 上午 4:08",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "1.ex3竞技场增大一倍，boss也变大了\n1.Double the ex3 boss room，same as ex3 boss\n\n2.增加了点滤镜\n2.Add some postprocess\n\n3.修了一些bug\n3.fix some bug"
+    },
+    {
+      "date": "更新于：2024 年 8 月 17 日 上午 12:11",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "1.ex1的尸笼修复。\n2.ex3的第三形态boss技能现在只对人起作用"
+    },
+    {
+      "date": "更新于：2024 年 8 月 16 日 上午 9:19",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "1.ex1 尸笼会在击败boss后打开、增加了boss死亡铁门爆炸伤害\n2.ex2 最后加了个传送\n3.ex2 获胜后会跳转到ex3，并且ex2boss门口加了僵尸push\n4.ex3 逃亡路岩浆加了伤害、ex3工厂内部加了传送\n5.开局高塔加了梯子下来\n6.第3关和ex3路上一个坑加了传送"
+    },
+    {
+      "date": "更新于：2024 年 8 月 14 日 下午 11:25",
+      "iso": null,
+      "author": "作者：Shana☂",
+      "text": "fix one particle"
+    }
+  ]
 }

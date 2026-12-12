@@ -1,5 +1,54 @@
 {
   "workshopId": "3799577772",
-  "fetchedAt": "2026-12-05T15:02:08.308Z",
-  "entries": []
+  "fetchedAt": "2026-12-12T13:03:29.564Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 11 日 下午 10:25",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed more VIS issues"
+    },
+    {
+      "date": "更新于：11 月 11 日 上午 6:34",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed deprecated API calls\nfixed VIS\nfixed music\nadjustments to lighting"
+    },
+    {
+      "date": "更新于：10 月 7 日 下午 10:21",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "added block damage to one of the elevators on stage 3 to prevent humans from blocking it"
+    },
+    {
+      "date": "更新于：10 月 5 日 上午 12:26",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed a tp/nuke avoidance spot after second checkpoint\nfixed elevator before first checkpoint not moving if a zombie gets stuck in the door"
+    },
+    {
+      "date": "更新于：9 月 28 日 下午 7:28",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed eye angles getting reset on one of the true ending teleports\nfixed ammo particle height"
+    },
+    {
+      "date": "更新于：9 月 27 日 上午 1:39",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fixed gravity values on true ending\nfixed HUD\nfixed level system\nadded a vote system to enable/disable marathon mode"
+    },
+    {
+      "date": "更新于：9 月 11 日 下午 9:25",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "fix upload"
+    },
+    {
+      "date": "更新于：9 月 11 日 下午 7:55",
+      "iso": null,
+      "author": "作者：Source 2 Zombie Escape",
+      "text": "Created ze_overkill_p."
+    }
+  ]
 }
