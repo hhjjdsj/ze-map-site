@@ -59,13 +59,13 @@ const pool = maps
 const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
 ---
 
-<BaseLayout title="ZE 猜图 | ZE 地图资料站" description="从有完整资料的地图里猜一张：难度、关卡、年份、标签、作者，八次机会。" noindex>
+<BaseLayout title="Z一把 | ZE 地图资料站" description="Z一把：从有完整资料的地图里猜一张，八次机会，实体数量不参与。" noindex>
   <main class="guess-page">
     <header class="guess-head">
-      <p class="guess-kicker">ZE GUESS · 每日一图</p>
-      <h1>猜一张 ZE 地图</h1>
+      <p class="guess-kicker">Z一把 · 每日一图</p>
+      <h1>Z一把</h1>
       <p class="guess-sub">
-        从有完整资料的地图里随机一张。每次猜完会告诉你难度、关卡、年份、标签、作者的接近程度；<b>实体数量不参与出题和反馈</b>。
+        猜一张 ZE 地图。每次猜完会告诉你难度、关卡、年份、标签、作者的接近程度；<b>实体数量不参与出题和反馈</b>。
       </p>
       <div class="guess-meta">
         <span id="guess-mode">今日题目</span>
@@ -308,7 +308,7 @@ const payload = JSON.stringify({ pool, difficulties: DIFFICULTIES });
     document.getElementById('guess-help')?.addEventListener('click', () => document.getElementById('guess-dialog')?.showModal());
     document.getElementById('guess-share')?.addEventListener('click', async () => {
       const grid = guesses.map((map) => (map.id === target.id ? '🟩' : '⬜')).join('');
-      const text = `ZE 猜图 ${mode === 'daily' ? dateKey() : '随机'}\n${grid}\n${guesses.length}/${MAX}${finished && guesses.at(-1)?.id === target.id ? ' 猜中' : ''}`;
+      const text = `Z一把 ${mode === 'daily' ? dateKey() : '随机'}\n${grid}\n${guesses.length}/${MAX}${finished && guesses.at(-1)?.id === target.id ? ' 猜中' : ''}`;
       try {
         await navigator.clipboard.writeText(text);
         msgEl.textContent = '战绩已复制。';
