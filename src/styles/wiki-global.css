@@ -69,7 +69,7 @@ a:hover { color: var(--accent); }
   backdrop-filter: blur(8px);
 }
 .site-header .header-inner { height: 64px; gap: 20px; }
-.logo { gap: 10px; }
+.logo { gap: 10px; flex-shrink: 0; }
 .logo .logo-mark {
   width: 34px; height: 34px; border-radius: 6px;
   background: var(--accent); color: #fff;
@@ -77,15 +77,20 @@ a:hover { color: var(--accent); }
 }
 .logo .logo-text {
   font-family: var(--font-serif); font-size: 19px; font-weight: 600;
-  color: var(--text); letter-spacing: .02em;
+  color: var(--text); letter-spacing: .02em; white-space: nowrap;
+}
+.main-nav {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 2px;
+  min-width: 0;
 }
 .main-nav a {
-  color: var(--muted); font-size: 13.5px; padding: 6px 9px; border-radius: 4px;
+  color: var(--muted); font-size: 13px; padding: 6px 7px; border-radius: 4px;
+  white-space: nowrap;
 }
 .main-nav a:hover { color: var(--text); background: var(--panel-2); }
 
 /* 搜索框（Header 组件） */
-.sbox { width: 300px; }
+.sbox { width: auto; flex: 0 1 300px; min-width: 170px; }
 .sbox-form {
   height: 36px; border: 1px solid var(--line-strong); border-radius: 5px;
   background: var(--panel); padding: 0 10px;
@@ -540,4 +545,14 @@ body.preview-page { background: #0e1116; }
   background: #b4553a !important;
   border-color: #b4553a !important;
   color: #fff !important;
+}
+
+/* 导航防换行 */
+@media (max-width: 1200px) {
+  .main-nav a { padding: 6px 5px; font-size: 12.5px; }
+  .sbox { flex-basis: 230px; }
+}
+@media (max-width: 980px) {
+  .main-nav a { padding: 6px 4px; font-size: 12px; }
+  .sbox { min-width: 140px; flex-basis: 180px; }
 }
