@@ -1,5 +1,60 @@
 {
   "workshopId": "3803101170",
-  "fetchedAt": "2026-12-05T15:02:17.866Z",
-  "entries": []
+  "fetchedAt": "2026-12-14T13:03:34.277Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 5 日 下午 8:32",
+      "iso": null,
+      "author": "作者：PokieeAkuno",
+      "text": "v1.4\n更新脚本至最新版本"
+    },
+    {
+      "date": "更新于：10 月 27 日 下午 9:41",
+      "iso": null,
+      "author": "作者：PokieeAkuno",
+      "text": "v1.3\n修复脚本Kill会导致炸服的问题"
+    },
+    {
+      "date": "更新于：10 月 5 日 下午 7:49",
+      "iso": null,
+      "author": "作者：PokieeAkuno",
+      "text": "v1.2\n修复弹跳板力度过大的问题"
+    },
+    {
+      "date": "更新于：10 月 5 日 下午 4:43",
+      "iso": null,
+      "author": "作者：PokieeAkuno",
+      "text": "v1.1\n添加了些许装饰\n\n修复电脑全局黑名单回合结束后不重置的问题\n修复排雷区献祭提示重复触发的问题\n修复一处僵尸传送点没启用的问题\n修复白色小方格旁边传送问题\n修复排雷区献祭卡观察的问题\n修复出生点分配不均的问题\n修复电脑全局黑名单回合结束后不重置的问题\n\n更改了各项IO逻辑"
+    },
+    {
+      "date": "更新于：10 月 4 日 下午 10:20",
+      "iso": null,
+      "author": "作者：PokieeAkuno",
+      "text": "v1.0"
+    },
+    {
+      "date": "更新于：10 月 4 日 上午 12:35",
+      "iso": null,
+      "author": "作者：PokieeAkuno",
+      "text": "test-4"
+    },
+    {
+      "date": "更新于：10 月 3 日 下午 2:42",
+      "iso": null,
+      "author": "作者：PokieeAkuno",
+      "text": "test-3"
+    },
+    {
+      "date": "更新于：9 月 26 日 下午 11:51",
+      "iso": null,
+      "author": "作者：PokieeAkuno",
+      "text": "test-2"
+    },
+    {
+      "date": "更新于：9 月 17 日 下午 5:28",
+      "iso": null,
+      "author": "作者：PokieeAkuno",
+      "text": "Created ze_megastructure."
+    }
+  ]
 }

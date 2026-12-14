@@ -1,5 +1,66 @@
 {
   "workshopId": "3637404894",
-  "fetchedAt": "2026-12-05T15:02:22.215Z",
-  "entries": []
+  "fetchedAt": "2026-12-14T13:04:59.630Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 29 日 上午 11:41",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "モブの挙動を変更、より自然な動きになります。\nモブがプレイヤーに接触した際のFPSの低下の原因かもしれない要素を修正\n時間停止時の効果音の音量が大きかったため、音量の調整をしました。\nアイテムを所持した際のアイテムの位置を変更しました。"
+    },
+    {
+      "date": "更新于：10 月 3 日 下午 12:46",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "時間停止ギミックの不具合を調整しました。"
+    },
+    {
+      "date": "更新于：8 月 16 日 下午 12:34",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "STAGE１の旧ルートに侵入できる隙間があったので完全に塞ぎました。"
+    },
+    {
+      "date": "更新于：8 月 16 日 上午 12:21",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "STAGE３の謎のデカい影の修正（光の位置を変えただけでまだ完全に治ってない）\nSTAGE３の終盤の３つのボタンをトリガーする場所のボタンの位置を調整しました。今までは２０秒ぐらいかけてボタンを押して２０秒かけて戻る必要がありましたが大幅に修正しました。今後STAGE２・３を改良する応急処置です。\n全ステージのスポーン地点からのTPの時間の短縮"
+    },
+    {
+      "date": "更新于：8 月 11 日 下午 3:28",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "水平線のマップということで最後に広いエリアでの防衛を考えていましたがつまらない防衛になってしまうとフィードバックを受けたのでSTAGE１の後半を改修してみました。\nまだ粗いので今後も調整します。STAGE２・３の改修はその後にします。\nSTAGE１の最後のMGでゾンビがまだすり抜けるらしいので透明の壁をさらに追加して、ゾンビを上方向に押し出すようにしました。\nこれでも治らない場合はゾンビは別室にで待機させる仕様にします。\n地形を変えたのでなにか不具合が生じる可能性があるのでプレイした際に気になった点や不具合がありましたら、報告をお願いします。\n\nSince this is a map set on the horizon, I had originally planned to include a large-scale defense section at the end, but after receiving feedback that it would make for a boring defense, I revised the latter half of STAGE 1.\nIt’s still a bit rough, so I’ll continue making adjustments. I’ll tackle the revisions for STAGES 2 and 3 after that.\nIt seems zombies are still slipping through the final MG in STAGE 1, so I added more transparent walls to push the zombies upward.\nIf this doesn’t fix the issue, I’ll implement a system where zombies wait in a separate room.\nSince I’ve changed the terrain, there’s a possibility of bugs arising. If you notice anything unusual or encounter any issues while playing, please report them.\n\nTranslated with DeepL.com (free version)"
+    },
+    {
+      "date": "更新于：6 月 6 日 上午 10:08",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "I've made it possible to pass through the transparent, impassable blocks in Stage 1.\nI've made some changes to the textures.\nI've fixed an issue in Ex1 where the meteor's warning indicator would appear above the player when they jumped, blocking their view."
+    },
+    {
+      "date": "更新于：6 月 4 日 下午 5:07",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "ステージ１の見えない壁を修正しました。\ncs2を再インストールした関係でもしかしたら何かしらのファイルが破損して動作しない場合があるので不具合を見つけたら報告お願いします。（それによって一度BGMが聞こえなくなる問題が発生してまたコンパイルし直したので他のものももしかしたらおかしいかも）\nI've fixed the invisible wall in Stage 1.\nSince I reinstalled CS2, some files may have become corrupted and caused the game to malfunction, so please report any bugs you find. (This caused an issue where the BGM stopped playing, so I had to recompile the game; there might be other issues as well.)"
+    },
+    {
+      "date": "更新于：4 月 25 日 下午 12:04",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "EX1のテレポート位置のバグとMOBが大量発生する重大なバグを修正しました。\n原因は究明しましたが、またバグが発生した場合は報告お願いします。"
+    },
+    {
+      "date": "更新于：4 月 23 日 下午 10:03",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "リワークした防衛地点で重大なバグが発生したため"
+    },
+    {
+      "date": "更新于：4 月 14 日 下午 3:55",
+      "iso": null,
+      "author": "作者：冬條舞兎",
+      "text": "Dealing damage to the laser mobs during the boss battle's laser phase will now also deal damage to the boss itself."
+    }
+  ]
 }

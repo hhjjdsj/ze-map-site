@@ -1,5 +1,66 @@
 {
   "workshopId": "3293436009",
-  "fetchedAt": "2026-12-05T15:02:21.305Z",
-  "entries": []
+  "fetchedAt": "2026-12-14T13:03:51.356Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 4 日 下午 5:43",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "-Removed some keyvalues\n-Replaced fake skybox with info_visibility_box\n-Fixed item position on pickup\n-Reworked vis\n-Fixed minor bugs"
+    },
+    {
+      "date": "更新于：2025 年 10 月 25 日 下午 7:03",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "-fix damage_type\n-fix music"
+    },
+    {
+      "date": "更新于：2025 年 10 月 3 日 上午 10:21",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "-Knife subclass removed\n-Replaced damage type on trigger_hurt"
+    },
+    {
+      "date": "更新于：2025 年 9 月 25 日 下午 7:37",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "-Fix script"
+    },
+    {
+      "date": "更新于：2025 年 9 月 19 日 下午 5:35",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "fix crash"
+    },
+    {
+      "date": "更新于：2025 年 1 月 12 日 下午 4:30",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "-Added hud bosshp\n-Added trails for items\n-Replaced env_explosion with info_particle_system\n-Fix god heal"
+    },
+    {
+      "date": "更新于：2024 年 10 月 30 日 下午 8:45",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "Disabled sv_jump_precision_enable"
+    },
+    {
+      "date": "更新于：2024 年 10 月 17 日 上午 1:29",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "-Fix vis (Fake vis)\n-Fix bug with subclass on grenades"
+    },
+    {
+      "date": "更新于：2024 年 7 月 26 日 下午 4:52",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "-Fix vis"
+    },
+    {
+      "date": "更新于：2024 年 7 月 25 日 下午 10:21",
+      "iso": null,
+      "author": "作者：Stepanof",
+      "text": "-Fixed ramp collisions\n-Changed the type damage in trigger_hurt\n-New post process"
+    }
+  ]
 }

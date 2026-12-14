@@ -1,5 +1,66 @@
 {
   "workshopId": "3559650243",
-  "fetchedAt": "2026-12-05T15:02:25.775Z",
-  "entries": []
+  "fetchedAt": "2026-12-14T13:04:42.502Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 18 日 上午 12:07",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "general:\n- some skybox stuff\n- crystal sound radius reduced\n- reencoded wavs to save space\n\nstage 1:\n- fixed tp properly\n- some button glows\n- add door on vent after first trigger\n- more lights in canal tunnel bit\n- zombies end round if they reach an unpainted wall\n- added some shortcuts in wall-painting area\n- changed end tp room to not be so bright\n\nstage 2:\n- tidied some stuff near boss arena\n\nstage 3:\n- geometry tidies\n- removed some weeds"
+    },
+    {
+      "date": "更新于：10 月 3 日 下午 10:13",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- admin room ( -8000 -14000 -500 )\n\n- updated logic_cases because of cs2 update\n\n- stage 1:\n- fixed tp / nuke not covering start area\n- fixed? OOB near start\n- tidied some env_combined_light_probe_volume\n- cafeteria force field post-processing fixed (cs2 update broke it)\n\n- stage 2:\n- only enable game_playerdie during boss fight (to try and avoid unecessary button watch spam)\n- increase orange pools damage to prevent 150hp players crossing without cabbage\n- anti-delay trigger_hurts inside the moving platforms to kill anyone that gets stuck inside\n\n- stage 3:\n- increased tree hp\n- bunker doors now have block damage\n- blocklight to try and prevent light leak into bunker\n- trimmed schwing sounds so hopefully they sound more in time\n- ladder up from log cannon area\n- failure check for log cannon area (no-one alive and timer)"
+    },
+    {
+      "date": "更新于：5 月 27 日 下午 9:23",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- underwater post processing fixed (cs2 update broke)\n- stage 1:\n- fix missing zr_toggle_respawn at end.\n- stage 2:\n- fix first tp.\n- fix shortcut opening, second tp.\n- made first elevator faster.\n- added lighting at bottom of first elevator.\n- some mild attempts at reducing boss safe spots.\n- stage 3:\n- boss damage increased."
+    },
+    {
+      "date": "更新于：5 月 23 日 下午 9:37",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- spawn tp hopefully fixed (I'd checked Only Spawn-Valid Destinations for some reason)\n- various clipping tidied in stage 1\n- roof clipping in stage 2"
+    },
+    {
+      "date": "更新于：4 月 21 日 上午 9:12",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- some optimization for file size because 400+mb seemed a lot."
+    },
+    {
+      "date": "更新于：4 月 19 日 下午 9:00",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- made into stages\n- penguin-within zombie item\n- spam items changed to zombie items\n- collectables\n- extending secret ending\n- various other stuff changed"
+    },
+    {
+      "date": "更新于：2025 年 10 月 1 日 上午 1:20",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- loading screen blurb\n- spelling fix regarding toxic gas in garden\n- boss area pre-arena external walls\n- boss speed up as fight progresses\n- forest ending lore changed\n- full vis compile (wasn't done in previous release)"
+    },
+    {
+      "date": "更新于：2025 年 9 月 30 日 上午 11:19",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "general:\n- some cubemap blending\n- various water textures changed\n\ngarden:\n- change platforms from move_linears to func_tracktrains to avoid items killing everyone!\n- CT filter on platform buttons.\n- fixed gap in geometry underwater for first platform pool.\n- 5 minute timer to get through this area\n\nboss:\n- turn off spork glow when fight is finished.\n- elevator ascension wait time upped to 1 minute (from 30 seconds).\n- elevator changed to func_tracktrain to avoid people getting stuck in it.\n- (secret ending) re-open lintel for exit to avoid second head bonk\n\nforest:\n- more decoration, snowmen"
+    },
+    {
+      "date": "更新于：2025 年 9 月 28 日 上午 1:01",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "Various stuff, trying to fix some vis but I don't know what I'm doing really and don't care anymore."
+    },
+    {
+      "date": "更新于：2025 年 9 月 9 日 上午 9:24",
+      "iso": null,
+      "author": "作者：Sharpie McSharp",
+      "text": "- new pathing in canal area\n- new pathing at start of garden area\n- new pathing outside boss arena\n- some light probe / cube map / light map player space stuff\n- lots of other bits"
+    }
+  ]
 }
