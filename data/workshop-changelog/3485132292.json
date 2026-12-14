@@ -1,5 +1,66 @@
 {
   "workshopId": "3485132292",
-  "fetchedAt": "2026-12-05T15:02:15.592Z",
-  "entries": []
+  "fetchedAt": "2026-12-14T07:47:00.783Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 5 日 下午 10:52",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "fix hud"
+    },
+    {
+      "date": "更新于：10 月 5 日 下午 10:50",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "fix hud"
+    },
+    {
+      "date": "更新于：9 月 22 日 下午 12:35",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "fix item bug\nnew hud\nnew script"
+    },
+    {
+      "date": "更新于：7 月 7 日 上午 12:18",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "更新一个仅剥离刀的脚本"
+    },
+    {
+      "date": "更新于：6 月 2 日 下午 4:16",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "svg mistake"
+    },
+    {
+      "date": "更新于：6 月 2 日 下午 1:31",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "1"
+    },
+    {
+      "date": "更新于：5 月 21 日 下午 8:36",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "fix particle"
+    },
+    {
+      "date": "更新于：5 月 20 日 下午 10:30",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "HAHA"
+    },
+    {
+      "date": "更新于：4 月 25 日 下午 5:22",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "i shit in my pants"
+    },
+    {
+      "date": "更新于：2 月 27 日 上午 2:38",
+      "iso": null,
+      "author": "作者：aizhai",
+      "text": "1"
+    }
+  ]
 }

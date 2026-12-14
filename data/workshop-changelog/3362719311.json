@@ -1,5 +1,66 @@
 {
   "workshopId": "3362719311",
-  "fetchedAt": "2026-12-05T15:02:09.487Z",
-  "entries": []
+  "fetchedAt": "2026-12-14T07:45:34.610Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 9 日 上午 9:21",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Script fix for the Red Key\n- Adjusted the ammo loss rate for the Red Key (0.1 -> 0.075 per use, the default timer changed from 1.5 -> 1.25, and the timer cannot go below 0.5s)\n- Fixed a softlock spot on Stage 4\n- Added a ladder at the start of Stage 4 to prevent a delay spot\n- Key doors now open faster when the zombies touch it (10 -> 25)\n- The platforms rising from the water near the end of Stage 4 now rise a little faster"
+    },
+    {
+      "date": "更新于：12 月 3 日 上午 5:27",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Tweaked the Red Key; it no longer empties your magazine, instead, it halves it, and subtracts a few more ammo (more after each use). The ammo drain effect is also slightly increased\n- Increased Yellow Key fog distance value by 250 (the effect is now stronger)\n- Added a new secret key to Stage 4 (It functions the same as the testing key, but it can be accessed without noclip)\n- Changed a zombie teleport location on Stage 4\n- Shortened a few shortcut timers\n- Minor adjustments on Stage 4\n- Fixed a softlock spot at the start of Stage 4"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 8:37",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Script fix"
+    },
+    {
+      "date": "更新于：10 月 2 日 下午 9:07",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Zombies are now set to low HP at the end of Stage 3\n- Zombies are now set back to 1.0 speed instead of 1.05 on Stage 4\n- Fixed music volume after new CS2 update\n- Added fade effects when falling down on Stage 4\n- A defense on Stage 4 has been slightly changed\n- Extended nuke trigger on Stage 4"
+    },
+    {
+      "date": "更新于：9 月 18 日 上午 8:44",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Extended the first BGM on Stage 4\n- Fixed some visual bugs\n- Added an extra set of ladders in the 3 way room on Stage 4"
+    },
+    {
+      "date": "更新于：9 月 17 日 下午 7:04",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Fixed collision on the last platform on stage 3\n- Lighting is now compiled in 4K"
+    },
+    {
+      "date": "更新于：9 月 17 日 上午 2:08",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Fixed curse effects persisting between rounds\n- Fixed ending music not playing\n- Fog distance is now capped at 6500"
+    },
+    {
+      "date": "更新于：9 月 16 日 下午 11:08",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Added Stage 4"
+    },
+    {
+      "date": "更新于：5 月 10 日 上午 8:51",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Fixed infinite push use\n- Compiled the map with 4K lighting (there should be less lighting artifacts now)\n- Added another new shortcut to the end of stage 3\n- The final door on stage 3 now opens 10s later\n- Minor fix at the block pushing section on stage 2"
+    },
+    {
+      "date": "更新于：5 月 4 日 上午 5:36",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Visual bug fixes\n- Fixed fade on stage 3\n- Fixed item button blocking bullets"
+    }
+  ]
 }

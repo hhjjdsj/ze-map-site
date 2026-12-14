@@ -1,5 +1,66 @@
 {
   "workshopId": "3773457809",
-  "fetchedAt": "2026-12-05T15:02:12.129Z",
-  "entries": []
+  "fetchedAt": "2026-12-14T07:46:26.617Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 6 日 下午 8:01",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "Fixed st1 hp problem"
+    },
+    {
+      "date": "更新于：10 月 6 日 下午 10:23",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "Fix some issues.\nInclude grimreaper."
+    },
+    {
+      "date": "更新于：9 月 25 日 下午 3:19",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "Recompiled soundevents.\nAdded glow to zm items."
+    },
+    {
+      "date": "更新于：9 月 25 日 上午 1:30",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "Fix Item spawn pos.\nFix some boss attacks."
+    },
+    {
+      "date": "更新于：8 月 29 日 下午 6:27",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "Add HUD."
+    },
+    {
+      "date": "更新于：8 月 16 日 下午 7:19",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "Fix laser issues."
+    },
+    {
+      "date": "更新于：8 月 11 日 下午 4:10",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "- Fire and Lance now follow the player's view direction.\n- Item balance adjustments.\n- VIS improvements and fixes.\n- Fixed several issues."
+    },
+    {
+      "date": "更新于：8 月 1 日 下午 8:02",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "Change sword button solidity."
+    },
+    {
+      "date": "更新于：8 月 1 日 下午 6:05",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "Fixing fatal issues."
+    },
+    {
+      "date": "更新于：8 月 1 日 下午 2:27",
+      "iso": null,
+      "author": "作者：Azure",
+      "text": "Fixing vis issues.\nFixing env_explosion."
+    }
+  ]
 }
