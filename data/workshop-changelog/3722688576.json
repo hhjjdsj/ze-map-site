@@ -1,5 +1,66 @@
 {
   "workshopId": "3722688576",
-  "fetchedAt": "2026-12-05T15:02:27.816Z",
-  "entries": []
+  "fetchedAt": "2026-12-14T18:35:20.492Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 3 日 上午 2:44",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.3.0.0\n\nMap Changes:\n\nNow, a random path to the cafe or in the Raccoon Press is chosen instead of going in 2 places at once (A/B path)\nAll story and side items from the cafe were duplicated on the way to Raccoon Press (same for cafe)\nAn extra zombie shortcut has been added to the clothing store in front of Raccoon Press building\nThe window in the museum building will automatically shatter 60 seconds after the museum’s door is triggered (Hard/Akumu mode)\n(You can still solve the puzzle to quickly open the window, but if you choose not to solve it, an extra path for zombies will open)\nThe Medkit item now instantly removes the negative effect from Ivy's toxic orb\nZM Licker: the tongue now has 10 HP instead of 25 HP (per player)\nThe pizza model has been improved and a sound effect now plays when it is used\nThe timing for the global teleport on the street in front of the parking lot has been changed again\nZombie shortcuts at the end of the sewer section now open 2 seconds later\n\nBug fix:\n\nFixed a bug involving stolen pipes in the sewers\nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：10 月 26 日 上午 2:20",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.2.1.3\n\nBugs fixed and stability improved\n\n(If something gets broken, it’s Tilgep’s fault)"
+    },
+    {
+      "date": "更新于：10 月 3 日 下午 9:04",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.2.1.2\n\nMap Changes:\n\nAdded the ability to eat pizza and restore some HP\nAdded an extra medkit before the Alligator boss fight\nThe museum balcony had been secured on certain sides to make it harder for Ivy to hit it\nZombie Item Licker: Lick range reduced from 1300 to 1200 units\nHuman Item Chainsaw: added protection for the owner against zombie infection during the sawing\nMinor map improvements\n\nBug fix:\n\nZombie item Licker: added fixes to prevent licked players from getting stuck in the geometry\nFixed a bug that allowed picking up two zombie items at spawn (again)\nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：9 月 22 日 上午 1:50",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.2.1.1\n\nMap Changes:\n\nThe opening time for the zombie shortcut in front of the museum building was changed from 15 to 17 seconds\nMovement speed in the arena with the alligator has been adjusted\nThe damage dealt to humans by the rocket launcher explosion was reduced\nMinor map improvements\n\nBug fix:\n\nFixed a bug with the infinite Kar98k and shotgun"
+    },
+    {
+      "date": "更新于：9 月 17 日 上午 1:00",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.2.1.0\n\nMap Changes:\n\nAdded a Third-person view for humans (as in the original game)\nAdded a two extra ways for zombies in sewers location\nAdded Explosive barrels in sewers location\nExplosive barrels now deal 2x damage to zombies\nThe movement speed in the water in the Alligator arena has been changed\nThe water activation timing and Alligator's damage have been changed\nNemesis HP on Hard/Akumu mode was slightly reduced\nThe random event with Nemesis in the museum building now activates much earlier\nThe explosion of a rocket launcher now deals damage to humans (You'd better not miss)\nZombie Item Ivy: the smoke particle has become much denser\nZombie Item Ivy: the cooldown for Spit attack upon failure was reduced to 35 sec\nThe timing of certain zombie shortcuts in the sewers location was slightly increased\nThe locations of some zombie teleports were changed a bit (to prevent a zombie genocide)\nMinor map improvements\n\nBug fix:\n\nFixed a bug with explosion particle for Ivy's projectile, which was visible through walls\nFixed a bug that was allowed obtaining both zombie items on spawn (Hard Mode only)\nFixed a bug that was allowed zombies to deal damage to Ivy and Licker\nFixed an issue where zombie NPCs would not spawn in the room with the rocket launcher\nFixed a bug with infinite shotgun ammo\nFixed a bug that caused the same number of barrels to spawn in all modes\nFixed a small bug with trigger teleport for ending B\nFixed a bug where the Alligator did not take damage from human items\nFixed a bug where the door to the flamethrower room opened incorrectly\nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：8 月 22 日 上午 3:54",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.2.0.7\n\nMap Changes:\n\nMinor map improvements\n\nBug fix:\n\nFixed a broken window in the bookstore\nFixed a bug with human items do an extra damage to zm items\nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：8 月 19 日 下午 11:39",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.2.0.6\n\nMap Changes:\n\nAdded a delay for the water particle in the alligator arena\nAdded a zombie immune trigger to the teleport in the alley past the gas station\nThe damage of certain human items against zombie items has been reduced\nNow only zombies can break windows in the bookstore\nThe big garage door at the gas station slightly open for zombie items attack\nMinor map improvements\n\nBug fix:\n\nFixed a bug with 150 HP was not functioning as intended in Normal mode\nFixed a bug where the new NPC could fall through the ground\nFixed a bug with the infinite rocket launcher\nFixed a bug that allowed players to pick up zombie item \"Ivy\" at spawn even after it had moved to another location (Hard mode)\nFixed a bug with Ivy's infinite slime particle on humans\nFixed a bug with invisible smoke particle and a gray screen in the new location\nFixed a bug where Nemesis was granted double HP during random events (yes, again)\nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：8 月 15 日 上午 4:30",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.2.0.5\n\nNew content:\n\nAdded a new large \"Sewer\" location (Hard/Akumu mode only)\nAdded a new boss fight (Hard/Akumu mode only)\nAdded a new NPC (Hard/Akumu mode only)\nAdded a new human item \"rocket launcher\" (Hard/Akumu mode only)\nAdded a new zombie item \"Ivy\"\nAdded a special screen effect to the Akumu mode\nAdded a clothing store into a Jill's house (for future content)\n\nMap Changes:\n\nSome locations were slightly reworked\nReworked some op spots on B ending\nIncreased max HP for humans from 100 to 150 (Normal mode only)\nOnly one random zombie item is available in Normal mode\nHard mode have 2 zm items now (a second zombie item appears at the gas station location)\nHuman items now deal damage to zombie items\nZombie item \"Licker\": Tongue cooldown upon a successful grab increased from 45 to 60 seconds\nZombie item \"Licker\": Tongue cooldown on a miss increased from 5 to 7 seconds\nReworked how the first-aid kit item heals humans\nKar98 bullets now also slow down zombies upon impact\nSome Licker and Ivy spots are not available on Normal Mode\nAdded an extra box of shotgun shells in police car after parking lot building\nAdded an extra first-aid kit in new sewer location\nAdded a sound for the first-aid kit item when someone use it\nAdded an alarm sound for Ending A\nThe bookstore is now opening after triggered a back alley door\nGlobal teleport in front of the parking lot now teleport everyone in another place\nThe anti-stack teleport was moved to the very end of the tram\nThe random Nemesis event in the museum building activates on 5 sec earlier now\nMinor map improvements\n\nBug fix:\n\nFixed an issu with broken window in Restaurant (Normal mode)\nFixed an issue where crates would not appear in Ending A (Normal mode)\nFixed a bug where it was possible to climb the wall in Ending B (Hard/Akumu mode)\nFixed a bug where Nemesis would receive double HP during random events\nFixed a bug where zombies could infect a human near the edge of the ambulance at the very beginning\nFixed a bug with the mapper skin that blocked bullets\nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：6 月 27 日 下午 6:32",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.1.1.3\n\nMap Changes:\n\nAdded an extra first-aid kit in Jill apartments (Temporary button protection was also added)\nAdded an extra barricades for Normal Mode to make some holds much easier\nAdded an extra exit for zombies in Raccoon Press building on Hard/Akumu Mode\nSome explosive barrels were moved\nSome NPC's spawn points were moved\nThe tram door now opens 10 seconds before departure rather than 5 (as it was before) on Normal Mode\nThe B ending was slightly tweaked so that the surviving players could safely reach the helicopter\nNow when a ZM \"Licker\" grabs someone, there is a slight delay before it starts pulling its victim\nA player grabbed by a ZM \"Licker\" now takes damage for the entire duration of tongue grab\nZm item \"Licker\" tongue ability now has a 45 seconds cooldown instead of 35\nMinor map improvements\n\nBug fix:\n\nFixed a bug with the puzzle in the museum building\nFixed an issue related to Nemesis's speed while using the flamethrower\nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：6 月 10 日 下午 11:39",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 0.1.1.2\n\nNew content:\n\nA new small establishment has opened in the city (available only on Hard/AKUMU mode)\n\nMap Changes:\n\nA new random puzzle has been added to the museum building\nEnding B has been slightly reworked to simplify gameplay for humаns when a helicopter arrives\nNemesis flamethrower attack has been reworked\nAn extra 20 seconds has been added to the boss fight with Nemesis\nThe alley in front of the main street has been slightly changed\nThe second bypass route on the construction site (via the building) has been simplified\nThe sewer location under the power station now opens 5 seconds later (10 seconds in total)\nInvisible walls have been added/changed in several places\nThe shotgun item now slow down zombies (2.5 seconds) when it hits\nZm item \"Licker\" hitbox and knockback have been increased\nZm item \"Licker\" HP was reduced from 50k to 30k (His HP doesn't regenerate)\nZm item \"Licker\" jump ability now has a 15 seconds cooldown instead of 8\n\nBug fix:\n\nFixed a bug with museum doors\nFixed a bug where Nemesis wouldn't take damage during his ground special attack\nFixed an issue where players could get stuck in a flower in the starting building\nFixed some bugs with \"Licker\"\nFixed a bug where it was possible to kill \"Licker\" with a door while global tp\nMinor bugs fixed"
+    }
+  ]
 }

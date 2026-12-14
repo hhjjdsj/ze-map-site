@@ -1,5 +1,66 @@
 {
   "workshopId": "3551455108",
-  "fetchedAt": "2026-12-05T15:02:30.211Z",
-  "entries": []
+  "fetchedAt": "2026-12-14T18:36:28.409Z",
+  "entries": [
+    {
+      "date": "更新于：10 月 2 日 下午 8:06",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- ZM items now use C4 instead of knife\n- The failsafe trigger at the start of Stage 2 is now active for a few seconds more\n- The red platforms on Stage 1 should no longer kill players\n- Added another way to obtain the Chiffon skin"
+    },
+    {
+      "date": "更新于：8 月 26 日 上午 8:51",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Final fix (?)"
+    },
+    {
+      "date": "更新于：8 月 26 日 上午 7:19",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Removed some unused files"
+    },
+    {
+      "date": "更新于：8 月 26 日 上午 3:05",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Fixed and adjusted a trigger at the end of stage 2\n- Added VIP skin (can be accessed by triggering a secret too)\n- Lighting is now compiled in 2K"
+    },
+    {
+      "date": "更新于：5 月 21 日 上午 12:41",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Fixed nuke safe spot"
+    },
+    {
+      "date": "更新于：4 月 27 日 下午 11:44",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Fixed not being able to pick up zombie items\n- Fixed and improved particles\n- Fixed pipes not being colorful after update\n- Tweaked one of the hold on stage 1 (again)\n- Zombies that got into the last room on stage 2 will now be set to low HP"
+    },
+    {
+      "date": "更新于：1 月 6 日 上午 3:01",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Fixed a rare teleport bug on stage 3"
+    },
+    {
+      "date": "更新于：1 月 5 日 上午 8:18",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Added Challenge Mode vote at stage 1 spawn\n- Made ZM Colorswitch on Challenge Mode 3 use again\n- Zombies speed during Challenge Mode ending changed from 0.5 to 0.6\n- Added a failsafe at the start of stage 2, in case anyone managed to skip the first elevator"
+    },
+    {
+      "date": "更新于：1 月 3 日 上午 9:25",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Humans can no longer overdefend stage1 spawn until auto mode is triggered (The first button has to be pressed)\n- Fixed a teleport\n- Fixed a TP avoidance spot\n- Attempted to fix lag\n- Improved lightprobes in some places\n- Made a small change on stage1 after the first boostpad (the glass will now break for the zombies after the door has opened)"
+    },
+    {
+      "date": "更新于：2025 年 11 月 19 日 上午 8:27",
+      "iso": null,
+      "author": "作者：Nyafi",
+      "text": "- Fixed auto toggle system activating in Challenge Mode after stage 1 is already passed\n- The slow and low gravity triggers at the ending of stage 3 should work properly now"
+    }
+  ]
 }
