@@ -1,0 +1,815 @@
+---
+import { getMaps } from '../../../lib/maps';
+import catalog from '../../../../public/entity/catalog.json';
+import terrManifest from '../../../../data/terr-manifest.json';
+// 离线原型：作者改动样本取自 data/workshop-changelog 的真实条目；正式上线应改为构建期生成。
+import changelog from '../../../data/lab/ze-gameport-changelog.json';
+
+const maps = await getMaps();
+const fmt = (n: number) => Number(n).toLocaleString('en-US');
+const compact = (n: number) => {
+  const value = Number(n) || 0;
+  return value >= 10000 ? `${(value / 10000).toFixed(1).replace(/\.0$/, '')}万` : fmt(value);
+};
+const cleanTitle = (value: string) =>
+  String(value ?? '')
+    .replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const find = (id: string) => maps.find((m) => m.id.toLowerCase() === id.toLowerCase());
+const diffClass = (value: string) =>
+  ({
+    入门: 'd-easy',
+    简单: 'd-easy',
+    普通: 'd-normal',
+    困难: 'd-hard',
+    火星: 'd-mars',
+    入土: 'd-hell',
+  })[String(value)] ?? 'd-normal';
+
+const hero = [
+  { id: 'ze_dreamin', image: '/images/lab/ze-gameport/hero-dreamin.webp', label: '编辑精选' },
+  { id: 'ze_tensor_of_ice_v1_1', image: '/images/lab/ze-gameport/hero-ice.webp', label: '场景精选' },
+  { id: 'ze_three_eyes', image: '/images/lab/ze-gameport/hero-eyes.webp', label: '画面精选' },
+]
+  .map((item) => ({ ...item, map: find(item.id) }))
+  .filter((item) => item.map);
+
+const gridIds = [
+  'ze_miside',
+  'ze_watagi_sanatorium',
+  'ze_minecraft_sakura',
+  'ze_peach_castle_n64',
+  'ze_p_v_z',
+  'ze_backrooms_insomnia',
+  'ze_only_up',
+  'ze_the_curse_of_blackwater',
+  'ze_dark_souls',
+  'ze_silent_hill_2_illusion',
+  'ze_ffxiv_reisen_temple',
+  'ze_surf_cherry_blossom',
+];
+const gridMaps = gridIds.map((id) => find(id)).filter(Boolean);
+
+const hasChinese = (value: string) => /[\u4e00-\u9fff]/.test(String(value ?? ''));
+const hotMaps = [...maps]
+  .filter((m) => m.data.workshopSubs && m.data.cover && hasChinese(m.data.title))
+  .sort((a, b) => Number(b.data.workshopSubs || 0) - Number(a.data.workshopSubs || 0))
+  .slice(0, 5);
+
+const withEntities = maps.filter((m) => m.data.entitySlug).length;
+const totalEntities = maps.reduce((sum, m) => sum + (Number(m.data.entityCount) || 0), 0);
+const stubs = maps.filter((m) => m.data.stub).length;
+const latest = maps.map((m) => String(m.data.lastUpdated ?? '')).filter(Boolean).sort().at(-1) ?? '—';
+
+const manifest = terrManifest as { ids?: unknown[]; maps?: Record<string, unknown> };
+const terrIds = new Set(
+  (Array.isArray(manifest.ids) ? manifest.ids : Object.keys(manifest.maps ?? {})).map(String),
+);
+const terrainCount = new Set(
+  maps
+    .map((m) => String(m.data.workshopId ?? ''))
+    .filter((id) => id && terrIds.has(id)),
+).size;
+
+const tagCount = new Map<string, number>();
+for (const m of maps) for (const tag of m.data.tags ?? []) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
+const topTags = [...tagCount.entries()]
+  .filter(([tag]) => tag !== '已下架')
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 8);
+
+const updates = changelog.entries.map((entry) => {
+  const map = find(entry.slug);
+  const match = entry.date.match(/(\d+)\s*月\s*(\d+)\s*日/);
+  return {
+    ...entry,
+    title: map?.data.title ? cleanTitle(map.data.title) : cleanTitle(entry.title),
+    cover: map?.data.cover ?? '',
+    dateShort: match ? `${Number(match[1])}/${Number(match[2])}` : entry.date,
+  };
+});
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>ZE 地图资料站 · CS2 僵尸逃跑地图与情报</title>
+    <meta
+      name="description"
+      content="ZE 地图资料站：CS2 僵尸逃跑地图、实体数据、作者改动与社区攻略。"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0d11;
+        --bg-soft: #0e1116;
+        --surface: #141920;
+        --surface-2: #1a2028;
+        --surface-3: #202832;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.16);
+        --text: #f2f6fa;
+        --muted: #a9b3bf;
+        --dim: #8a96a5;
+        --accent: #ff9e2c;
+        --accent-soft: rgba(255, 158, 44, 0.14);
+        --accent-2: #bde86b;
+        --accent-2-soft: rgba(189, 232, 107, 0.13);
+        --cyan: #73dfe8;
+        --danger: #ff7272;
+        --d-easy: #78d5a3;
+        --d-normal: #93bdf5;
+        --d-hard: #ffbb66;
+        --d-mars: #d3a0ff;
+        --d-hell: #ff7f7f;
+        --font-sans: "Noto Sans SC", "MiSans", "Microsoft YaHei", system-ui, sans-serif;
+        --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+        --topbar: 64px;
+        --radius-card: 16px;
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-width: 320px;
+        color: var(--text);
+        background:
+          radial-gradient(1000px 460px at 16% -10%, rgba(255, 158, 44, 0.13), transparent 64%),
+          radial-gradient(820px 420px at 100% 0%, rgba(189, 232, 107, 0.07), transparent 62%),
+          var(--bg);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      img { display: block; max-width: 100%; }
+      h1, h2, h3, p { margin: 0; }
+      :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+      }
+      .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+      /* top bar */
+      .topbar {
+        position: sticky; top: 0; z-index: 60;
+        height: var(--topbar);
+        background: rgba(11, 13, 17, 0.86);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+      }
+      .topbar-inner {
+        max-width: 1560px; height: var(--topbar); margin: 0 auto;
+        padding: 0 26px; display: flex; align-items: center; gap: 22px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+      .brand-mark {
+        width: 36px; height: 36px; border-radius: 10px;
+        display: grid; place-items: center;
+        background: linear-gradient(135deg, #ff9e2c, #ffc65e);
+        color: #191108; font-size: 15px; font-weight: 900; letter-spacing: -0.04em;
+        box-shadow: 0 6px 18px -8px rgba(255, 158, 44, 0.7);
+      }
+      .brand-copy { display: flex; flex-direction: column; line-height: 1.15; }
+      .brand-copy b { font-size: 15px; font-weight: 800; white-space: nowrap; }
+      .brand-copy small { color: var(--dim); font-size: 11px; white-space: nowrap; margin-top: 2px; }
+      .search {
+        flex: 1; max-width: 460px; height: 40px; min-width: 0;
+        display: flex; align-items: center; gap: 8px;
+        padding: 0 4px 0 12px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      .search:focus-within { border-color: rgba(255, 158, 44, 0.5); background: var(--surface-2); }
+      .search-icon { width: 17px; height: 17px; flex: none; color: var(--dim); }
+      .search input {
+        flex: 1; min-width: 0; height: 36px; border: 0; outline: none;
+        background: transparent; color: var(--text); font-size: 13px;
+      }
+      .search input::placeholder { color: var(--dim); }
+      .search-submit {
+        width: 34px; height: 34px; flex: none; border: 0; border-radius: 9px;
+        display: grid; place-items: center;
+        background: var(--accent); color: #181006;
+      }
+      .search-submit:hover { background: #ffb454; }
+      .top-actions { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+      .top-link { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+      .top-link:hover { color: var(--text); }
+      .login-btn {
+        height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px;
+        border: 1px solid var(--line-strong); border-radius: 10px;
+        background: var(--surface); color: var(--text); font-size: 12.5px; white-space: nowrap;
+      }
+      .login-btn:hover { border-color: rgba(255, 255, 255, 0.3); background: var(--surface-2); }
+      .login-btn svg { width: 15px; height: 15px; color: var(--muted); }
+
+      /* app shell */
+      .app { max-width: 1560px; margin: 0 auto; display: flex; align-items: flex-start; }
+      .rail {
+        position: sticky; top: var(--topbar); flex: 0 0 86px; width: 86px;
+        height: calc(100vh - var(--topbar));
+        padding: 16px 8px 18px;
+        display: flex; flex-direction: column; align-items: center;
+        border-right: 1px solid var(--line);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 65%);
+      }
+      .rail nav { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+      .rail-item {
+        display: flex; flex-direction: column; align-items: center; gap: 5px;
+        padding: 9px 4px; border-radius: 12px;
+        color: var(--muted); font-size: 11px; line-height: 1.1;
+        transition: background 0.18s, color 0.18s;
+      }
+      .rail-item svg { width: 21px; height: 21px; }
+      .rail-item:hover { background: rgba(255, 255, 255, 0.045); color: var(--text); }
+      .rail-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+      .rail-foot { margin-top: auto; width: 100%; text-align: center; }
+      .rail-foot a { display: inline-block; padding: 5px; color: var(--dim); font-size: 11px; }
+      .rail-foot a:hover { color: var(--text); }
+      .main { flex: 1; min-width: 0; padding: 24px 30px 42px; }
+
+      /* intro */
+      .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+      .eyebrow { display: flex; align-items: center; gap: 7px; color: var(--accent-2); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+      .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px rgba(189, 232, 107, 0.6); }
+      .intro h1 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; margin: 7px 0 7px; }
+      .intro h1 em { color: var(--accent); font-style: normal; }
+      .intro-lede { color: var(--muted); font-size: 13px; }
+      .intro-lede b { color: var(--text); font-weight: 600; }
+      .intro-lede i { color: var(--dim); font-style: normal; margin: 0 6px; }
+      .data-chip {
+        display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+        padding: 7px 11px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--muted); font-size: 11.5px; white-space: nowrap;
+      }
+      .data-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
+
+      /* hero cards */
+      .hero { display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 12px; height: 374px; }
+      .hero-card {
+        position: relative; display: block; overflow: hidden; isolation: isolate;
+        min-width: 0; border: 1px solid var(--line); border-radius: 17px;
+        background: var(--surface); color: #fff;
+        box-shadow: 0 14px 38px -22px rgba(0, 0, 0, 0.9);
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+      .hero-card:hover { transform: translateY(-2px); border-color: rgba(255, 158, 44, 0.4); }
+      .hero-card > img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; z-index: -2; transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .hero-card:hover > img { transform: scale(1.045); }
+      .hero-card::after {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: linear-gradient(180deg, rgba(7, 9, 12, 0.04) 0%, rgba(7, 9, 12, 0.16) 42%, rgba(7, 9, 12, 0.93) 100%);
+      }
+      .hero-top { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 2; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+        padding: 4px 8px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px;
+        background: rgba(9, 11, 14, 0.66); color: #fff;
+        font-size: 11px; font-weight: 600; line-height: 1.3; white-space: nowrap;
+        backdrop-filter: blur(8px);
+      }
+      .pill.edit { color: var(--accent-2); border-color: rgba(189, 232, 107, 0.3); }
+      .pill.hot { color: #ffd08b; border-color: rgba(255, 158, 44, 0.34); }
+      .pill.cool { color: #b9dcff; border-color: rgba(147, 189, 245, 0.32); }
+      .pill.difficulty { font-weight: 600; }
+      .d-easy { color: var(--d-easy); border-color: color-mix(in srgb, var(--d-easy) 35%, transparent); }
+      .d-normal { color: var(--d-normal); border-color: color-mix(in srgb, var(--d-normal) 35%, transparent); }
+      .d-hard { color: var(--d-hard); border-color: color-mix(in srgb, var(--d-hard) 35%, transparent); }
+      .d-mars { color: var(--d-mars); border-color: color-mix(in srgb, var(--d-mars) 35%, transparent); }
+      .d-hell { color: var(--d-hell); border-color: color-mix(in srgb, var(--d-hell) 35%, transparent); }
+      .hero-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 18px 17px; z-index: 2; }
+      .hero-big .hero-body { padding: 24px 24px 20px; }
+      .hero-title { font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 6px; font-size: 21px; }
+      .hero-big .hero-title { font-size: clamp(27px, 2.3vw, 34px); }
+      .hero-card:hover .hero-title { color: #ffe2b4; }
+      .hero-code { display: block; margin: 0 0 5px; color: rgba(255, 255, 255, 0.56); font-family: var(--font-mono); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; color: #dbe3eb; font-size: 12px; }
+      .hero-meta b { color: #fff; font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+      .hero-meta span.sep { color: rgba(255, 255, 255, 0.35); }
+
+      /* section header + chips */
+      .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 30px 0 12px; }
+      .section-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .section-title::before { content: ""; width: 4px; height: 18px; border-radius: 3px; background: var(--accent); flex: none; }
+      .section-title h2 { font-size: 20px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+      .section-count { color: var(--dim); font-size: 12px; white-space: nowrap; }
+      .section-more { display: inline-flex; align-items: center; min-height: 32px; color: var(--accent); font-size: 12px; white-space: nowrap; }
+      .section-more:hover { color: #ffbf73; }
+      .chips { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 2px 0 8px; margin-bottom: 8px; scrollbar-width: none; }
+      .chips::-webkit-scrollbar { display: none; }
+      .chip {
+        flex: none; display: inline-flex; align-items: center; gap: 6px;
+        height: 32px; padding: 0 12px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--muted); font-size: 12px; white-space: nowrap;
+        transition: background 0.18s, border-color 0.18s, color 0.18s;
+      }
+      .chip b { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--dim); }
+      .chip:hover { border-color: rgba(255, 158, 44, 0.38); color: var(--text); }
+      .chip.active { background: var(--accent); border-color: var(--accent); color: #181006; font-weight: 700; }
+      .chip.active b { color: rgba(24, 16, 6, 0.62); }
+
+      /* subscription ranking strip */
+      .hot { margin-top: 24px; }
+      .hot-head { margin-top: 0; margin-bottom: 10px; }
+      .hot-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+      .hot-item {
+        min-width: 0; display: flex; align-items: center; gap: 9px;
+        padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px;
+        background: rgba(255, 255, 255, 0.022);
+        transition: border-color 0.18s, background 0.18s;
+      }
+      .hot-item:hover { border-color: rgba(255, 158, 44, 0.38); background: rgba(255, 255, 255, 0.04); }
+      .hot-rank { flex: none; width: 19px; color: var(--accent); font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+      .hot-item img { flex: none; width: 64px; height: 40px; object-fit: cover; border-radius: 7px; border: 1px solid var(--line); background: var(--surface-2); }
+      .hot-copy { min-width: 0; display: block; }
+      .hot-copy b { display: block; color: var(--text); font-size: 12.5px; font-weight: 600; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .hot-copy small { display: block; margin-top: 1px; color: var(--dim); font-size: 11px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+      /* map grid */
+      .map-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 14px; }
+      .map-card { min-width: 0; display: flex; flex-direction: column; }
+      .map-cover {
+        position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+        border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+        transition: border-color 0.2s ease;
+      }
+      .map-card:hover .map-cover { border-color: rgba(255, 158, 44, 0.38); }
+      .map-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+      .map-card:hover .map-cover img { transform: scale(1.045); }
+      .map-cover .badge { position: absolute; top: 8px; z-index: 1; }
+      .map-cover .badge.difficulty { left: 8px; }
+      .map-cover .subs {
+        right: 8px; display: inline-flex; align-items: center; gap: 4px;
+        padding: 3px 7px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 6px;
+        background: rgba(9, 11, 14, 0.7); color: #fff; font-family: var(--font-mono);
+        font-size: 11px; line-height: 1.35; backdrop-filter: blur(8px); white-space: nowrap;
+      }
+      .map-title { display: block; margin: 9px 0 0; color: var(--text); font-size: 15px; font-weight: 700; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .map-card:hover .map-title { color: var(--accent); }
+      .map-code { display: block; margin: 1px 0 0; color: var(--dim); font-family: var(--font-mono); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .map-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; margin-top: 5px; color: var(--muted); font-size: 12px; }
+      .map-meta .sep { color: var(--dim); }
+      .map-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+      .mini-tag { padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; color: var(--dim); font-size: 11px; line-height: 1.55; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+
+      /* lower panels */
+      .split { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 16px; margin-top: 32px; }
+      .panel { min-width: 0; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent 50%), var(--surface); }
+      .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+      .panel-head h2 { font-size: 18px; font-weight: 800; line-height: 1.3; }
+      .panel-head a { color: var(--accent); font-size: 12px; white-space: nowrap; }
+      .panel-head a:hover { color: #ffbf73; }
+      .change-item { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+      .change-item:first-of-type { border-top: 0; }
+      .change-thumb { display: block; width: 76px; height: 48px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+      .change-thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .change-body { min-width: 0; }
+      .change-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+      .change-map { color: var(--text); font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .change-map:hover { color: var(--accent); }
+      .change-date { flex: none; color: var(--dim); font-family: var(--font-mono); font-size: 11px; }
+      .change-text { display: -webkit-box; margin-top: 3px; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+      .change-sub { margin-top: 3px; color: var(--dim); font-size: 11px; }
+      .entity-panel { display: flex; flex-direction: column; }
+      .entity-shot { position: relative; margin: 4px 0 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #090b0e; }
+      .entity-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+      .entity-shot .shot-label { position: absolute; left: 10px; top: 10px; }
+      .entity-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+      .fact { min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+      .fact b { display: block; color: var(--text); font-family: var(--font-mono); font-size: 17px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+      .fact span { display: block; margin-top: 1px; color: var(--dim); font-size: 11px; line-height: 1.45; }
+      .entity-copy { color: var(--muted); font-size: 12px; line-height: 1.75; margin-bottom: 12px; }
+      .entity-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+      .entity-note { color: var(--dim); font-size: 11px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 36px; padding: 0 13px; border-radius: 10px;
+        border: 1px solid transparent; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+        transition: background 0.18s, border-color 0.18s, color 0.18s;
+      }
+      .btn-primary { background: var(--accent); color: #181006; }
+      .btn-primary:hover { background: #ffb454; }
+      .btn-ghost { border-color: var(--line-strong); background: transparent; color: var(--text); }
+      .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.04); }
+      .btn svg { width: 15px; height: 15px; }
+
+      /* community */
+      .community {
+        display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        margin-top: 18px; padding: 22px 24px;
+        border: 1px solid rgba(255, 158, 44, 0.22); border-radius: 18px;
+        background:
+          radial-gradient(560px 180px at 4% 0%, rgba(255, 158, 44, 0.14), transparent 72%),
+          linear-gradient(105deg, rgba(255, 158, 44, 0.06), rgba(189, 232, 107, 0.035) 55%, rgba(20, 25, 32, 0.5));
+      }
+      .community-copy { min-width: 0; }
+      .community-copy h2 { font-size: 20px; font-weight: 800; line-height: 1.35; margin: 6px 0 6px; }
+      .community-copy p { max-width: 700px; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+      .community-copy p b { color: var(--text); font-weight: 600; }
+      .community-right { display: flex; align-items: center; gap: 26px; flex-shrink: 0; }
+      .community-stats { display: flex; gap: 22px; }
+      .community-stat b { display: block; color: var(--text); font-family: var(--font-mono); font-size: 21px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+      .community-stat span { display: block; margin-top: 2px; color: var(--dim); font-size: 11px; white-space: nowrap; }
+      .community-actions { display: flex; flex-direction: column; gap: 8px; }
+      .community-actions .btn { min-height: 34px; }
+
+      /* footer + mobile nav */
+      .site-footer { margin-top: 30px; border-top: 1px solid var(--line); }
+      .footer-inner { max-width: 1560px; margin: 0 auto; padding: 20px 26px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+      .footer-brand { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+      .footer-brand .brand-mark { width: 26px; height: 26px; border-radius: 7px; font-size: 11px; box-shadow: none; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 12px; }
+      .footer-links a:hover { color: var(--text); }
+      .footer-note { margin-top: 7px; color: var(--dim); font-size: 11px; line-height: 1.7; }
+      .offline-note { display: inline-block; margin-top: 8px; color: var(--accent-2); font-size: 11px; opacity: 0.8; }
+
+      .bottom-nav { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      }
+
+      @media (max-width: 1120px) {
+        .rail { display: none; }
+        .main { padding: 20px 22px 92px; }
+        .bottom-nav {
+          position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+          display: flex; justify-content: space-around;
+          padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+          background: rgba(11, 13, 17, 0.94); border-top: 1px solid var(--line);
+          backdrop-filter: blur(18px);
+        }
+        .bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 0; color: var(--muted); font-size: 11px; line-height: 1.2; }
+        .bottom-nav a svg { width: 21px; height: 21px; }
+        .bottom-nav a.active { color: var(--accent); font-weight: 700; }
+      }
+      @media (max-width: 860px) {
+        .hero { grid-template-columns: 1fr 1fr; height: auto; }
+        .hero-big { grid-column: 1 / -1; height: 280px; }
+        .hero-side { height: 208px; }
+        .hero-big .hero-title { font-size: 28px; }
+        .intro { align-items: flex-start; flex-direction: column; gap: 10px; }
+        .data-chip { align-self: flex-start; }
+        .hot-list { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 5px; scrollbar-width: none; }
+        .hot-list::-webkit-scrollbar { display: none; }
+        .hot-item { flex: 0 0 236px; }
+        .map-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .split { grid-template-columns: 1fr; }
+        .community { flex-direction: column; align-items: flex-start; gap: 18px; }
+        .community-right { width: 100%; justify-content: space-between; gap: 16px; align-items: flex-end; }
+        .community-actions { flex-direction: row; }
+        .footer-inner { flex-direction: column; gap: 14px; }
+      }
+      @media (max-width: 640px) {
+        :root { --topbar: 56px; }
+        .topbar-inner { padding: 0 14px; gap: 10px; }
+        .brand-copy small { display: none; }
+        .brand-copy b { font-size: 14px; }
+        .brand-mark { width: 32px; height: 32px; border-radius: 9px; font-size: 13px; }
+        .search { height: 36px; border-radius: 10px; padding-left: 9px; gap: 6px; }
+        .search input { font-size: 12px; height: 32px; }
+        .search-submit { width: 32px; height: 32px; }
+        .top-actions { display: none; }
+        .main { padding: 16px 14px 88px; }
+        .intro h1 { font-size: 27px; }
+        .intro-lede { font-size: 12.5px; line-height: 1.75; }
+        .intro-lede i { margin: 0 3px; }
+        .data-chip { display: none; }
+        .hero { gap: 9px; }
+        .hero-big { height: 236px; border-radius: 14px; }
+        .hero-side { height: 178px; border-radius: 14px; }
+        .hero-big .hero-body { padding: 16px 14px 13px; }
+        .hero-body { padding: 12px 11px 11px; }
+        .hero-big .hero-title { font-size: 24px; }
+        .hero-title { font-size: 17px; margin-bottom: 4px; }
+        .hero-code { font-size: 11px; margin-bottom: 3px; }
+        .hero-meta { font-size: 11px; gap: 3px 6px; }
+        .hero-top { left: 9px; right: 9px; top: 9px; }
+        .pill { padding: 3px 6px; font-size: 11px; }
+        .section-head { margin-top: 25px; margin-bottom: 9px; }
+        .section-title h2 { font-size: 18px; }
+        .section-title::before { height: 16px; }
+        .hot-item { flex: 0 0 216px; }
+        .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 10px; }
+        .map-title { font-size: 13.5px; margin-top: 7px; }
+        .map-code { font-size: 11px; }
+        .map-meta { font-size: 11px; gap: 3px 5px; }
+        .map-tags { display: none; }
+        .map-cover .subs { font-size: 11px; padding: 2px 5px; }
+        .map-cover .badge { top: 6px; }
+        .map-cover .badge.difficulty { left: 6px; }
+        .map-cover .subs { right: 6px; }
+        .panel { padding: 14px 12px 13px; border-radius: 14px; }
+        .panel-head h2 { font-size: 17px; }
+        .change-item { grid-template-columns: 64px minmax(0, 1fr); gap: 9px; padding: 10px 0; }
+        .change-thumb { width: 64px; height: 40px; }
+        .change-map { font-size: 12.5px; }
+        .change-text { font-size: 11.5px; }
+        .entity-facts { gap: 6px; }
+        .fact { padding: 8px 7px; }
+        .fact b { font-size: 14px; }
+        .fact span { font-size: 11px; }
+        .entity-actions { align-items: flex-start; flex-direction: column; }
+        .community { padding: 18px 15px; border-radius: 14px; }
+        .community-copy h2 { font-size: 18px; }
+        .community-right { flex-direction: column; align-items: flex-start; gap: 14px; }
+        .community-stats { gap: 18px; }
+        .community-stat b { font-size: 18px; }
+        .community-actions { flex-wrap: wrap; }
+        .site-footer { margin-top: 24px; }
+        .footer-inner { padding: 18px 14px 84px; }
+      }
+    </style>
+  </head>
+  <body data-pagefind-ignore>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/lab/ze-gameport/" aria-label="ZE 地图资料站">
+          <span class="brand-mark">ZE</span>
+          <span class="brand-copy"><b>ZE 地图资料站</b><small>CS2 僵尸逃跑 · 地图情报</small></span>
+        </a>
+        <form class="search" action="/search/" method="get" role="search">
+          <label class="sr-only" for="ze-gameport-search">搜索地图</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="ze-gameport-search" name="q" type="search" placeholder="搜索地图、作者或标签" autocomplete="off" spellcheck="false" />
+          <button class="search-submit" type="submit" aria-label="搜索">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 14 0M13 6l6 6-6 6"></path></svg>
+          </button>
+        </form>
+        <div class="top-actions">
+          <a class="top-link" href="/contribute/">投稿</a>
+          <a class="login-btn" href="/account/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.4 3.6-5.5 7.5-5.5s6.8 2.1 7.5 5.5"></path></svg>
+            登录
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="app">
+      <aside class="rail" aria-label="主导航">
+        <nav>
+          <a class="rail-item active" href="/lab/ze-gameport/" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M10 21v-6h4v6"></path></svg>
+            首页
+          </a>
+          <a class="rail-item" href="/maps/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+            地图库
+          </a>
+          <a class="rail-item" href="/preview/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"></path><path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path></svg>
+            实体数据
+          </a>
+          <a class="rail-item" href="/updates/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path></svg>
+            作者改动
+          </a>
+          <a class="rail-item" href="/contribute/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"></path></svg>
+            投稿
+          </a>
+          <a class="rail-item" href="/contributors/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c.6-3 2.8-4.8 6-4.8s5.4 1.8 6 4.8"></path><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 15c2 .5 3.3 2 3.7 4.2"></path></svg>
+            贡献者
+          </a>
+        </nav>
+        <div class="rail-foot"><a href="/about/">关于</a></div>
+      </aside>
+
+      <main class="main">
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow"><i></i>社区维护 · 非官方资料库</p>
+            <h1 id="page-title">发现 <em>ZE</em> 地图</h1>
+            <p class="intro-lede">
+              CS2 僵尸逃跑地图与情报：<b>{fmt(maps.length)}</b> 张地图<i>·</i><b>{fmt(withEntities)}</b> 张带实体数据<i>·</i><b>{fmt(changelog.stats.total)}</b> 条作者改动<i>·</i>最近更新 <b>{latest}</b>
+            </p>
+          </div>
+          <span class="data-chip"><i></i>数据更新至 {latest}</span>
+        </section>
+
+        <section class="hero" aria-label="精选地图">
+          {hero.map((item, index) => (
+            <a class:list={["hero-card", index === 0 ? "hero-big" : "hero-side"]} href={`/maps/${item.map.id}/`}>
+              <img
+                src={item.image}
+                alt={`${cleanTitle(item.map.data.title)} 游戏画面`}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+              <div class="hero-top">
+                <span class:list={["pill", index === 0 ? "edit" : index === 1 ? "hot" : "cool"]}>{item.label}</span>
+                <span class={`pill difficulty ${diffClass(item.map.data.difficulty)}`}>{item.map.data.difficulty}</span>
+              </div>
+              <div class="hero-body">
+                <h2 class="hero-title">{cleanTitle(item.map.data.title)}</h2>
+                <span class="hero-code">{item.map.data.titleEn}</span>
+                <div class="hero-meta">
+                  <span>订阅 <b title={`${fmt(Number(item.map.data.workshopSubs ?? 0))} 订阅`}>{compact(Number(item.map.data.workshopSubs ?? 0))}</b></span>
+                  <span class="sep">·</span>
+                  <span>{item.map.data.stages || '—'} 关</span>
+                  <span class="sep">·</span>
+                  <span>{fmt(Number(item.map.data.entityCount ?? 0))} 实体</span>
+                  {index === 0 && (
+                    <>
+                      <span class="sep">·</span>
+                      <span>更新 {item.map.data.lastUpdated}</span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </a>
+          ))}
+        </section>
+
+        <section class="hot" aria-labelledby="hot-title">
+          <div class="section-head hot-head">
+            <div class="section-title">
+              <h2 id="hot-title">订阅榜</h2>
+              <span class="section-count">按 Steam 创意工坊订阅数</span>
+            </div>
+          </div>
+          <div class="hot-list">
+            {hotMaps.map((map, index) => (
+              <a class="hot-item" href={`/maps/${map.id}/`}>
+                <span class="hot-rank">{String(index + 1).padStart(2, '0')}</span>
+                <img src={map.data.cover} alt="" loading="lazy" decoding="async" />
+                <span class="hot-copy">
+                  <b title={cleanTitle(map.data.title)}>{cleanTitle(map.data.title)}</b>
+                  <small>{compact(Number(map.data.workshopSubs ?? 0))} 订阅 · {map.data.stages || '—'} 关</small>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="maps-title">
+          <div class="section-head">
+            <div class="section-title">
+              <h2 id="maps-title">地图库</h2>
+              <span class="section-count">{fmt(maps.length)} 张地图</span>
+            </div>
+            <a class="section-more" href="/maps/">查看全部 →</a>
+          </div>
+          <div class="chips" aria-label="按标签浏览">
+            <a class="chip active" href="/maps/">全部<b>{fmt(maps.length)}</b></a>
+            {topTags.map(([tag, count]) => (
+              <a class="chip" href={`/tags/${encodeURIComponent(tag)}/`}>{tag}<b>{fmt(count)}</b></a>
+            ))}
+          </div>
+          <div class="map-grid">
+            {gridMaps.map((map) => (
+              <a class="map-card" href={`/maps/${map.id}/`}>
+                <div class="map-cover">
+                  <img src={map.data.cover} alt="" loading="lazy" decoding="async" />
+                  <span class={`badge pill difficulty ${diffClass(map.data.difficulty)}`}>{map.data.difficulty}</span>
+                  <span class="subs" title={`${fmt(Number(map.data.workshopSubs ?? 0))} 订阅`}>订阅 {compact(Number(map.data.workshopSubs ?? 0))}</span>
+                </div>
+                <h3 class="map-title" title={cleanTitle(map.data.title)}>{cleanTitle(map.data.title)}</h3>
+                <span class="map-code">{map.data.titleEn}</span>
+                <div class="map-meta">
+                  <span>{map.data.stages || '—'} 关</span>
+                  <span class="sep">·</span>
+                  <span>{fmt(Number(map.data.entityCount ?? 0))} 实体</span>
+                  <span class="sep">·</span>
+                  <span>{map.data.lastUpdated}</span>
+                </div>
+                {map.data.tags?.length ? (
+                  <div class="map-tags">
+                    {map.data.tags.slice(0, 2).map((tag) => <span class="mini-tag">{tag}</span>)}
+                  </div>
+                ) : null}
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section class="split" aria-label="作者改动与实体数据">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>最近作者改动</h2>
+              <a href="/updates/">全部更新 →</a>
+            </div>
+            {updates.map((item) => (
+              <div class="change-item">
+                {item.cover ? (
+                  <a class="change-thumb" href={`/maps/${item.slug}/`} aria-label={`${item.title} 地图详情`}>
+                    <img src={item.cover} alt="" loading="lazy" decoding="async" />
+                  </a>
+                ) : (
+                  <span class="change-thumb"></span>
+                )}
+                <div class="change-body">
+                  <div class="change-top">
+                    <a class="change-map" href={`/maps/${item.slug}/`}>{item.title}</a>
+                    <span class="change-date">{item.dateShort}</span>
+                  </div>
+                  <p class="change-text">{item.text}</p>
+                  <p class="change-sub">作者：{item.author || '未署名'}{item.count ? ` · 共 ${item.count} 条改动` : ''}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="panel entity-panel">
+            <div class="panel-head">
+              <h2>实体数据</h2>
+              <a href="/preview/">打开预览 →</a>
+            </div>
+            <figure class="entity-shot">
+              <img src="/images/lab/ze-gameport/preview.png" alt="实体预览界面：三眼的 3D 结构、图层与关卡筛选" loading="lazy" decoding="async" />
+              <span class="pill edit shot-label">实际界面 · ze_three_eyes</span>
+            </figure>
+            <p class="entity-copy" style="margin-top: 12px;">地图不只是图片。传送门、机关、危险区与路径点按关卡解析，支持 3D / 平面视图、图层筛选和 PNG 导出。</p>
+            <div class="entity-facts">
+              <div class="fact"><b>{fmt(withEntities)}</b><span>张带实体数据</span></div>
+              <div class="fact"><b>{fmt(terrainCount)}</b><span>套真实地形</span></div>
+              <div class="fact"><b>{fmt(Number(catalog.meta.entities_kept ?? 0))}</b><span>可绘实体</span></div>
+            </div>
+            <div class="entity-actions">
+              <span class="entity-note">实体总数 {fmt(totalEntities)} · 解析版本 {catalog.meta.built}</span>
+              <a class="btn btn-primary" href="/preview/">打开实体预览 →</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="community" aria-labelledby="community-title">
+          <div class="community-copy">
+            <p class="eyebrow"><i></i>社区校对</p>
+            <h2 id="community-title">还有 {fmt(stubs)} 张地图资料待补充。</h2>
+            <p>
+              匿名可以补单项，登录可以改整页；修改先进审核队列，通过后写回仓库并重新构建上线。
+              最近作者改动 <b>{fmt(changelog.stats.total)}</b> 条，保存在 <b>{fmt(changelog.stats.nonEmpty)}</b> 份改动档案中。
+            </p>
+          </div>
+          <div class="community-right">
+            <div class="community-stats">
+              <div class="community-stat"><b>{fmt(stubs)}</b><span>待补充</span></div>
+              <div class="community-stat"><b>{fmt(changelog.stats.nonEmpty)}</b><span>改动档案</span></div>
+              <div class="community-stat"><b>{fmt(changelog.stats.total)}</b><span>条改动记录</span></div>
+            </div>
+            <div class="community-actions">
+              <a class="btn btn-primary" href="/submit/edit/">参与编辑</a>
+              <a class="btn btn-ghost" href="/contribute/">投稿说明</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand"><span class="brand-mark">ZE</span>ZE 地图资料站 · 由社区维护 · 非官方资料库</div>
+          <p class="footer-note">数据来源：Steam 创意工坊、地图包实体解析与社区编辑。地图版权归原作者所有。</p>
+          <span class="offline-note">离线概念页 · 未上线</span>
+        </div>
+        <nav class="footer-links" aria-label="页脚导航">
+          <a href="/maps/">地图库</a>
+          <a href="/preview/">实体数据</a>
+          <a href="/updates/">作者改动</a>
+          <a href="/contribute/">投稿</a>
+          <a href="/about/">关于本站</a>
+        </nav>
+      </div>
+    </footer>
+
+    <nav class="bottom-nav" aria-label="移动导航">
+      <a class="active" href="/lab/ze-gameport/" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M10 21v-6h4v6"></path></svg>
+        首页
+      </a>
+      <a href="/maps/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+        地图库
+      </a>
+      <a href="/preview/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"></path><path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path></svg>
+        实体数据
+      </a>
+      <a href="/updates/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path></svg>
+        更新
+      </a>
+      <a href="/contribute/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"></path></svg>
+        投稿
+      </a>
+    </nav>
+  </body>
+</html>
