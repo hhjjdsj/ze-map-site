@@ -63,16 +63,16 @@ const latestDate = feed[0] ? shortDate(feed[0].entry) : '—';
 ---
 
 <LabGameport
-  title="作者改动 · ZE 地图资料站"
-  description="CS2 僵尸逃跑地图的作者更新记录，来自 Steam 创意工坊的真实改动。"
+  title="作者改动 | ZE 地图资料站"
+  description="CS2 僵尸逃跑地图的作者改动记录，来自 Steam 创意工坊。"
   active="updates"
 >
   <section class="upd-intro" aria-labelledby="updates-title">
     <div>
-      <p class="eyebrow"><i></i>作者改动</p>
-      <h1 id="updates-title">最近作者改动</h1>
+      <p class="eyebrow"><i></i>Steam 创意工坊</p>
+      <h1 id="updates-title">作者改动</h1>
       <p class="upd-lede">
-        作者在工坊更新说明里写了什么，这里就记什么。修了什么、加了什么，点进地图能看到完整条目。
+        来自 Steam 创意工坊更新说明，共 {fmt(archiveCount)} 张地图、{fmt(totalEntries)} 条记录。
       </p>
     </div>
     <div class="upd-total"><b>{fmt(archiveCount)}</b><span>个地图有改动记录</span></div>
@@ -82,7 +82,7 @@ const latestDate = feed[0] ? shortDate(feed[0].entry) : '—';
     <section class="panel upd-feed" aria-label="最新作者改动">
       <div class="panel-head">
         <h2>最新更新</h2>
-        <span class="upd-count">按最近一条改动排序</span>
+        <span class="upd-count">按更新日期排序</span>
       </div>
       {feed.map((item) => (
         <article class="upd-item">
@@ -115,14 +115,14 @@ const latestDate = feed[0] ? shortDate(feed[0].entry) : '—';
           <div><dt>改动记录总数</dt><dd>{fmt(totalEntries)}</dd></div>
           <div><dt>最近抓取到</dt><dd>{latestDate}</dd></div>
         </dl>
-        <p>记录来自作者在创意工坊更新说明里的内容；部分地图作者没有写过更新说明，或页面暂未抓到。</p>
-        <a class="upd-side-link" href="/lab/ze-gameport/maps/">去地图库找图 →</a>
+        <p>来源：Steam 创意工坊更新说明。部分地图暂无更新说明或尚未抓取。</p>
+        <a class="upd-side-link" href="/lab/ze-gameport/maps/">查看地图库 →</a>
       </div>
       <div class="panel upd-stat-panel upd-quiet">
         <p class="eyebrow"><i></i>参与维护</p>
-        <h2>作者改了工坊，这里没记到？</h2>
-        <p>把工坊更新页链接或改动说明补进条目，审核后会写回档案。</p>
-        <a class="btn btn-primary" href="/lab/ze-gameport/contribute/">了解投稿与校对 →</a>
+        <h2>提交作者改动</h2>
+        <p>提交工坊更新页链接或改动说明，审核后写入档案。</p>
+        <a class="btn btn-primary" href="/lab/ze-gameport/contribute/">投稿与校对 →</a>
       </div>
     </aside>
   </div>

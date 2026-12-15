@@ -33,38 +33,36 @@ const stubTargets = maps
 ---
 
 <LabGameport
-  title="投稿与校对 · ZE 地图资料站"
-  description="参与 ZE 地图资料站的投稿与校对：补一条资料，或登录后修改整页。"
+  title="投稿与校对 | ZE 地图资料站"
+  description="ZE 地图资料站投稿与校对：匿名补充单项，登录修改整页。"
   active="contribute"
 >
   <section class="con-intro" aria-labelledby="contribute-title">
     <div>
-      <p class="eyebrow"><i></i>投稿与校对</p>
-      <h1 id="contribute-title">你知道的，补一句就行。</h1>
+      <p class="eyebrow"><i></i>参与编辑</p>
+      <h1 id="contribute-title">投稿与校对</h1>
       <p class="con-lede">
-        地图、神器、关卡、作者改动和视频，都是玩家一条条补起来的。
-        不用很会写文档，会补一项就能开始。
+        不用登录可补单项，登录后可修改整页。审核通过后上线并署名。
       </p>
     </div>
-    <div class="con-total"><b>{fmt(stubs)}</b><span>张图还缺资料</span></div>
+    <div class="con-total"><b>{fmt(stubs)}</b><span>张资料待补充</span></div>
   </section>
 
   <div class="con-layout">
     <div class="con-main">
       <section class="panel con-panel">
-        <p class="eyebrow"><i></i>两种补法</p>
-        <h2>补一条，或改一整页</h2>
+        <h2>投稿方式</h2>
         <div class="con-modes">
           <div class="con-mode">
             <b>匿名补单项</b>
             <span>不用登录</span>
-            <p>补一个神器、改一个关卡说明、贴一条视频或来源链接。适合只发现了一处小问题的玩家。</p>
-            <a class="btn btn-primary" href="/contribute/">前往投稿说明 →</a>
+            <p>补充神器、关卡、视频或来源等单个字段。</p>
+            <a class="btn btn-primary" href="/contribute/">投稿说明 →</a>
           </div>
           <div class="con-mode">
             <b>登录改整页</b>
             <span>需要账号</span>
-            <p>重写背景故事、补齐关卡表、整理神器与作者改动。适合愿意持续跟一张图的玩家。</p>
+            <p>修改整页内容，适合长期维护同一张地图。</p>
             <a class="btn btn-ghost" href="/submit/edit/">直接进入编辑 →</a>
           </div>
         </div>
@@ -72,28 +70,28 @@ const stubTargets = maps
 
       <section class="panel con-panel">
         <p class="eyebrow"><i></i>流程</p>
-        <h2>补完之后会发生什么</h2>
+        <h2>审核流程</h2>
         <div class="con-steps">
-          <div><b>01</b><div><h3>找到要补的条目</h3><p>从地图详情页的编辑入口进入；或从「资料待补充」清单挑一张图。</p></div></div>
-          <div><b>02</b><div><h3>写清字段与来源</h3><p>能查到的才写，查不到就留空；工坊、视频或服务器配置链接放在来源里。</p></div></div>
-          <div><b>03</b><div><h3>进入审核队列</h3><p>不会立刻上线。审核通过后写回站点，通常几分钟后可见，并署上你的昵称。</p></div></div>
+          <div><b>01</b><div><h3>找到要补的条目</h3><p>从地图详情页的编辑入口进入，或从资料待补充清单选择地图。</p></div></div>
+          <div><b>02</b><div><h3>填写字段与来源</h3><p>查不到的字段留空。工坊、视频、服务器配置链接填入来源字段。</p></div></div>
+          <div><b>03</b><div><h3>进入审核队列</h3><p>审核通过后发布，通常几分钟内可见，并署上昵称。</p></div></div>
         </div>
       </section>
 
       <section class="panel con-panel">
-        <p class="eyebrow"><i></i>可以补什么</p>
-        <h2>不需要一次补全</h2>
+        <p class="eyebrow"><i></i>补充字段</p>
+        <h2>可补充内容</h2>
         <div class="con-fields">
           <span>背景故事</span><span>关卡流程</span><span>神器与道具</span><span>BOSS 机制</span>
           <span>作者改动</span><span>视频攻略</span><span>别名与叫法</span><span>来源链接</span>
         </div>
-        <p class="con-rule">原则很简单：查不到的字段宁缺勿假；每条尽量有来源。不同服务器的差异也可以注明。</p>
+        <p class="con-rule">查不到的字段请留空；尽量附来源。不同服务器的差异请注明。</p>
       </section>
     </div>
 
     <aside class="con-side">
       <div class="panel con-stat-panel">
-        <p class="eyebrow"><i></i>现在的进度</p>
+        <p class="eyebrow"><i></i>数据</p>
         <dl>
           <div><dt>地图条目</dt><dd>{fmt(maps.length)}</dd></div>
           <div><dt>资料待补充</dt><dd>{fmt(stubs)}</dd></div>
@@ -104,10 +102,10 @@ const stubTargets = maps
 
       <div class="panel con-target-panel">
         <div class="panel-head">
-          <h2>从这些开始</h2>
+          <h2>待补地图</h2>
           <a href="/lab/ze-gameport/maps/">地图库 →</a>
         </div>
-        <p class="con-target-note">这些地图订阅量靠前，但资料还没补全。</p>
+        <p class="con-target-note">订阅数靠前、资料待补充的地图。</p>
         <div class="con-target-list">
           {stubTargets.map((map) => (
             <a href={`/lab/ze-gameport/maps/${map.id}/`}>
@@ -122,8 +120,8 @@ const stubTargets = maps
       </div>
 
       <div class="panel con-callout">
-        <b>发现错误？</b>
-        <p>直接在对应地图页点「编辑条目」，或给站长留言。资料站由社区维护，不接商业推广。</p>
+        <b>反馈错误</b>
+        <p>在对应地图页点击“编辑条目”，或联系站长。</p>
       </div>
     </aside>
   </div>

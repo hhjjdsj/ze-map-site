@@ -28,15 +28,15 @@ for (const map of maps) {
 ---
 
 <LabGameport
-  title="地图库 · ZE 地图资料站"
-  description="按难度、标签与订阅数挑 CS2 僵尸逃跑地图。"
+  title="地图库 | ZE 地图资料站"
+  description="CS2 僵尸逃跑地图库，按难度、标签与订阅数筛选。"
   active="maps"
 >
   <section class="lib-intro">
     <div>
-      <p class="eyebrow"><i></i>ZE 地图档案</p>
+      <p class="eyebrow"><i></i>CS2 僵尸逃跑</p>
       <h1>地图库</h1>
-      <p class="lib-lede">想跑哪张，按难度、标签或订阅数挑一张。点进去能看关卡、作者改动和实体数据。</p>
+      <p class="lib-lede">CS2 僵尸逃跑地图，按标签、难度、订阅数筛选。</p>
     </div>
     <div class="lib-total"><b>{fmt(maps.length)}</b><span>张地图</span></div>
   </section>
@@ -80,14 +80,14 @@ for (const map of maps) {
   </section>
 
   <div class="lib-result-row">
-    <p id="lib-result" class="lib-result" aria-live="polite">正在读取地图数据…</p>
+    <p id="lib-result" class="lib-result" aria-live="polite">正在加载地图数据…</p>
     <button type="button" id="lib-clear" class="lib-clear" hidden>清除筛选</button>
   </div>
   <h2 class="sr-only">地图列表</h2>
 
   <div id="lib-state" class="lib-state" role="status" aria-live="polite">
     <span class="lib-spinner" aria-hidden="true"></span>
-    <span>正在读取地图数据…</span>
+    <span>正在加载地图数据…</span>
   </div>
   <noscript><p class="lib-noscript">地图库需要 JavaScript 才能筛选。请开启 JavaScript，或前往 <a href="/maps/">完整地图库</a>。</p></noscript>
 
@@ -198,7 +198,7 @@ for (const map of maps) {
     grid.innerHTML = '';
   };
   const showLoading = () => {
-    stateEl.innerHTML = '<span class="lib-spinner" aria-hidden="true"></span><span>正在读取地图数据…</span>';
+    stateEl.innerHTML = '<span class="lib-spinner" aria-hidden="true"></span><span>正在加载地图数据…</span>';
     stateEl.hidden = false;
   };
   const bindRetry = () => {
@@ -225,7 +225,7 @@ for (const map of maps) {
       grid.hidden = true;
       moreBtn.hidden = true;
       resultEl.textContent = '筛选出 0 张';
-      stateEl.innerHTML = `<div class="lib-empty"><b>没找到符合条件的图</b><span>换个标签或关键词试试。</span><button type="button" class="btn btn-ghost" id="lib-empty-clear">清除筛选</button></div>`;
+      stateEl.innerHTML = `<div class="lib-empty"><b>暂无符合条件的地图</b><span>换个标签或关键词再试。</span><button type="button" class="btn btn-ghost" id="lib-empty-clear">清除筛选</button></div>`;
       stateEl.hidden = false;
       const emptyClear = document.getElementById('lib-empty-clear');
       if (emptyClear) emptyClear.addEventListener('click', clearFilters);
@@ -259,7 +259,7 @@ for (const map of maps) {
 
   const loadData = async () => {
     showLoading();
-    resultEl.textContent = '正在读取地图数据…';
+    resultEl.textContent = '正在加载地图数据…';
     moreBtn.hidden = true;
     try {
       const response = await fetch('/lab/ze-gameport/maps.json');
@@ -272,7 +272,7 @@ for (const map of maps) {
     } catch (error) {
       grid.innerHTML = '';
       grid.hidden = true;
-      stateEl.innerHTML = `<div class="lib-empty"><b>地图数据没加载出来</b><span>可以再读一次试试。</span><button type="button" class="btn btn-ghost" id="lib-retry">重新读取</button></div>`;
+      stateEl.innerHTML = `<div class="lib-empty"><b>地图数据加载失败</b><span>请稍后重试。</span><button type="button" class="btn btn-ghost" id="lib-retry">重试</button></div>`;
       stateEl.hidden = false;
       resultEl.textContent = '加载失败';
       bindRetry();

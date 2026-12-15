@@ -100,7 +100,7 @@ const tabs = [
 ---
 
 <LabGameport
-  title={`${title} · ${titleEn} · ZE 地图资料站`}
+  title={`${title}（${titleEn}）| ZE 地图资料站`}
   description={`${title}（${titleEn}）：${summaryText ? shortText(summaryText, 120) : 'CS2 僵尸逃跑地图'}。`}
   active="maps"
 >
@@ -139,7 +139,7 @@ const tabs = [
           <a class="pill" href={`/lab/ze-gameport/maps/?tag=${encodeURIComponent(tag)}`}>{tag}</a>
         ))}
       </div>
-      <p class="detail-summary">{summaryText ? shortText(summaryText, 240) : '这张图的概览还没写。可以先看画面、作者改动和实体，或者补一段背景与玩法。'}</p>
+      <p class="detail-summary">{summaryText ? shortText(summaryText, 240) : '暂无简介。'}</p>
       <div class="detail-stats">
         <div><b>{compact(Number(d.workshopSubs ?? 0))}</b><span>订阅</span></div>
         <div><b>{d.stages || '—'}</b><span>关卡</span></div>
@@ -170,7 +170,7 @@ const tabs = [
       <section id="overview" class="detail-section">
         <h2>概览</h2>
         {paragraphs(summaryText).length ? paragraphs(summaryText).map((part) => <p>{part}</p>) : (
-          <div class="detail-empty"><b>这张地图还没有概览。</b><span>欢迎补一段背景、玩法或适合谁玩。</span><a href={`/submit/edit/?map=${entry.id}`}>补一条资料 →</a></div>
+          <div class="detail-empty"><b>暂无概览</b><span>欢迎补充背景、玩法或关卡信息。</span><a href={`/submit/edit/?map=${entry.id}`}>编辑条目 →</a></div>
         )}
         {storyText && <p class="detail-quote">{shortText(storyText, 900)}</p>}
         <div class="detail-meta-line">
@@ -216,7 +216,7 @@ const tabs = [
             </div>
           )}
           {!storyText && !gameplayText && !stageEntries.length && (
-            <div class="detail-empty"><b>还没有关卡流程。</b><span>知道路线或机制的话，可以补一条。</span></div>
+            <div class="detail-empty"><b>暂无关卡流程</b><span>欢迎补充路线与机制。</span></div>
           )}
         </section>
       )}
@@ -261,8 +261,8 @@ const tabs = [
           </div>
         ) : (
           <div class="detail-empty">
-            <b>暂时没有抓取到作者改动。</b>
-            <span>可以去 Steam 工坊的更新历史查看。</span>
+            <b>暂无作者改动</b>
+            <span>可到 Steam 工坊更新历史查看。</span>
             {changelogUrl && <a href={changelogUrl} target="_blank" rel="noopener">Steam 更新历史 ↗</a>}
           </div>
         )}
@@ -271,7 +271,7 @@ const tabs = [
       <section id="sources" class="detail-section">
         <h2>来源与更新</h2>
         <p class="detail-sources-note">
-          本条目由社区维护。字段来自 Steam 创意工坊、地图包实体解析与社区投稿；
+          本条目由社区维护。数据来自 Steam 创意工坊、地图包解析与社区投稿；
           最近更新 {d.lastUpdated || '—'}。地图版权归原作者所有。
         </p>
         <div class="detail-sources">
@@ -300,9 +300,9 @@ const tabs = [
           <a class="btn btn-primary side-cta" href={`/preview/?map=${encodeURIComponent(d.entitySlug)}`}>查看实体数据 →</a>
         )}
         {d.stub && (
-          <p class="detail-side-note">这张图还标注为「资料待补充」。你可以补背景、关卡、神器或视频。</p>
+          <p class="detail-side-note">资料待补充。欢迎补充背景、关卡、神器或视频。</p>
         )}
-        <a class="detail-side-link" href={`/submit/edit/?map=${entry.id}`}>补一条资料 →</a>
+        <a class="detail-side-link" href={`/submit/edit/?map=${entry.id}`}>编辑条目 →</a>
       </div>
 
       {related.length > 0 && (
@@ -323,9 +323,9 @@ const tabs = [
       )}
 
       <div class="detail-side-card detail-side-quiet">
-        <h2>数据状态</h2>
-        <p>地图条目、实体与工坊数据分别统计；缺失的字段会明确标注，不用占位数字填充。</p>
-        <a class="detail-side-link" href="/lab/ze-gameport/entity/">了解实体数据 →</a>
+        <h2>数据来源</h2>
+        <p>Steam 创意工坊、地图包解析与社区编辑。缺失字段会保留为空，不做占位填充。</p>
+        <a class="detail-side-link" href="/about/">数据说明 →</a>
       </div>
     </aside>
   </div>

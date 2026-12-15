@@ -93,22 +93,22 @@ const updates = changelog.entries.map((entry) => {
 ---
 
 <LabGameport
-  title="今晚跑哪张图？· ZE 地图资料站"
-  description="ZE 地图资料站离线概念：收着 CS2 僵尸逃跑地图、实体数据、作者改动与社区攻略。"
+  title="CS2 僵尸逃跑地图 | ZE 地图资料站"
+  description={`CS2 僵尸逃跑地图资料：${maps.length} 张地图、实体数据、作者改动与社区攻略。`}
   active="home"
 >
   <section class="intro" aria-labelledby="page-title">
     <div>
-      <p class="eyebrow"><i></i>ZE 地图档案 · 社区维护</p>
-      <h1 id="page-title">今晚跑<em>哪张图</em>？</h1>
+      <p class="eyebrow"><i></i>ZE 地图资料站</p>
+      <h1 id="page-title">CS2 <em>僵尸逃跑</em>地图</h1>
       <p class="intro-lede">
-        收着 <b>{fmt(maps.length)}</b> 张 CS2 僵尸逃跑地图：<b>{fmt(withEntities)}</b> 张能翻实体，<b>{fmt(changelog.stats.total)}</b> 条作者改动。有的图已经写得很全，有的还只差一个名字。
+        <b>{fmt(maps.length)}</b> 张地图<i>·</i><b>{fmt(withEntities)}</b> 张带实体数据<i>·</i><b>{fmt(changelog.stats.total)}</b> 条作者改动<i>·</i><b>{fmt(stubs)}</b> 张资料待补充
       </p>
     </div>
-    <span class="data-chip"><i></i>更新到 {latest}</span>
+    <span class="data-chip"><i></i>更新 {latest}</span>
   </section>
 
-  <section class="hero" aria-label="先看这几张">
+  <section class="hero" aria-label="推荐地图">
     {hero.map((item, index) => (
       <a class:list={["hero-card", index === 0 ? "hero-big" : "hero-side"]} href={`/lab/ze-gameport/maps/${item.map.id}/`}>
         <img
@@ -145,8 +145,8 @@ const updates = changelog.entries.map((entry) => {
   <section class="hot" aria-labelledby="hot-title">
     <div class="section-head hot-head">
       <div class="section-title">
-        <h2 id="hot-title">订阅最多的图</h2>
-        <span class="section-count">按 Steam 创意工坊订阅数</span>
+        <h2 id="hot-title">订阅排行</h2>
+        <span class="section-count">Steam 创意工坊</span>
       </div>
     </div>
     <div class="hot-list">
@@ -240,7 +240,7 @@ const updates = changelog.entries.map((entry) => {
         <img src="/images/lab/ze-gameport/preview.png" alt="实体预览界面：三眼的 3D 结构、图层与关卡筛选" loading="lazy" decoding="async" />
         <span class="pill edit shot-label">实机预览 · 三眼</span>
       </figure>
-      <p class="entity-copy" style="margin-top: 12px;">进图前先看一遍：传送门通向哪、机关在哪、危险区怎么分布。3D / 平面都能切，也能按关卡筛选、导出 PNG。</p>
+      <p class="entity-copy" style="margin-top: 12px;">3D / 平面视图 · 按关卡查看 · 图层筛选 · PNG 导出</p>
       <div class="entity-facts">
         <div class="fact"><b>{fmt(withEntities)}</b><span>张带实体数据</span></div>
         <div class="fact"><b>{fmt(terrainCount)}</b><span>套真实地形</span></div>
@@ -256,10 +256,9 @@ const updates = changelog.entries.map((entry) => {
   <section class="community" aria-labelledby="community-title">
     <div class="community-copy">
       <p class="eyebrow"><i></i>社区校对</p>
-      <h2 id="community-title">还有 {fmt(stubs)} 张图，缺的也许正好你知道。</h2>
+      <h2 id="community-title">还有 {fmt(stubs)} 张地图资料待补充</h2>
       <p>
-        不用注册也能补一条；登录后可以改整页。修改会进审核队列，通过后由站长合并上线，并署上你的昵称。
-        最近作者改动 <b>{fmt(changelog.stats.total)}</b> 条，保存在 <b>{fmt(changelog.stats.nonEmpty)}</b> 份改动档案里。
+        匿名可补单项，登录后可修改整页。修改经审核后上线并署名。
       </p>
     </div>
     <div class="community-stats">
