@@ -1,0 +1,18 @@
+{
+  "workshopId": "3853658764",
+  "fetchedAt": "2026-12-14T20:53:45.921Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 10 日 上午 2:17",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "fixed music\nfixed vis\nreplaced deprecated API calls\nfixed a teleport avoidance spot"
+    },
+    {
+      "date": "更新于：12 月 9 日 下午 4:46",
+      "iso": null,
+      "author": "作者：Pengu",
+      "text": "Created ze_pidar_p."
+    }
+  ]
+}

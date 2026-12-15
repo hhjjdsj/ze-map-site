@@ -1,0 +1,18 @@
+{
+  "id": "3853125669",
+  "result": 1,
+  "title": "ze_hr_dark_carnival_en",
+  "description": "Credits & Original Creators: Original Mapper: 皮皮猫233 Original Workshop Map: Original Campaign & Assets: Valve Corporation (Left 4 Dead 2) What is changed in this version: Full English Translation: Panorama HUD: Special Infected selection menu, and UI text are completely translated to English. Chat & Broadcasts: Loading notices, stage objectives, path progress, and door timers are in English. Hints & Alerts: Safe room status, infected ability cooldowns, and tips are fully localized. Double Damage Enabled( by default ): CT knife deals 2,000 damage. All firearms deal x2 damage to zombies. Special Infected Controls: Hunter: Crouch + Jump to pounce. Smoker: Right-click to pull humans with tongue. Jockey: Right-click to leap on humans. Charger: Right-click to charge forward. Boomer: Explodes on death / bile attack. Spitter: Spits acid puddle. Tank: High-health boss juggernaut. All credits for map porting, systems, and scripting belong to the original author 皮皮猫233.",
+  "creator": "76561199468893558",
+  "timeCreated": "2026-12-08",
+  "timeUpdated": "2026-12-11",
+  "subscriptions": 30,
+  "views": 109,
+  "fileSize": "1400343131",
+  "tags": [
+    "Cs2",
+    "Map",
+    "Custom"
+  ],
+  "filename": ""
+}
