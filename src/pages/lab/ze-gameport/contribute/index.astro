@@ -1,0 +1,191 @@
+---
+import LabGameport from '../../../../layouts/LabGameport.astro';
+import { getMaps } from '../../../../lib/maps';
+import { changelogFor } from '../../../../lib/changelog';
+
+const maps = await getMaps();
+const fmt = (n: number) => Number(n).toLocaleString('en-US');
+const compact = (n: number) => {
+  const value = Number(n) || 0;
+  return value >= 10000 ? `${(value / 10000).toFixed(1).replace(/\.0$/, '')}万` : fmt(value);
+};
+const cleanTitle = (value: string) =>
+  String(value ?? '')
+    .replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const hasChinese = (value: string) => /[\u4e00-\u9fff]/.test(String(value ?? ''));
+
+const stubs = maps.filter((map) => map.data.stub).length;
+let archiveCount = 0;
+let totalChanges = 0;
+for (const map of maps) {
+  const entries = changelogFor(map.data.workshopId);
+  if (entries.length) {
+    archiveCount += 1;
+    totalChanges += entries.length;
+  }
+}
+const stubTargets = maps
+  .filter((map) => map.data.stub && map.data.cover && hasChinese(map.data.title))
+  .sort((a, b) => Number(b.data.workshopSubs || 0) - Number(a.data.workshopSubs || 0))
+  .slice(0, 4);
+---
+
+<LabGameport
+  title="投稿与校对 · ZE 地图资料站"
+  description="参与 ZE 地图资料站的投稿与校对：补一条资料，或登录后修改整页。"
+  active="contribute"
+>
+  <section class="con-intro" aria-labelledby="contribute-title">
+    <div>
+      <p class="eyebrow"><i></i>投稿与校对</p>
+      <h1 id="contribute-title">把缺的那一块补上</h1>
+      <p class="con-lede">
+        地图、神器、关卡、作者改动和视频，都是玩家一条条补起来的。
+        不需要很会写文档：会补一项，就可以开始。
+      </p>
+    </div>
+    <div class="con-total"><b>{fmt(stubs)}</b><span>张地图待补充</span></div>
+  </section>
+
+  <div class="con-layout">
+    <div class="con-main">
+      <section class="panel con-panel">
+        <p class="eyebrow"><i></i>两种参与方式</p>
+        <h2>补一条，或改一整页</h2>
+        <div class="con-modes">
+          <div class="con-mode">
+            <b>匿名补单项</b>
+            <span>不用登录</span>
+            <p>补一个神器、改一个关卡说明、贴一条视频或来源链接。适合只发现了一处小问题的玩家。</p>
+            <a class="btn btn-primary" href="/contribute/">前往投稿说明 →</a>
+          </div>
+          <div class="con-mode">
+            <b>登录改整页</b>
+            <span>需要账号</span>
+            <p>重写背景故事、补齐关卡表、整理神器与作者改动。适合愿意持续跟一张图的玩家。</p>
+            <a class="btn btn-ghost" href="/submit/edit/">直接进入编辑 →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel con-panel">
+        <p class="eyebrow"><i></i>流程</p>
+        <h2>一次修改是怎么上线的</h2>
+        <div class="con-steps">
+          <div><b>01</b><div><h3>找到要补的条目</h3><p>从地图详情页的编辑入口进入；或从「资料待补充」清单挑一张图。</p></div></div>
+          <div><b>02</b><div><h3>写清字段与来源</h3><p>能查到的才写，查不到就留空；工坊、视频或服务器配置链接放在来源里。</p></div></div>
+          <div><b>03</b><div><h3>进入审核队列</h3><p>修改不会立刻上线。审核通过后写回站点仓库并重新构建，内容会署上投稿人的昵称。</p></div></div>
+        </div>
+      </section>
+
+      <section class="panel con-panel">
+        <p class="eyebrow"><i></i>可以补什么</p>
+        <h2>不需要一次补全</h2>
+        <div class="con-fields">
+          <span>背景故事</span><span>关卡流程</span><span>神器与道具</span><span>BOSS 机制</span>
+          <span>作者改动</span><span>视频攻略</span><span>别名与叫法</span><span>来源链接</span>
+        </div>
+        <p class="con-rule">原则很简单：查不到的字段宁缺勿假；每条尽量有来源。不同服务器的差异也可以注明。</p>
+      </section>
+    </div>
+
+    <aside class="con-side">
+      <div class="panel con-stat-panel">
+        <p class="eyebrow"><i></i>现在的进度</p>
+        <dl>
+          <div><dt>地图条目</dt><dd>{fmt(maps.length)}</dd></div>
+          <div><dt>资料待补充</dt><dd>{fmt(stubs)}</dd></div>
+          <div><dt>有改动记录的档案</dt><dd>{fmt(archiveCount)}</dd></div>
+          <div><dt>作者改动条目</dt><dd>{fmt(totalChanges)}</dd></div>
+        </dl>
+      </div>
+
+      <div class="panel con-target-panel">
+        <div class="panel-head">
+          <h2>从这些开始</h2>
+          <a href="/lab/ze-gameport/maps/">地图库 →</a>
+        </div>
+        <p class="con-target-note">这些地图订阅量靠前，但资料仍待补充。</p>
+        <div class="con-target-list">
+          {stubTargets.map((map) => (
+            <a href={`/lab/ze-gameport/maps/${map.id}/`}>
+              <img src={map.data.cover} alt="" loading="lazy" decoding="async" />
+              <span>
+                <b>{cleanTitle(map.data.title)}</b>
+                <small>{compact(Number(map.data.workshopSubs ?? 0))} 订阅 · {map.data.difficulty}</small>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="panel con-callout">
+        <b>发现错误？</b>
+        <p>直接在对应地图页点「编辑条目」，或给站长留言。资料站由社区维护，不接商业推广。</p>
+      </div>
+    </aside>
+  </div>
+</LabGameport>
+
+<style>
+  .con-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+  .con-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; margin: 7px 0 7px; }
+  .con-lede { max-width: 680px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+  .con-total { flex: none; text-align: right; }
+  .con-total b { display: block; color: var(--accent); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
+  .con-total span { color: var(--dim); font-size: 11px; }
+  .con-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 17px; align-items: start; }
+  .con-main { display: grid; gap: 14px; }
+  .con-panel { padding: 17px 18px; }
+  .con-panel h2 { font-size: 19px; font-weight: 800; margin: 5px 0 12px; }
+  .con-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .con-mode { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+  .con-mode b { display: block; color: var(--text); font-size: 14px; }
+  .con-mode > span { display: inline-block; margin-top: 3px; color: var(--accent-2); font-size: 11px; }
+  .con-mode p { min-height: 58px; margin: 9px 0 11px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .con-mode .btn { width: 100%; }
+  .con-steps { display: grid; gap: 0; }
+  .con-steps > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 11px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .con-steps > div:first-child { border-top: 0; padding-top: 0; }
+  .con-steps > div > b { color: var(--accent); font-family: var(--font-mono); font-size: 15px; font-weight: 500; }
+  .con-steps h3 { margin: 0 0 3px; font-size: 13px; font-weight: 600; }
+  .con-steps p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .con-fields { display: flex; flex-wrap: wrap; gap: 7px; }
+  .con-fields span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); color: var(--muted); font-size: 12px; }
+  .con-rule { margin-top: 12px; padding-left: 11px; border-left: 2px solid var(--accent); color: var(--dim); font-size: 12px; line-height: 1.75; }
+  .con-side { display: grid; gap: 12px; }
+  .con-stat-panel { padding: 16px; }
+  .con-stat-panel dl { margin: 10px 0 0; }
+  .con-stat-panel dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 12px; }
+  .con-stat-panel dl > div:first-child { border-top: 0; }
+  .con-stat-panel dt { color: var(--dim); }
+  .con-stat-panel dd { margin: 0; color: var(--text); font-family: var(--font-mono); font-size: 12px; }
+  .con-target-panel { padding: 16px; }
+  .con-target-panel .panel-head h2 { margin: 0; font-size: 15px; }
+  .con-target-note { margin: 4px 0 10px; color: var(--dim); font-size: 11px; line-height: 1.6; }
+  .con-target-list { display: grid; gap: 8px; }
+  .con-target-list a { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .con-target-list img { width: 66px; height: 40px; flex: none; object-fit: cover; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); }
+  .con-target-list span { min-width: 0; }
+  .con-target-list b { display: block; color: var(--text); font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .con-target-list a:hover b { color: var(--accent); }
+  .con-target-list small { display: block; margin-top: 2px; color: var(--dim); font-size: 11px; }
+  .con-callout { padding: 15px 16px; }
+  .con-callout b { color: var(--text); font-size: 13px; }
+  .con-callout p { margin-top: 5px; color: var(--dim); font-size: 11.5px; line-height: 1.75; }
+  @media (max-width: 980px) {
+    .con-layout { grid-template-columns: 1fr; }
+    .con-side { grid-template-columns: 1fr 1fr; }
+    .con-callout { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .con-total { display: none; }
+    .con-panel { padding: 14px 12px; }
+    .con-panel h2 { font-size: 17px; }
+    .con-modes { grid-template-columns: 1fr; }
+    .con-mode p { min-height: 0; }
+    .con-side { grid-template-columns: 1fr; }
+  }
+</style>

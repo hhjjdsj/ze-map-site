@@ -1,0 +1,139 @@
+---
+import '../styles/lab/gameport.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: 'home' | 'maps' | 'entity' | 'updates' | 'contribute';
+}
+
+const {
+  title,
+  description = 'ZE 地图资料站：CS2 僵尸逃跑地图、实体数据、作者改动与社区攻略。',
+  active = 'home',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-pagefind-ignore>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/lab/ze-gameport/" aria-label="ZE 地图资料站首页">
+          <span class="brand-mark">ZE</span>
+          <span class="brand-copy"><b>ZE 地图资料站</b><small>CS2 僵尸逃跑 · 地图情报</small></span>
+        </a>
+        <form class="search" action="/lab/ze-gameport/maps/" method="get" role="search">
+          <label class="sr-only" for="gp-header-search">搜索地图</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="gp-header-search" name="q" type="search" placeholder="搜索地图、作者或标签" autocomplete="off" spellcheck="false" />
+          <button class="search-submit" type="submit" aria-label="搜索">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 14 0M13 6l6 6-6 6"></path></svg>
+          </button>
+        </form>
+        <div class="top-actions">
+          <a class="top-link" href="/lab/ze-gameport/contribute/">投稿</a>
+          <a class="login-btn" href="/account/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.4 3.6-5.5 7.5-5.5s6.8 2.1 7.5 5.5"></path></svg>
+            登录
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="app">
+      <aside class="rail" aria-label="主导航">
+        <nav>
+          <a class:list={['rail-item', { active: active === 'home' }]} href="/lab/ze-gameport/" aria-current={active === 'home' ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M10 21v-6h4v6"></path></svg>
+            首页
+          </a>
+          <a class:list={['rail-item', { active: active === 'maps' }]} href="/lab/ze-gameport/maps/" aria-current={active === 'maps' ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+            地图库
+          </a>
+          <a class:list={['rail-item', { active: active === 'entity' }]} href="/lab/ze-gameport/entity/" aria-current={active === 'entity' ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"></path><path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path></svg>
+            实体数据
+          </a>
+          <a class:list={['rail-item', { active: active === 'updates' }]} href="/lab/ze-gameport/updates/" aria-current={active === 'updates' ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path></svg>
+            作者改动
+          </a>
+          <a class:list={['rail-item', { active: active === 'contribute' }]} href="/lab/ze-gameport/contribute/" aria-current={active === 'contribute' ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"></path></svg>
+            投稿
+          </a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <slot />
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark">ZE</span>
+            <span>ZE 地图资料站<small>CS2 僵尸逃跑 · 地图情报</small></span>
+          </div>
+          <p class="footer-note">
+            地图、实体数据与作者改动由社区共同维护；地图版权归原作者所有。
+            数据来自 Steam 创意工坊、地图包解析与社区编辑。
+          </p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <b>浏览</b>
+            <a href="/lab/ze-gameport/maps/">地图库</a>
+            <a href="/lab/ze-gameport/updates/">作者改动</a>
+            <a href="/lab/ze-gameport/entity/">实体数据</a>
+          </div>
+          <div class="footer-col">
+            <b>参与</b>
+            <a href="/lab/ze-gameport/contribute/">投稿与校对</a>
+            <a href="/contributors/">贡献者</a>
+            <a href="/about/">关于本站</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ZE 地图资料站 · 由社区维护 · 非官方资料库</span>
+        <span class="prototype-tag">离线概念 · 未上线</span>
+      </div>
+    </footer>
+
+    <nav class="bottom-nav" aria-label="移动导航">
+      <a class:list={[{ active: active === 'home' }]} href="/lab/ze-gameport/" aria-current={active === 'home' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M10 21v-6h4v6"></path></svg>
+        首页
+      </a>
+      <a class:list={[{ active: active === 'maps' }]} href="/lab/ze-gameport/maps/" aria-current={active === 'maps' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+        地图库
+      </a>
+      <a class:list={[{ active: active === 'entity' }]} href="/lab/ze-gameport/entity/" aria-current={active === 'entity' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"></path><path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path></svg>
+        实体数据
+      </a>
+      <a class:list={[{ active: active === 'updates' }]} href="/lab/ze-gameport/updates/" aria-current={active === 'updates' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path></svg>
+        更新
+      </a>
+      <a class:list={[{ active: active === 'contribute' }]} href="/lab/ze-gameport/contribute/" aria-current={active === 'contribute' ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"></path></svg>
+        投稿
+      </a>
+    </nav>
+  </body>
+</html>

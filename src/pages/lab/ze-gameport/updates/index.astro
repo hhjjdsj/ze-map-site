@@ -1,0 +1,179 @@
+---
+import LabGameport from '../../../../layouts/LabGameport.astro';
+import { getMaps } from '../../../../lib/maps';
+import { changelogFor } from '../../../../lib/changelog';
+
+const maps = await getMaps();
+const fmt = (n: number) => Number(n).toLocaleString('en-US');
+const cleanTitle = (value: string) =>
+  String(value ?? '')
+    .replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const hasChinese = (value: string) => /[\u4e00-\u9fff]/.test(String(value ?? ''));
+const meaningful = (entry: any) => {
+  const text = String(entry?.text ?? '').replace(/\s+/g, '').trim();
+  return text.length >= 10 && !/^update$/i.test(text);
+};
+
+const dateScore = (entry: any) => {
+  if (entry && entry.iso) {
+    const parsed = Date.parse(entry.iso);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  const raw = String(entry?.date ?? '');
+  const match = raw.match(/(?:(\d{4})\s*年\s*)?(\d+)\s*月\s*(\d+)\s*日/);
+  if (!match) return 0;
+  const year = match[1] ? Number(match[1]) : 2026;
+  return year * 10000 + Number(match[2]) * 100 + Number(match[3]);
+};
+const shortDate = (entry: any) => {
+  const raw = String(entry?.date ?? '').replace(/^更新于：/, '');
+  const match = raw.match(/(?:(\d{4})\s*年\s*)?(\d+)\s*月\s*(\d+)\s*日/);
+  if (!match) return raw;
+  return (match[1] ? match[1] + '/' : '') + Number(match[2]) + '/' + Number(match[3]);
+};
+const shortText = (value: string, limit = 420) => {
+  const text = String(value ?? '').replace(/\s+/g, ' ').trim();
+  return text.length > limit ? `${text.slice(0, limit).trim()}…` : text;
+};
+
+let totalEntries = 0;
+let archiveCount = 0;
+const updates: any[] = [];
+for (const map of maps) {
+  const entries = changelogFor(map.data.workshopId);
+  if (!entries.length) continue;
+  archiveCount += 1;
+  totalEntries += entries.length;
+  if (!map.data.cover || !hasChinese(map.data.title)) continue;
+  const latest = entries.find((entry: any) => meaningful(entry));
+  if (!latest) continue;
+  updates.push({
+    map,
+    title: cleanTitle(map.data.title),
+    entry: latest,
+    count: entries.length,
+    score: dateScore(latest),
+  });
+}
+updates.sort((a, b) => b.score - a.score || Number(b.map.data.workshopSubs || 0) - Number(a.map.data.workshopSubs || 0));
+const feed = updates.slice(0, 18);
+const latestDate = feed[0] ? shortDate(feed[0].entry) : '—';
+---
+
+<LabGameport
+  title="作者改动 · ZE 地图资料站"
+  description="CS2 僵尸逃跑地图的作者更新记录，来自 Steam 创意工坊的真实改动。"
+  active="updates"
+>
+  <section class="upd-intro" aria-labelledby="updates-title">
+    <div>
+      <p class="eyebrow"><i></i>作者改动</p>
+      <h1 id="updates-title">最近作者改动</h1>
+      <p class="upd-lede">
+        来自 Steam 创意工坊的真实更新：地图作者调整了什么、修了哪些问题、加了哪些机制。
+        每条记录都能回到对应地图档案查看完整条目。
+      </p>
+    </div>
+    <div class="upd-total"><b>{fmt(archiveCount)}</b><span>个地图有改动记录</span></div>
+  </section>
+
+  <div class="upd-layout">
+    <section class="panel upd-feed" aria-label="最新作者改动">
+      <div class="panel-head">
+        <h2>最新更新</h2>
+        <span class="upd-count">按最近一条改动排序</span>
+      </div>
+      {feed.map((item) => (
+        <article class="upd-item">
+          <a class="upd-thumb" href={`/lab/ze-gameport/maps/${item.map.id}/`} aria-label={`${item.title} 地图详情`}>
+            <img src={item.map.data.cover} alt="" loading="lazy" decoding="async" />
+          </a>
+          <div class="upd-body">
+            <div class="upd-top">
+              <a class="upd-map" href={`/lab/ze-gameport/maps/${item.map.id}/`}>{item.title}</a>
+              <time class="upd-date">{shortDate(item.entry)}</time>
+            </div>
+            <p class="upd-text">{shortText(item.entry.text)}</p>
+            <p class="upd-meta">
+              <span>作者：{String(item.entry.author ?? '').replace(/^作者：/, '').trim() || '未署名'}</span>
+              <span>·</span>
+              <span>共 {item.count} 条改动</span>
+              <span>·</span>
+              <a href={`/lab/ze-gameport/maps/${item.map.id}/`}>查看地图 →</a>
+            </p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <aside class="upd-side">
+      <div class="panel upd-stat-panel">
+        <p class="eyebrow"><i></i>记录范围</p>
+        <dl>
+          <div><dt>有改动记录的地图</dt><dd>{fmt(archiveCount)}</dd></div>
+          <div><dt>改动记录总数</dt><dd>{fmt(totalEntries)}</dd></div>
+          <div><dt>最近抓取到</dt><dd>{latestDate}</dd></div>
+        </dl>
+        <p>记录来自作者在创意工坊更新说明里的内容；部分地图作者没有写过更新说明，或页面暂未抓到。</p>
+        <a class="upd-side-link" href="/lab/ze-gameport/maps/">去地图库找图 →</a>
+      </div>
+      <div class="panel upd-stat-panel upd-quiet">
+        <p class="eyebrow"><i></i>参与维护</p>
+        <h2>发现作者改了但这里没有？</h2>
+        <p>把工坊更新页链接或改动说明补进条目，审核后会写回档案。</p>
+        <a class="btn btn-primary" href="/lab/ze-gameport/contribute/">了解投稿与校对 →</a>
+      </div>
+    </aside>
+  </div>
+</LabGameport>
+
+<style>
+  .upd-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+  .upd-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; margin: 7px 0 7px; }
+  .upd-lede { max-width: 720px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+  .upd-total { flex: none; text-align: right; }
+  .upd-total b { display: block; color: var(--accent); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
+  .upd-total span { color: var(--dim); font-size: 11px; }
+  .upd-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) 300px; gap: 18px; align-items: start; }
+  .upd-feed { padding: 18px 18px 16px; }
+  .upd-count { color: var(--dim); font-size: 11px; }
+  .upd-item { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); }
+  .upd-item:first-of-type { border-top: 0; padding-top: 8px; }
+  .upd-thumb { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); align-self: start; }
+  .upd-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .25s ease; }
+  .upd-thumb:hover img { transform: scale(1.03); }
+  .upd-body { min-width: 0; }
+  .upd-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .upd-map { color: var(--text); font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .upd-map:hover { color: var(--accent); }
+  .upd-date { flex: none; color: var(--accent); font-family: var(--font-mono); font-size: 11px; }
+  .upd-text { display: -webkit-box; margin-top: 5px; overflow: hidden; color: var(--muted); font-size: 12.5px; line-height: 1.7; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+  .upd-meta { display: flex; flex-wrap: wrap; gap: 5px 7px; margin-top: 7px; color: var(--dim); font-size: 11px; }
+  .upd-meta a { color: var(--accent); }
+  .upd-side { display: flex; flex-direction: column; gap: 12px; }
+  .upd-stat-panel { padding: 16px; }
+  .upd-stat-panel dl { margin: 10px 0 12px; }
+  .upd-stat-panel dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 12px; }
+  .upd-stat-panel dl > div:first-child { border-top: 0; }
+  .upd-stat-panel dt { color: var(--dim); }
+  .upd-stat-panel dd { margin: 0; color: var(--text); font-family: var(--font-mono); font-size: 12px; }
+  .upd-stat-panel > p:not(.eyebrow) { color: var(--dim); font-size: 11.5px; line-height: 1.75; }
+  .upd-side-link { display: inline-block; margin-top: 10px; color: var(--accent); font-size: 12px; }
+  .upd-quiet h2 { margin: 6px 0 7px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+  .upd-quiet .btn { margin-top: 12px; }
+  @media (max-width: 980px) {
+    .upd-layout { grid-template-columns: 1fr; }
+    .upd-side { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .upd-total { display: none; }
+    .upd-feed { padding: 14px 12px; }
+    .upd-item { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 12px 0; }
+    .upd-map { font-size: 13.5px; }
+    .upd-text { font-size: 11.5px; -webkit-line-clamp: 4; line-clamp: 4; }
+    .upd-side { grid-template-columns: 1fr; }
+    .upd-stat-panel { padding: 14px; }
+  }
+</style>
