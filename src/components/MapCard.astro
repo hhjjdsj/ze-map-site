@@ -66,13 +66,14 @@ const previewUrl = entitySlug ? `/preview/?map=${entitySlug}` : null;
     <h3>{title}</h3>
     <p class="map-card-en">{titleEn}</p>
     <div class="map-card-meta">
-      {metaBits.length > 0 ? metaBits.map((b, i) => <><span>{b}</span>{i < metaBits.length - 1 && <span>·</span>}</>) : <span>资料待补充</span>}
+      {metaBits.length > 0 ? metaBits.map((b, i) => <><span>{b}</span>{i < metaBits.length - 1 && <span>·</span>}</>) : <span>—</span>}
     </div>
     <div class="map-card-tags">
       {tags.slice(0, 3).map((t: string) => <span class="tag">{t}</span>)}
     </div>
-    {(previewUrl || entityCount || map.data.workshopSubs || map.data.workshopMissing) && (
+    {(previewUrl || entityCount || map.data.workshopSubs || map.data.workshopMissing || stub) && (
       <div class="map-card-flags">
+        {stub && <span class="map-flag">资料待补充</span>}
         {previewUrl && (
           <a class="preview-btn" href={previewUrl} target="_blank" rel="noopener" title="在新标签页打开实体预览">
             🧊 实体预览 <span class="pb-arrow">↗</span>

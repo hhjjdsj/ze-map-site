@@ -18,6 +18,7 @@ const entities = maps.reduce((a, m) => a + (m.data.entityCount ?? 0), 0);
 // cwd 变成 /bundle，会直接构建失败（2026-09-23 线上部署失败的根因）。
 const allMaps = catalog.count;
 const bakedMaps = catalog.maps.filter((m) => m.source === BAKED_SOURCE && !m.alt).length;
+const snapshotMaps = allMaps - bakedMaps;
 ---
 
 <BaseLayout title="关于 | ZE 地图资料站" description="ZE 地图资料站：僵尸逃跑地图中文资料库，数据来源与说明。">
@@ -59,10 +60,10 @@ const bakedMaps = catalog.maps.filter((m) => m.source === BAKED_SOURCE && !m.alt
       <ul>
         <li>地图条目 <b>{maps.length}</b> 张（僵尸逃跑），其中 <b>{withEntities}</b> 张带实体预览</li>
         <li>这些条目的实体数据合计 <b>{entities.toLocaleString('en-US')}</b> 个</li>
-        <li><b>{withSubs}</b> 张关联到 Steam 创意工坊条目（含发布时间与订阅数）</li>
+        <li><b>{maps.length}</b> 张地图都关联了 Steam 创意工坊条目；其中 <b>{withSubs}</b> 张抓到订阅数与发布时间</li>
         <li>其中 <b>{stub}</b> 张仍标注「资料待补充」——剧情、作者、难度、攻略等欢迎社区补全</li>
         <li>
-          <a href="/preview/">实体预览工具</a>覆盖其中 <b>{allMaps}</b> 张、合计
+          <a href="/preview/">实体预览工具</a>覆盖其中 <b>{allMaps}</b> 张带实体数据的地图、合计
           <b>{catalog.meta.entities_all.toLocaleString('en-US')}</b> 个实体；
           没有实体数据的图（例如工坊已下架、地图包内没有实体定义）会在该图条目里写明原因。
         </li>
@@ -71,7 +72,8 @@ const bakedMaps = catalog.maps.filter((m) => m.source === BAKED_SOURCE && !m.alt
       <h3>数据来源</h3>
       <ul>
         <li>
-          <b>实体数据</b>：{bakedMaps} 张从 Steam 创意工坊地图包解析；其余保留已入库的历史服务端实体快照。
+          <b>实体数据</b>：实体分片来源为 <b>{bakedMaps}</b> 张 Steam 创意工坊地图包解析，另有
+          <b>{snapshotMaps}</b> 张沿用已入库的历史服务端快照。
           坐标为 Source 单位；有模型碰撞壳的实体使用真实包围盒，无包围盒的实体使用典型尺寸。
         </li>
         <li>

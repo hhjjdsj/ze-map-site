@@ -66,7 +66,7 @@ const terrCount = (() => {
   }
 })();
 
-const desc = `CS2 僵尸逃跑地图实体预览：传送门、可破坏物、机关、危险区、关卡分层的 2D/3D 可视化，收录 ${catalog.count} 张地图${terrCount ? `，其中 ${terrCount} 张带真实碰撞地形` : ''}。`;
+const desc = `CS2 僵尸逃跑地图实体预览：传送门、可破坏物、机关、危险区、关卡分层的 2D/3D 可视化，覆盖 ${catalog.count} 张带实体数据的地图${terrCount ? `，其中 ${terrCount} 套工坊地形可直接加载` : ''}。`;
 ---
 
 <!doctype html>
@@ -95,7 +95,7 @@ const desc = `CS2 僵尸逃跑地图实体预览：传送门、可破坏物、�
 
 <header>
   <h1>🗺️ 地图实体预览</h1>
-  <div class="sub">可破坏物 · 传送门 · 机关 · 危险区{terrCount ? ` · ${terrCount} 张真实碰撞地形` : ''}</div>
+  <div class="sub">可破坏物 · 传送门 · 机关 · 危险区{terrCount ? ` · ${terrCount} 套真实碰撞地形` : ''}</div>
   <div class="badges" id="hbadges"></div>
   <a class="back" href="/maps/">← 返回地图库</a>
 </header>

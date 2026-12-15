@@ -16,7 +16,7 @@ const withData = maps.filter((m) => m.data.entitySlug).length;
 const stubCount = maps.filter((m) => m.data.stub).length;
 ---
 
-<BaseLayout title="地图库 | ZE 地图资料站" description={`ZE 僵尸逃跑地图库，共收录 ${maps.length} 张地图，含实体分布与 3D 预览。`}>
+<BaseLayout title="地图库 | ZE 地图资料站" description={`ZE 僵尸逃跑地图库，共收录 ${maps.length} 张地图，其中 ${withData} 张带实体数据与 3D 预览。`}>
   <section class="hero" style="padding: 70px 0 30px;">
     <div class="container">
       <div class="hero-badge">Map Library</div>

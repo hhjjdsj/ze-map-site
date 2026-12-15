@@ -2627,7 +2627,7 @@ $('ltoggle').addEventListener('click', ()=>{ $('layers').style.display='flex'; $
   }
   const meta = CATALOG.meta || {};
   $('hbadges').innerHTML =
-    `<span class="badge">${CATALOG.count} 张地图（全部模式）</span>` +
+    `<span class="badge">${CATALOG.count} 张带实体数据</span>` +
     (meta.entities_all ? `<span class="badge">${fmt(meta.entities_all)} 实体</span>` : '') +
     (meta.entities_kept ? `<span class="badge">${fmt(meta.entities_kept)} 可绘点</span>` : '') +
     `<span class="badge">${(CATALOG.groups||[]).length} 个图层</span>` +
