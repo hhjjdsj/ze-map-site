@@ -29,14 +29,14 @@ for (const map of maps) {
 
 <LabGameport
   title="地图库 · ZE 地图资料站"
-  description="按难度、标签与订阅数浏览 CS2 僵尸逃跑地图。"
+  description="按难度、标签与订阅数挑 CS2 僵尸逃跑地图。"
   active="maps"
 >
   <section class="lib-intro">
     <div>
-      <p class="eyebrow"><i></i>地图库</p>
+      <p class="eyebrow"><i></i>ZE 地图档案</p>
       <h1>地图库</h1>
-      <p class="lib-lede">从 {fmt(maps.length)} 张 CS2 僵尸逃跑地图里找下一张。按标签、难度或订阅数筛选，点进任意一张看它的关卡、作者改动与实体数据。</p>
+      <p class="lib-lede">想跑哪张，按难度、标签或订阅数挑一张。点进去能看关卡、作者改动和实体数据。</p>
     </div>
     <div class="lib-total"><b>{fmt(maps.length)}</b><span>张地图</span></div>
   </section>
@@ -83,6 +83,7 @@ for (const map of maps) {
     <p id="lib-result" class="lib-result" aria-live="polite">正在读取地图数据…</p>
     <button type="button" id="lib-clear" class="lib-clear" hidden>清除筛选</button>
   </div>
+  <h2 class="sr-only">地图列表</h2>
 
   <div id="lib-state" class="lib-state" role="status" aria-live="polite">
     <span class="lib-spinner" aria-hidden="true"></span>
@@ -95,7 +96,7 @@ for (const map of maps) {
     <button type="button" id="lib-more" class="btn btn-ghost" hidden>加载更多</button>
   </div>
 
-  <p class="lib-footnote">数据来源：Steam 创意工坊与本地地图包解析。排序依据当前数据集，不包含任何虚构的评分或在线人数。</p>
+  <p class="lib-footnote">数据来自 Steam 创意工坊与地图包解析。</p>
 </LabGameport>
 
 <script is:inline>
@@ -224,7 +225,7 @@ for (const map of maps) {
       grid.hidden = true;
       moreBtn.hidden = true;
       resultEl.textContent = '筛选出 0 张';
-      stateEl.innerHTML = `<div class="lib-empty"><b>没有找到符合条件的地图</b><span>换个标签或关键词试试。</span><button type="button" class="btn btn-ghost" id="lib-empty-clear">清除筛选</button></div>`;
+      stateEl.innerHTML = `<div class="lib-empty"><b>没找到符合条件的图</b><span>换个标签或关键词试试。</span><button type="button" class="btn btn-ghost" id="lib-empty-clear">清除筛选</button></div>`;
       stateEl.hidden = false;
       const emptyClear = document.getElementById('lib-empty-clear');
       if (emptyClear) emptyClear.addEventListener('click', clearFilters);
@@ -271,7 +272,7 @@ for (const map of maps) {
     } catch (error) {
       grid.innerHTML = '';
       grid.hidden = true;
-      stateEl.innerHTML = `<div class="lib-empty"><b>地图数据没有加载成功</b><span>这可能是本地数据文件的问题。</span><button type="button" class="btn btn-ghost" id="lib-retry">重新读取</button></div>`;
+      stateEl.innerHTML = `<div class="lib-empty"><b>地图数据没加载出来</b><span>可以再读一次试试。</span><button type="button" class="btn btn-ghost" id="lib-retry">重新读取</button></div>`;
       stateEl.hidden = false;
       resultEl.textContent = '加载失败';
       bindRetry();
@@ -329,10 +330,10 @@ for (const map of maps) {
 
 <style is:global>
   .lib-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
-  .lib-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; margin: 7px 0 7px; }
+  .lib-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: 0; font-weight: 800; margin: 7px 0 7px; }
   .lib-lede { max-width: 720px; color: var(--muted); font-size: 13px; line-height: 1.75; }
   .lib-total { flex: none; text-align: right; }
-  .lib-total b { display: block; color: var(--accent); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
+  .lib-total b { display: block; color: var(--accent-2); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
   .lib-total span { color: var(--dim); font-size: 11px; }
   .lib-toolbar {
     padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 14px;
@@ -347,13 +348,13 @@ for (const map of maps) {
     height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px;
     background: transparent; color: var(--muted); font-size: 12px; white-space: nowrap;
   }
-  .lib-toggle:hover { border-color: rgba(255, 158, 44, 0.38); color: var(--text); }
-  .lib-toggle.is-on { background: var(--accent-soft); border-color: rgba(255, 158, 44, 0.42); color: var(--accent); font-weight: 600; }
+  .lib-toggle:hover { border-color: rgba(211, 244, 92, 0.38); color: var(--text); }
+  .lib-toggle.is-on { background: var(--accent-2-soft); border-color: rgba(211, 244, 92, 0.42); color: var(--accent-2); font-weight: 600; }
   .lib-control {
     display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px;
     border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--muted);
   }
-  .lib-control:focus-within { border-color: rgba(255, 158, 44, 0.5); }
+  .lib-control:focus-within { border-color: rgba(211, 244, 92, 0.5); }
   .lib-control svg { width: 15px; height: 15px; flex: none; color: var(--dim); }
   .lib-control input, .lib-control select {
     border: 0; outline: none; background: transparent; color: var(--text); font-size: 12px; min-width: 0;
@@ -383,7 +384,7 @@ for (const map of maps) {
   .lib-footnote { margin-top: 28px; color: var(--dim); font-size: 11px; line-height: 1.7; }
   .map-cover .cover-fallback {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    padding: 12px; background: linear-gradient(135deg, #1c232c, #12171e); color: var(--dim);
+    padding: 12px; background: linear-gradient(135deg, #1b2a22, #111813); color: var(--dim);
     font-family: var(--font-mono); font-size: 11px; text-align: center;
   }
   @media (max-width: 1120px) {

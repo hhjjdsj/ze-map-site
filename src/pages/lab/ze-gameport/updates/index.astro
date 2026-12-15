@@ -72,8 +72,7 @@ const latestDate = feed[0] ? shortDate(feed[0].entry) : '—';
       <p class="eyebrow"><i></i>作者改动</p>
       <h1 id="updates-title">最近作者改动</h1>
       <p class="upd-lede">
-        来自 Steam 创意工坊的真实更新：地图作者调整了什么、修了哪些问题、加了哪些机制。
-        每条记录都能回到对应地图档案查看完整条目。
+        作者在工坊更新说明里写了什么，这里就记什么。修了什么、加了什么，点进地图能看到完整条目。
       </p>
     </div>
     <div class="upd-total"><b>{fmt(archiveCount)}</b><span>个地图有改动记录</span></div>
@@ -121,7 +120,7 @@ const latestDate = feed[0] ? shortDate(feed[0].entry) : '—';
       </div>
       <div class="panel upd-stat-panel upd-quiet">
         <p class="eyebrow"><i></i>参与维护</p>
-        <h2>发现作者改了但这里没有？</h2>
+        <h2>作者改了工坊，这里没记到？</h2>
         <p>把工坊更新页链接或改动说明补进条目，审核后会写回档案。</p>
         <a class="btn btn-primary" href="/lab/ze-gameport/contribute/">了解投稿与校对 →</a>
       </div>
@@ -131,10 +130,10 @@ const latestDate = feed[0] ? shortDate(feed[0].entry) : '—';
 
 <style>
   .upd-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
-  .upd-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; margin: 7px 0 7px; }
+  .upd-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: 0; font-weight: 800; margin: 7px 0 7px; }
   .upd-lede { max-width: 720px; color: var(--muted); font-size: 13px; line-height: 1.8; }
   .upd-total { flex: none; text-align: right; }
-  .upd-total b { display: block; color: var(--accent); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
+  .upd-total b { display: block; color: var(--accent-2); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
   .upd-total span { color: var(--dim); font-size: 11px; }
   .upd-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) 300px; gap: 18px; align-items: start; }
   .upd-feed { padding: 18px 18px 16px; }
@@ -147,8 +146,8 @@ const latestDate = feed[0] ? shortDate(feed[0].entry) : '—';
   .upd-body { min-width: 0; }
   .upd-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .upd-map { color: var(--text); font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .upd-map:hover { color: var(--accent); }
-  .upd-date { flex: none; color: var(--accent); font-family: var(--font-mono); font-size: 11px; }
+  .upd-map:hover { color: var(--accent-2); }
+  .upd-date { flex: none; color: var(--accent-2); font-family: var(--font-mono); font-size: 11px; }
   .upd-text { display: -webkit-box; margin-top: 5px; overflow: hidden; color: var(--muted); font-size: 12.5px; line-height: 1.7; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
   .upd-meta { display: flex; flex-wrap: wrap; gap: 5px 7px; margin-top: 7px; color: var(--dim); font-size: 11px; }
   .upd-meta a { color: var(--accent); }

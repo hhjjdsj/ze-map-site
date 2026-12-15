@@ -40,19 +40,19 @@ const stubTargets = maps
   <section class="con-intro" aria-labelledby="contribute-title">
     <div>
       <p class="eyebrow"><i></i>投稿与校对</p>
-      <h1 id="contribute-title">把缺的那一块补上</h1>
+      <h1 id="contribute-title">你知道的，补一句就行。</h1>
       <p class="con-lede">
         地图、神器、关卡、作者改动和视频，都是玩家一条条补起来的。
-        不需要很会写文档：会补一项，就可以开始。
+        不用很会写文档，会补一项就能开始。
       </p>
     </div>
-    <div class="con-total"><b>{fmt(stubs)}</b><span>张地图待补充</span></div>
+    <div class="con-total"><b>{fmt(stubs)}</b><span>张图还缺资料</span></div>
   </section>
 
   <div class="con-layout">
     <div class="con-main">
       <section class="panel con-panel">
-        <p class="eyebrow"><i></i>两种参与方式</p>
+        <p class="eyebrow"><i></i>两种补法</p>
         <h2>补一条，或改一整页</h2>
         <div class="con-modes">
           <div class="con-mode">
@@ -72,11 +72,11 @@ const stubTargets = maps
 
       <section class="panel con-panel">
         <p class="eyebrow"><i></i>流程</p>
-        <h2>一次修改是怎么上线的</h2>
+        <h2>补完之后会发生什么</h2>
         <div class="con-steps">
           <div><b>01</b><div><h3>找到要补的条目</h3><p>从地图详情页的编辑入口进入；或从「资料待补充」清单挑一张图。</p></div></div>
           <div><b>02</b><div><h3>写清字段与来源</h3><p>能查到的才写，查不到就留空；工坊、视频或服务器配置链接放在来源里。</p></div></div>
-          <div><b>03</b><div><h3>进入审核队列</h3><p>修改不会立刻上线。审核通过后写回站点仓库并重新构建，内容会署上投稿人的昵称。</p></div></div>
+          <div><b>03</b><div><h3>进入审核队列</h3><p>不会立刻上线。审核通过后写回站点，通常几分钟后可见，并署上你的昵称。</p></div></div>
         </div>
       </section>
 
@@ -107,7 +107,7 @@ const stubTargets = maps
           <h2>从这些开始</h2>
           <a href="/lab/ze-gameport/maps/">地图库 →</a>
         </div>
-        <p class="con-target-note">这些地图订阅量靠前，但资料仍待补充。</p>
+        <p class="con-target-note">这些地图订阅量靠前，但资料还没补全。</p>
         <div class="con-target-list">
           {stubTargets.map((map) => (
             <a href={`/lab/ze-gameport/maps/${map.id}/`}>
@@ -131,10 +131,10 @@ const stubTargets = maps
 
 <style>
   .con-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
-  .con-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; margin: 7px 0 7px; }
+  .con-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: 0; font-weight: 800; margin: 7px 0 7px; }
   .con-lede { max-width: 680px; color: var(--muted); font-size: 13px; line-height: 1.8; }
   .con-total { flex: none; text-align: right; }
-  .con-total b { display: block; color: var(--accent); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
+  .con-total b { display: block; color: var(--accent-2); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
   .con-total span { color: var(--dim); font-size: 11px; }
   .con-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 17px; align-items: start; }
   .con-main { display: grid; gap: 14px; }
@@ -149,12 +149,12 @@ const stubTargets = maps
   .con-steps { display: grid; gap: 0; }
   .con-steps > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 11px; padding: 12px 0; border-top: 1px solid var(--line); }
   .con-steps > div:first-child { border-top: 0; padding-top: 0; }
-  .con-steps > div > b { color: var(--accent); font-family: var(--font-mono); font-size: 15px; font-weight: 500; }
+  .con-steps > div > b { color: var(--accent-2); font-family: var(--font-mono); font-size: 15px; font-weight: 500; }
   .con-steps h3 { margin: 0 0 3px; font-size: 13px; font-weight: 600; }
   .con-steps p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
   .con-fields { display: flex; flex-wrap: wrap; gap: 7px; }
   .con-fields span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); color: var(--muted); font-size: 12px; }
-  .con-rule { margin-top: 12px; padding-left: 11px; border-left: 2px solid var(--accent); color: var(--dim); font-size: 12px; line-height: 1.75; }
+  .con-rule { margin-top: 12px; padding-left: 11px; border-left: 2px solid var(--accent-2); color: var(--dim); font-size: 12px; line-height: 1.75; }
   .con-side { display: grid; gap: 12px; }
   .con-stat-panel { padding: 16px; }
   .con-stat-panel dl { margin: 10px 0 0; }
@@ -170,7 +170,7 @@ const stubTargets = maps
   .con-target-list img { width: 66px; height: 40px; flex: none; object-fit: cover; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); }
   .con-target-list span { min-width: 0; }
   .con-target-list b { display: block; color: var(--text); font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .con-target-list a:hover b { color: var(--accent); }
+  .con-target-list a:hover b { color: var(--accent-2); }
   .con-target-list small { display: block; margin-top: 2px; color: var(--dim); font-size: 11px; }
   .con-callout { padding: 15px 16px; }
   .con-callout b { color: var(--text); font-size: 13px; }

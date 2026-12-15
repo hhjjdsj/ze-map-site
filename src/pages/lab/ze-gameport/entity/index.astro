@@ -69,27 +69,27 @@ const topMaps = [...maps]
 >
   <section class="ent-intro" aria-labelledby="entity-title">
     <div>
-      <p class="eyebrow"><i></i>实体数据</p>
-      <h1 id="entity-title">看懂地图的结构</h1>
+      <p class="eyebrow"><i></i>实体预览</p>
+      <h1 id="entity-title">进图前，先看清结构</h1>
       <p class="ent-lede">
-        地图不只是图片。从 Steam 工坊地图包里解析出的传送门、机关、可破坏物、路径点与危险区，
-        保留原始空间关系，可按关卡查看 3D / 平面视图。
+        从 Steam 工坊地图包里解析出的传送门、机关、危险区、路径点，按原来的空间位置放在一起。
+        可以分关卡看 3D 和平面视图。
       </p>
     </div>
-    <div class="ent-total"><b>{fmt(withEntities)}</b><span>张地图带实体数据</span></div>
+    <div class="ent-total"><b>{fmt(withEntities)}</b><span>张地图能翻实体</span></div>
   </section>
 
   <section class="ent-hero" aria-label="实体预览工具">
     <figure class="ent-shot">
       <img src="/images/lab/ze-gameport/preview.png" alt="实体预览工具实际界面：三眼的 3D 结构、图层与关卡筛选" fetchpriority="high" decoding="async" />
-      <span class="pill edit ent-shot-label">实际界面 · ze_three_eyes</span>
+      <span class="pill edit ent-shot-label">实机预览 · 三眼</span>
     </figure>
     <div class="ent-hero-copy">
-      <p class="eyebrow"><i></i>地图结构 · 3D / 平面</p>
-      <h2>把地图拆开看。</h2>
+      <p class="eyebrow"><i></i>按关卡 · 3D / 平面</p>
+      <h2>传送门去哪、机关在哪</h2>
       <p>
-        在实体预览里旋转、筛选、分关卡查看地图结构，导出当前视角的 PNG。
-        数据来自已解析的工坊地图包，坐标与来源保持一致。
+        在实体预览里旋转、筛选、分关卡查看，也能导出当前视角的 PNG。
+        开跑之前，先把结构看明白。
       </p>
       <div class="ent-stats">
         <div class="fact"><b>{fmt(terrainCount)}</b><span>套真实碰撞地形</span></div>
@@ -107,7 +107,7 @@ const topMaps = [...maps]
   <section class="ent-section" aria-labelledby="entity-chart-title">
     <div class="section-head">
       <div class="section-title">
-        <h2 id="entity-chart-title">实体类型分布</h2>
+        <h2 id="entity-chart-title">实体构成</h2>
         <span class="section-count">{fmt(rows.length)} 张带实体数据的 ZE 地图</span>
       </div>
     </div>
@@ -150,8 +150,8 @@ const topMaps = [...maps]
 
   <section class="ent-note">
     <div>
-      <p class="eyebrow"><i></i>关于这些数字</p>
-      <h2>实体总数、可绘点位和地形包不是同一个口径。</h2>
+      <p class="eyebrow"><i></i>口径说明</p>
+      <h2>几个数字不是一回事。</h2>
       <p>
         实体总数是地图里记录的实体实例数；可绘点位是可以在预览里渲染的点位；
         地形按工坊 ID 去重统计（{fmt(terrainCount)} 套），和实体总数、可绘点位不是同一个口径。
@@ -164,16 +164,16 @@ const topMaps = [...maps]
 
 <style>
   .ent-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
-  .ent-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; margin: 7px 0 7px; }
+  .ent-intro h1 { font-size: clamp(27px, 2.6vw, 36px); line-height: 1.2; letter-spacing: 0; font-weight: 800; margin: 7px 0 7px; }
   .ent-lede { max-width: 700px; color: var(--muted); font-size: 13px; line-height: 1.8; }
   .ent-total { flex: none; text-align: right; }
-  .ent-total b { display: block; color: var(--accent); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
+  .ent-total b { display: block; color: var(--accent-2); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
   .ent-total span { color: var(--dim); font-size: 11px; }
   .ent-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: center; }
   .ent-shot { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: #080a0d; }
   .ent-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
   .ent-shot-label { position: absolute; left: 12px; top: 12px; }
-  .ent-hero-copy h2 { font-size: clamp(25px, 2.5vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin: 7px 0 10px; line-height: 1.25; }
+  .ent-hero-copy h2 { font-size: clamp(25px, 2.5vw, 34px); font-weight: 800; letter-spacing: 0; margin: 7px 0 10px; line-height: 1.25; }
   .ent-hero-copy > p { color: var(--muted); font-size: 13px; line-height: 1.85; }
   .ent-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 14px; }
   .ent-actions { display: flex; flex-wrap: wrap; gap: 9px; }
@@ -186,7 +186,7 @@ const topMaps = [...maps]
   .ent-bar-row > span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ent-bar-row > b { color: var(--text); font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-align: right; }
   .ent-bar-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
-  .ent-bar-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff9e2c, #ffc46a); }
+  .ent-bar-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c6ea47, #e5ff86); }
   .ent-chart-note { margin-top: 14px; color: var(--dim); font-size: 11px; line-height: 1.6; }
   .ent-top-panel { padding: 16px 18px; }
   .ent-top-list { display: grid; gap: 2px; }
