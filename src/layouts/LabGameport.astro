@@ -24,6 +24,17 @@ const {
     <meta name="description" content={description} />
     <link rel="preload" href="/fonts/smiley-sans/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (() => {
+        try {
+          const theme = new URLSearchParams(location.search).get('theme');
+          if (theme === 'light' || theme === 'dark') localStorage.setItem('ze-gameport-theme', theme);
+          document.documentElement.dataset.theme = localStorage.getItem('ze-gameport-theme') || 'dark';
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
   </head>
   <body data-pagefind-ignore>
     <header class="topbar">
@@ -35,13 +46,17 @@ const {
         <form class="search" action="/lab/ze-gameport/maps/" method="get" role="search">
           <label class="sr-only" for="gp-header-search">搜索地图</label>
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-          <input id="gp-header-search" name="q" type="search" placeholder="搜索地图、作者或标签" autocomplete="off" spellcheck="false" />
+          <input id="gp-header-search" name="q" type="search" placeholder="搜索地图" autocomplete="off" spellcheck="false" />
           <button class="search-submit" type="submit" aria-label="搜索">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 14 0M13 6l6 6-6 6"></path></svg>
           </button>
         </form>
         <div class="top-actions">
           <a class="top-link" href="/lab/ze-gameport/contribute/">投稿</a>
+          <button class="theme-toggle" id="gp-theme-toggle" type="button" aria-label="切换到白色主题" title="切换到白色主题">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path></svg>
+          </button>
           <a class="login-btn" href="/account/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.4 3.6-5.5 7.5-5.5s6.8 2.1 7.5 5.5"></path></svg>
             登录
@@ -135,5 +150,27 @@ const {
         投稿
       </a>
     </nav>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const button = document.getElementById('gp-theme-toggle');
+        const update = () => {
+          if (!button) return;
+          const label = root.dataset.theme === 'light' ? '切换到深色主题' : '切换到白色主题';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        };
+        update();
+        if (button) {
+          button.addEventListener('click', () => {
+            root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+            try {
+              localStorage.setItem('ze-gameport-theme', root.dataset.theme);
+            } catch {}
+            update();
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

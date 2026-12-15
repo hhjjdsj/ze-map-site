@@ -167,7 +167,7 @@ const topMaps = [...maps]
   .ent-total b { display: block; color: var(--accent-2); font-family: var(--font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
   .ent-total span { color: var(--dim); font-size: 11px; }
   .ent-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: center; }
-  .ent-shot { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: #080a0d; }
+  .ent-shot { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--bg-soft); }
   .ent-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
   .ent-shot-label { position: absolute; left: 12px; top: 12px; }
   .ent-hero-copy h2 { font-size: clamp(25px, 2.5vw, 34px); font-weight: 800; letter-spacing: 0; margin: 7px 0 10px; line-height: 1.25; }
@@ -182,8 +182,8 @@ const topMaps = [...maps]
   .ent-bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 62px; align-items: center; gap: 10px; font-size: 12px; }
   .ent-bar-row > span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ent-bar-row > b { color: var(--text); font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-align: right; }
-  .ent-bar-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
-  .ent-bar-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c6ea47, #e5ff86); }
+  .ent-bar-track { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+  .ent-bar-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-2), color-mix(in srgb, var(--accent-2) 55%, #fff)); }
   .ent-chart-note { margin-top: 14px; color: var(--dim); font-size: 11px; line-height: 1.6; }
   .ent-top-panel { padding: 16px 18px; }
   .ent-top-list { display: grid; gap: 2px; }
