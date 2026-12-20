@@ -11,10 +11,9 @@ const cleanTitle = (value: string) =>
     .replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '')
     .replace(/\s+/g, ' ')
     .trim();
-const hasChinese = (value: string) => /[\u4e00-\u9fff]/.test(String(value ?? ''));
 const meaningful = (entry: any) => {
   const text = String(entry?.text ?? '').replace(/\s+/g, '').trim();
-  return text.length >= 10 && !/^update$/i.test(text);
+  return text.length >= 4 && !/^update$/i.test(text);
 };
 
 const dateScore = (entry: any) => {
@@ -47,7 +46,7 @@ for (const map of maps) {
   if (!entries.length) continue;
   archiveCount += 1;
   totalEntries += entries.length;
-  if (!map.data.cover || !hasChinese(map.data.title)) continue;
+  if (!map.data.cover) continue;
   const latest = entries.find((entry: any) => meaningful(entry));
   if (!latest) continue;
   updates.push({

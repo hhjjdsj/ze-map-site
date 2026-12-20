@@ -2,10 +2,9 @@
 import LabGameport from '../../../layouts/LabGameport.astro';
 import { getMaps } from '../../../lib/maps';
 import { cardCover } from '../../../lib/cover-thumbs';
+import { changelogFor } from '../../../lib/changelog';
 import catalog from '../../../../public/entity/catalog.json';
 import terrManifest from '../../../../data/terr-manifest.json';
-// 离线原型：作者改动样本取自 data/workshop-changelog 的真实条目；正式上线应改为构建期生成。
-import changelog from '../../../data/lab/ze-gameport-changelog.json';
 
 const maps = await getMaps();
 const fmt = (n: number) => Number(n).toLocaleString('en-US');
@@ -81,16 +80,51 @@ const topTags = [...tagCount.entries()]
   .sort((a, b) => b[1] - a[1])
   .slice(0, 8);
 
-const updates = changelog.entries.map((entry) => {
-  const map = find(entry.slug);
-  const match = entry.date.match(/(\d+)\s*月\s*(\d+)\s*日/);
-  return {
-    ...entry,
-    title: map?.data.title ? cleanTitle(map.data.title) : cleanTitle(entry.title),
-    cover: map?.data.cover ? cardCover(map.data.cover) ?? '' : '',
-    dateShort: match ? `${Number(match[1])}/${Number(match[2])}` : entry.date,
-  };
-});
+const dateScore = (entry: any) => {
+  if (entry?.iso) {
+    const parsed = Date.parse(entry.iso);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  const match = String(entry?.date ?? '').match(/(?:(\d{4})\s*年\s*)?(\d+)\s*月\s*(\d+)\s*日/);
+  if (!match) return 0;
+  const year = match[1] ? Number(match[1]) : 2026;
+  return year * 10000 + Number(match[2]) * 100 + Number(match[3]);
+};
+const shortDate = (entry: any) => {
+  const raw = String(entry?.date ?? '').replace(/^更新于：/, '');
+  const match = raw.match(/(?:(\d{4})\s*年\s*)?(\d+)\s*月\s*(\d+)\s*日/);
+  if (!match) return raw;
+  return (match[1] ? match[1] + '/' : '') + Number(match[2]) + '/' + Number(match[3]);
+};
+const meaningful = (entry: any) => {
+  const text = String(entry?.text ?? '').replace(/\s+/g, '').trim();
+  return text.length >= 4 && !/^update$/i.test(text);
+};
+
+let archiveCount = 0;
+let totalChanges = 0;
+const changeFeed: any[] = [];
+for (const map of maps) {
+  const entries = changelogFor(map.data.workshopId);
+  if (!entries.length) continue;
+  archiveCount += 1;
+  totalChanges += entries.length;
+  if (!map.data.cover) continue;
+  const latestEntry = entries.find((entry: any) => meaningful(entry));
+  if (!latestEntry) continue;
+  changeFeed.push({
+    map,
+    title: cleanTitle(map.data.title),
+    cover: cardCover(map.data.cover) ?? '',
+    text: latestEntry.text,
+    author: latestEntry.author,
+    count: entries.length,
+    dateShort: shortDate(latestEntry),
+    score: dateScore(latestEntry),
+  });
+}
+changeFeed.sort((a, b) => b.score - a.score || Number(b.map.data.workshopSubs || 0) - Number(a.map.data.workshopSubs || 0));
+const updates = changeFeed.slice(0, 5);
 ---
 
 <LabGameport
@@ -103,7 +137,7 @@ const updates = changelog.entries.map((entry) => {
       <p class="eyebrow"><i></i>ZE 地图资料站</p>
       <h1 id="page-title">CS2 <em>僵尸逃跑</em>地图</h1>
       <p class="intro-lede">
-        <b>{fmt(maps.length)}</b> 张地图<i>·</i><b>{fmt(withEntities)}</b> 张带实体数据<i>·</i><b>{fmt(changelog.stats.total)}</b> 条作者改动<i>·</i><b>{fmt(stubs)}</b> 张资料待补充
+        <b>{fmt(maps.length)}</b> 张地图<i>·</i><b>{fmt(withEntities)}</b> 张带实体数据<i>·</i><b>{fmt(totalChanges)}</b> 条作者改动<i>·</i><b>{fmt(stubs)}</b> 张资料待补充
       </p>
     </div>
     <span class="data-chip"><i></i>更新 {latest}</span>
@@ -217,7 +251,7 @@ const updates = changelog.entries.map((entry) => {
       {updates.map((item) => (
         <div class="change-item">
           {item.cover ? (
-            <a class="change-thumb" href={`/lab/ze-gameport/maps/${item.slug}/`} aria-label={`${item.title} 地图详情`}>
+            <a class="change-thumb" href={`/lab/ze-gameport/maps/${item.map.id}/`} aria-label={`${item.title} 地图详情`}>
               <img src={item.cover} alt="" loading="lazy" decoding="async" />
             </a>
           ) : (
@@ -225,7 +259,7 @@ const updates = changelog.entries.map((entry) => {
           )}
           <div class="change-body">
             <div class="change-top">
-              <a class="change-map" href={`/lab/ze-gameport/maps/${item.slug}/`}>{item.title}</a>
+              <a class="change-map" href={`/lab/ze-gameport/maps/${item.map.id}/`}>{item.title}</a>
               <span class="change-date">{item.dateShort}</span>
             </div>
             <p class="change-text">{item.text}</p>
@@ -267,8 +301,8 @@ const updates = changelog.entries.map((entry) => {
     </div>
     <div class="community-stats">
       <div class="community-stat"><b>{fmt(stubs)}</b><span>待补充</span></div>
-      <div class="community-stat"><b>{fmt(changelog.stats.nonEmpty)}</b><span>改动档案</span></div>
-      <div class="community-stat"><b>{fmt(changelog.stats.total)}</b><span>条改动记录</span></div>
+          <div class="community-stat"><b>{fmt(archiveCount)}</b><span>改动档案</span></div>
+          <div class="community-stat"><b>{fmt(totalChanges)}</b><span>条改动记录</span></div>
     </div>
     <div class="community-actions">
       <a class="btn btn-primary" href="/lab/ze-gameport/contribute/">参与校对</a>

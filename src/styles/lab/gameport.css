@@ -16,6 +16,10 @@
         --surface-3: #1c2b24;
         --line: rgba(214, 255, 180, 0.09);
         --line-strong: rgba(214, 255, 180, 0.18);
+        --panel: var(--surface);
+        --panel-2: var(--surface-2);
+        --border: var(--line);
+        --border-2: var(--line-strong);
         --chrome-bg: rgba(9, 14, 12, 0.88);
         --chrome-bg-strong: rgba(9, 14, 12, 0.94);
         --hover-bg: rgba(255, 255, 255, 0.045);
@@ -32,6 +36,18 @@
         --accent-2-soft: rgba(211, 244, 92, 0.13);
         --cyan: #73dfe8;
         --danger: #ff7272;
+        --doc-red: #ff7b72;
+        --doc-orange: #ffa657;
+        --doc-amber: #e3b341;
+        --doc-green: #7ee787;
+        --doc-teal: #56d4b5;
+        --doc-cyan: #76e3ea;
+        --doc-blue: #79c0ff;
+        --doc-indigo: #a5b4fc;
+        --doc-purple: #d2a8ff;
+        --doc-pink: #ff9bce;
+        --doc-gray: #b1bac4;
+        --doc-brown: #d4a373;
         --d-easy: #9ddcac;
         --d-normal: #a9b9c7;
         --d-hard: #ffb45c;
@@ -64,7 +80,7 @@
       img { display: block; max-width: 100%; }
       [hidden] { display: none !important; }
       h1, h2, h3, p { margin: 0; }
-      h1, h2, .hero-title, .brand-copy b { font-family: var(--font-display); font-synthesis-weight: none; letter-spacing: 0; }
+      h1, .hero-title, .brand-copy b { font-family: var(--font-display); font-synthesis-weight: none; letter-spacing: 0; }
       ::selection { background: rgba(211, 244, 92, 0.28); color: #fff; }
       :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
       .sr-only {
@@ -501,6 +517,22 @@
         --accent-2-soft: rgba(78, 112, 21, 0.12);
         --cyan: #1f7a85;
         --danger: #c4313d;
+        --doc-red: #b42318;
+        --doc-orange: #b54708;
+        --doc-amber: #8a6100;
+        --doc-green: #1a7f37;
+        --doc-teal: #0f766e;
+        --doc-cyan: #0e7490;
+        --doc-blue: #1d4ed8;
+        --doc-indigo: #4338ca;
+        --doc-purple: #6b21a8;
+        --doc-pink: #9d174d;
+        --doc-gray: #4b5563;
+        --doc-brown: #7c4a1e;
+        --panel: var(--surface);
+        --panel-2: var(--surface-2);
+        --border: var(--line);
+        --border-2: var(--line-strong);
       }
       html[data-theme="light"] body {
         background:
