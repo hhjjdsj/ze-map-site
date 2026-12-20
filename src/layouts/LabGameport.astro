@@ -15,28 +15,28 @@ const {
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="preload" href="/fonts/ze-display/ZeDisplay.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       (() => {
         try {
           const theme = new URLSearchParams(location.search).get('theme');
-          if (theme === 'light' || theme === 'dark') localStorage.setItem('ze-gameport-theme', theme);
-          document.documentElement.dataset.theme = localStorage.getItem('ze-gameport-theme') || 'dark';
+          if (theme === 'light' || theme === 'dark') localStorage.setItem('ze-gameport-theme-v2', theme);
+          document.documentElement.dataset.theme = localStorage.getItem('ze-gameport-theme-v2') || 'light';
         } catch {
-          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.theme = 'light';
         }
       })();
     </script>
   </head>
   <body data-pagefind-ignore>
+    <a class="skip-link" href="#main">跳到主要内容</a>
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="/lab/ze-gameport/" aria-label="ZE 地图资料站首页">
@@ -46,14 +46,14 @@ const {
         <form class="search" action="/lab/ze-gameport/maps/" method="get" role="search">
           <label class="sr-only" for="gp-header-search">搜索地图</label>
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-          <input id="gp-header-search" name="q" type="search" placeholder="搜索地图" autocomplete="off" spellcheck="false" />
+          <input id="gp-header-search" name="q" type="search" placeholder="搜索地图名或代码" autocomplete="off" spellcheck="false" />
           <button class="search-submit" type="submit" aria-label="搜索">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 14 0M13 6l6 6-6 6"></path></svg>
           </button>
         </form>
         <div class="top-actions">
           <a class="top-link" href="/lab/ze-gameport/contribute/">投稿</a>
-          <button class="theme-toggle" id="gp-theme-toggle" type="button" aria-label="切换到白色主题" title="切换到白色主题">
+          <button class="theme-toggle" id="gp-theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path></svg>
           </button>
@@ -91,7 +91,7 @@ const {
         </nav>
       </aside>
 
-      <main class="main">
+      <main class="main" id="main">
         <slot />
       </main>
     </div>
@@ -156,7 +156,7 @@ const {
         const button = document.getElementById('gp-theme-toggle');
         const update = () => {
           if (!button) return;
-          const label = root.dataset.theme === 'light' ? '切换到深色主题' : '切换到白色主题';
+          const label = root.dataset.theme === 'light' ? '切换到深色主题' : '切换到浅色主题';
           button.setAttribute('aria-label', label);
           button.title = label;
         };
@@ -165,7 +165,7 @@ const {
           button.addEventListener('click', () => {
             root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
             try {
-              localStorage.setItem('ze-gameport-theme', root.dataset.theme);
+              localStorage.setItem('ze-gameport-theme-v2', root.dataset.theme);
             } catch {}
             update();
           });

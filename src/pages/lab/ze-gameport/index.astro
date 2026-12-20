@@ -2,6 +2,7 @@
 import LabGameport from '../../../layouts/LabGameport.astro';
 import { getMaps } from '../../../lib/maps';
 import { cardCover } from '../../../lib/cover-thumbs';
+import { galleryFor } from '../../../lib/gallery';
 import { changelogFor } from '../../../lib/changelog';
 import catalog from '../../../../public/entity/catalog.json';
 import terrManifest from '../../../../data/terr-manifest.json';
@@ -36,21 +37,26 @@ const hero = [
   .map((item) => ({ ...item, map: find(item.id) }))
   .filter((item) => item.map);
 
-const gridIds = [
-  'ze_miside',
-  'ze_watagi_sanatorium',
-  'ze_minecraft_sakura',
-  'ze_peach_castle_n64',
-  'ze_p_v_z',
-  'ze_backrooms_insomnia',
-  'ze_only_up',
-  'ze_the_curse_of_blackwater',
-  'ze_dark_souls',
-  'ze_silent_hill_2_illusion',
-  'ze_ffxiv_reisen_temple',
-  'ze_surf_cherry_blossom',
+// 首页的“地图库”只放有玩家实机截图的条目，避免把工坊标题图当卡片图导致标题重复。
+const gridSpecs = [
+  { id: 'ze_samosbor' },
+  { id: 'ze_tenkinoko_welkin_z', prefer: /道中/ },
+  { id: 'ze_obf_filth_v1' },
+  { id: 'ze_bh3rd_babel_z' },
+  { id: 'ze_luciddreams_cs2' },
+  { id: 'ze_project_codex_z' },
+  { id: 'ze_flower' },
+  { id: 'ze_mist_p' },
+  { id: 'ze_bh3rd_cyberpunk_z' },
 ];
-const gridMaps = gridIds.map((id) => find(id)).filter(Boolean);
+const gridCards = gridSpecs.flatMap(({ id, prefer }) => {
+  const map = find(id);
+  if (!map) return [];
+  const gallery = galleryFor(id);
+  const shots = gallery.filter((image) => image.kind === 'user');
+  const chosen = (prefer ? shots.find((image) => prefer.test(image.caption)) : null) ?? shots[0] ?? gallery[0];
+  return [{ map, image: chosen?.src ?? map.data.cover ?? '' }];
+});
 
 const hasChinese = (value: string) => /[\u4e00-\u9fff]/.test(String(value ?? ''));
 const hotMaps = [...maps]
@@ -134,13 +140,12 @@ const updates = changeFeed.slice(0, 5);
 >
   <section class="intro" aria-labelledby="page-title">
     <div>
-      <p class="eyebrow"><i></i>ZE 地图资料站</p>
-      <h1 id="page-title">CS2 <em>僵尸逃跑</em>地图</h1>
+      <h1 id="page-title">CS2 僵尸逃跑地图</h1>
       <p class="intro-lede">
         <b>{fmt(maps.length)}</b> 张地图<i>·</i><b>{fmt(withEntities)}</b> 张带实体数据<i>·</i><b>{fmt(totalChanges)}</b> 条作者改动<i>·</i><b>{fmt(stubs)}</b> 张资料待补充
       </p>
     </div>
-    <span class="data-chip"><i></i>更新 {latest}</span>
+    <span class="intro-date">资料更新 {latest}</span>
   </section>
 
   <section class="hero" aria-label="推荐地图">
@@ -216,10 +221,10 @@ const updates = changeFeed.slice(0, 5);
       ))}
     </div>
     <div class="map-grid">
-      {gridMaps.map((map) => (
+      {gridCards.map(({ map, image }) => (
         <a class="map-card" href={`/lab/ze-gameport/maps/${map.id}/`}>
           <div class="map-cover">
-            <img src={cardCover(map.data.cover)} alt="" loading="lazy" decoding="async" />
+            <img src={image} alt={`${cleanTitle(map.data.title)} 实机画面`} loading="lazy" decoding="async" />
             <span class={`badge pill difficulty ${diffClass(map.data.difficulty)}`}>{map.data.difficulty}</span>
             <span class="subs" title={`${fmt(Number(map.data.workshopSubs ?? 0))} 订阅`}>订阅 {compact(Number(map.data.workshopSubs ?? 0))}</span>
           </div>
@@ -293,7 +298,6 @@ const updates = changeFeed.slice(0, 5);
 
   <section class="community" aria-labelledby="community-title">
     <div class="community-copy">
-      <p class="eyebrow"><i></i>社区校对</p>
       <h2 id="community-title">还有 {fmt(stubs)} 张地图资料待补充</h2>
       <p>
         匿名可补单项，登录后可修改整页。修改经审核后上线并署名。
