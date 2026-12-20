@@ -1,5 +1,126 @@
 {
   "workshopId": "3558923245",
-  "fetchedAt": "2026-12-05T15:02:32.483Z",
-  "entries": []
+  "fetchedAt": "2026-12-20T09:04:40.936Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 30 日 上午 6:08",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Removed something because of Perfect World"
+    },
+    {
+      "date": "更新于：11 月 26 日 上午 6:43",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "."
+    },
+    {
+      "date": "更新于：11 月 24 日 上午 7:58",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- \"Fixed\" hud for FyS (smh..)"
+    },
+    {
+      "date": "更新于：10 月 25 日 上午 10:35",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Removed blur from hud during voting\n- Removed 1 extra item in zm cage on Easy Mode\n- Fixed max floors on Liquidation Mode\n- Liquidation Mode is 1 floor only now, instead of 2. Can still be changed via admin room.\n- Tried to optimize the new mode ticks\n- It takes 1 second now to defuse any trap with Spanner, or destroy cells in specific chunks\n- Updated Sponsors List"
+    },
+    {
+      "date": "更新于：9 月 29 日 下午 8:06",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Default mode is Normal Mode now\n- Updated steamid filtering method due to newest cs2fixes update"
+    },
+    {
+      "date": "更新于：9 月 29 日 上午 11:42",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Updated the hud menu\n- Fixed the SteamID filtering method (requires latest cs2fixes)\n- Fixed InValue outputs\n- Replaced the Liquidation Mode Ranking system (top10 players) for obtaining a permanent free skin (from the original game) on the server you won, with just so if you beat any mode (except easy mode), you get a free permanent skin.\n- New Mode is now automatically available on Saturdays and Sundays without a need of beating Normal Mode\n- Added Roguelike element for the new mode\n- Added new indicator for killing an enemy on the new mode\n- The starting mode is Easy Mode now\n- Easy Mode has 4 floors now"
+    },
+    {
+      "date": "更新于：9 月 18 日 上午 11:34",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Fixed Kipfel Ghostcandy skin\n- Most likely fixed the HUD bug when the server couldn't detect player's button pressed in time\n- Rebalanced the new mode\n- Some QoL changes for the new mode. Thanks for giving suggestions!"
+    },
+    {
+      "date": "更新于：9 月 13 日 上午 10:28",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Some fixes"
+    },
+    {
+      "date": "更新于：9 月 12 日 下午 9:41",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Possibly fixed the crash"
+    },
+    {
+      "date": "更新于：9 月 11 日 下午 11:32",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Hotfix"
+    },
+    {
+      "date": "更新于：9 月 11 日 下午 12:41",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Added a New Voting System on the Spawn\n- Added Easy Mode (ONLY 1 Way from the spawn, LESS traps, NO lightning strikes)\n- Added an experimental Liquidation Mode. You are a liquidator, and you need to clear the area on the floors of Giga-Khrushchevka from consequences of Samosbor. But be careful, every floor is at danger of having samosbor... Find a canister, and move to the next floor. You have a slot-machine at the beginning of the round, where you can spend your bottles and try to get items which can help you with surviving. Also at your disposal you have a Radar, which you can access by holding SHIFT and pressing Right Mouse Button.\n\nP.S: This mode is probably currently very hard and unbalanced.. or maybe very easy. It's also not really finished, because I think there's no reason to do something before knowing if it will be good enough for players. If players will like it and give suggestions, then I can update and finish it fully. The settings and gameplay are purely experimental and are subject to change. If you have suggestions, you are welcome to DM me.\n\n- Added a New Item: PPSh-41 (Normal and Golden versions). Normal version has 12 seconds of usage, while golden version has 24 seconds. This item can deal damage and push zombies.\n- Added more ways of using Spanner Item. You can defuse traps or destroy some cells inside of specific chunks now.\n- Added an ability to switch between Third and First person modes. Hold SHIFT and press CTRL.\n- Added a New Map Menu. To access it, hold TAB and press CTRL to unlock a mouse. You can choose your language (ENG or CHS). This menu has MAP STATS, SKIN MENU and MAP SETTINGS.\n- Added Server Stats which shows you some map information. For example, how many times 3-ways generated in total, or how many times you won, and so on.\n- Fully removed Glow-Sticks from the Map.\n- Fixed Sponsor Skins\n- Updated the Store Chunk: Added Flare Gun and PPSh-41\n- Updated Sponsors List. Thanks!"
+    },
+    {
+      "date": "更新于：6 月 13 日 下午 11:51",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Fixed a sponsor skin"
+    },
+    {
+      "date": "更新于：6 月 6 日 上午 1:00",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Changed position of an item inside of double donut chunk"
+    },
+    {
+      "date": "更新于：5 月 22 日 下午 10:58",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Small fixes"
+    },
+    {
+      "date": "更新于：5 月 22 日 下午 10:32",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Small fixes"
+    },
+    {
+      "date": "更新于：5 月 22 日 下午 8:27",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Added 5 New Chunks (which makes it 37 chunks in total)\n- Added New Sponsor Skin\n- Reworked donut chunk\n- Removed a chance of Fake Elevator appearing on Normal Mode\n- Fixed some other black particles"
+    },
+    {
+      "date": "更新于：5 月 5 日 上午 10:34",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Fixed a couple of black particles\n- Fixed sponsor skin\n- Decreased the chance of special floors on normal mode\n- Reworked fake elevator"
+    },
+    {
+      "date": "更新于：4 月 22 日 下午 12:05",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Fixed Items"
+    },
+    {
+      "date": "更新于：4 月 21 日 上午 10:06",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Fixed Items\n- Temporary removed skins\n\nLET ME KNOW IF SOMETHING IS BROKEN!!!"
+    },
+    {
+      "date": "更新于：4 月 15 日 上午 8:49",
+      "iso": null,
+      "author": "作者：Waffel",
+      "text": "Changelog:\n- Some QoL changes"
+    }
+  ]
 }

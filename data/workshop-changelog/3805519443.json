@@ -1,5 +1,36 @@
 {
   "workshopId": "3805519443",
-  "fetchedAt": "2026-12-05T15:02:31.565Z",
-  "entries": []
+  "fetchedAt": "2026-12-20T09:04:34.498Z",
+  "entries": [
+    {
+      "date": "更新于：9 月 30 日 上午 12:42",
+      "iso": null,
+      "author": "作者：露比",
+      "text": "奶下去"
+    },
+    {
+      "date": "更新于：9 月 29 日 下午 11:20",
+      "iso": null,
+      "author": "作者：露比",
+      "text": "给神器加了粒子特效"
+    },
+    {
+      "date": "更新于：9 月 29 日 上午 7:23",
+      "iso": null,
+      "author": "作者：露比",
+      "text": "修弹药卡人 电梯卡人 boss没提示 核爆失效"
+    },
+    {
+      "date": "更新于：9 月 29 日 上午 3:12",
+      "iso": null,
+      "author": "作者：露比",
+      "text": "修bug"
+    },
+    {
+      "date": "更新于：9 月 20 日 下午 9:32",
+      "iso": null,
+      "author": "作者：露比",
+      "text": "Created ze_action_plan_hurricane_cs2."
+    }
+  ]
 }
