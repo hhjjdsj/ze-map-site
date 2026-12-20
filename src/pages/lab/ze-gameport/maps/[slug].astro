@@ -3,6 +3,7 @@ import LabGameport from '../../../../layouts/LabGameport.astro';
 import { getMaps, getMap } from '../../../../lib/maps';
 import { galleryFor } from '../../../../lib/gallery';
 import { changelogFor } from '../../../../lib/changelog';
+import { cardCover } from '../../../../lib/cover-thumbs';
 import { parseResearchBody } from '../../../../../shared/research-body.mjs';
 
 export async function getStaticPaths() {
@@ -311,7 +312,7 @@ const tabs = [
           <div class="detail-related">
             {related.map((map) => (
               <a href={`/lab/ze-gameport/maps/${map.id}/`}>
-                <img src={map.data.cover} alt="" loading="lazy" decoding="async" />
+                <img src={cardCover(map.data.cover)} alt="" loading="lazy" decoding="async" />
                 <span>
                   <b>{cleanTitle(map.data.title)}</b>
                   <small>{map.data.difficulty} · {compact(Number(map.data.workshopSubs ?? 0))} 订阅</small>

@@ -1,7 +1,8 @@
-/* Display face: Smiley Sans (OFL 1.1). License: /fonts/smiley-sans/LICENSE.txt */
+/* Display face: ZE Display — a renamed, glyph-subset build of Smiley Sans 2.0.1 (SIL OFL 1.1).
+   License: /fonts/ze-display/LICENSE.txt. Source subset workflow: scripts/fonts/README.md. */
 @font-face {
-        font-family: "Smiley Sans";
-        src: url("/fonts/smiley-sans/SmileySans-Oblique.woff2") format("woff2");
+        font-family: "ZE Display";
+        src: url("/fonts/ze-display/ZeDisplay.woff2") format("woff2");
         font-weight: 400;
         font-style: normal;
         font-display: swap;
@@ -37,7 +38,7 @@
         --d-mars: #ff876a;
         --d-hell: #ff6970;
         --font-sans: "Noto Sans SC", "MiSans", "Microsoft YaHei", system-ui, sans-serif;
-        --font-display: "Smiley Sans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        --font-display: "ZE Display", "Noto Sans SC", "Microsoft YaHei", sans-serif;
         --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
         --topbar: 64px;
         --radius-card: 16px;

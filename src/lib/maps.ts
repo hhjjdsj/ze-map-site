@@ -112,17 +112,46 @@ function withCanonicalTags<T extends { data: Record<string, any> }>(entry: T, ca
   };
 }
 
+type MapsBase = {
+  maps: any[];
+  originals: Map<string, any>;
+  canonical: Map<string, string>;
+};
+
+let mapsBasePromise: Promise<MapsBase> | null = null;
+
+async function loadMapsBase(): Promise<MapsBase> {
+  const entries = await getCollection('maps');
+  const merged = entries.map((entry) => mergeEntry(entry as any, { items: false }));
+  const canonical = canonicalTagMap(merged);
+  const maps = merged.map((entry) => withCanonicalTags(entry, canonical));
+  return {
+    maps,
+    originals: new Map(entries.map((entry) => [entry.id, entry])),
+    canonical,
+  };
+}
+
+/**
+ * 构建期所有页面共享同一份地图合并结果。
+ * 详情页 / 标签页 / 地图库都会调用 getMaps()；如果每个页面都把 1000+ 张图的
+ * normalize、content 覆盖和标签归并重算一遍，构建会变成 O(页面数 × 地图数)。
+ */
+function mapsBase(): Promise<MapsBase> {
+  if (import.meta.env.DEV) return loadMapsBase();
+  if (!mapsBasePromise) mapsBasePromise = loadMapsBase();
+  return mapsBasePromise;
+}
+
 /** 所有地图（已合并 content 覆盖） */
 export async function getMaps() {
-  const merged = (await getCollection('maps')).map((m) => mergeEntry(m as any, { items: false }));
-  const canonical = canonicalTagMap(merged);
-  return merged.map((entry) => withCanonicalTags(entry, canonical));
+  const { maps } = await mapsBase();
+  return maps.slice();
 }
 
 /** 单张地图：详情页与编辑页需要神器表时用这个。 */
 export async function getMap(slug: string) {
-  const maps = await getCollection('maps');
-  const canonical = canonicalTagMap(maps.map((m) => mergeEntry(m as any, { items: false })));
-  const entry = maps.find((item) => item.id === slug);
+  const { originals, canonical } = await mapsBase();
+  const entry = originals.get(slug);
   return entry ? withCanonicalTags(mergeEntry(entry as any, { items: true }), canonical) : null;
 }

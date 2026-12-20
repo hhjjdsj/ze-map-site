@@ -2,6 +2,7 @@
 import LabGameport from '../../../../layouts/LabGameport.astro';
 import { getMaps } from '../../../../lib/maps';
 import { changelogFor } from '../../../../lib/changelog';
+import { cardCover } from '../../../../lib/cover-thumbs';
 
 const maps = await getMaps();
 const fmt = (n: number) => Number(n).toLocaleString('en-US');
@@ -87,7 +88,7 @@ const latestDate = feed[0] ? shortDate(feed[0].entry) : '—';
       {feed.map((item) => (
         <article class="upd-item">
           <a class="upd-thumb" href={`/lab/ze-gameport/maps/${item.map.id}/`} aria-label={`${item.title} 地图详情`}>
-            <img src={item.map.data.cover} alt="" loading="lazy" decoding="async" />
+            <img src={cardCover(item.map.data.cover)} alt="" loading="lazy" decoding="async" />
           </a>
           <div class="upd-body">
             <div class="upd-top">

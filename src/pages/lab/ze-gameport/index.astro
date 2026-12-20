@@ -1,6 +1,7 @@
 ---
 import LabGameport from '../../../layouts/LabGameport.astro';
 import { getMaps } from '../../../lib/maps';
+import { cardCover } from '../../../lib/cover-thumbs';
 import catalog from '../../../../public/entity/catalog.json';
 import terrManifest from '../../../../data/terr-manifest.json';
 // 离线原型：作者改动样本取自 data/workshop-changelog 的真实条目；正式上线应改为构建期生成。
@@ -86,7 +87,7 @@ const updates = changelog.entries.map((entry) => {
   return {
     ...entry,
     title: map?.data.title ? cleanTitle(map.data.title) : cleanTitle(entry.title),
-    cover: map?.data.cover ?? '',
+    cover: map?.data.cover ? cardCover(map.data.cover) ?? '' : '',
     dateShort: match ? `${Number(match[1])}/${Number(match[2])}` : entry.date,
   };
 });
@@ -114,7 +115,10 @@ const updates = changelog.entries.map((entry) => {
         <img
           src={item.image}
           alt={`${cleanTitle(item.map.data.title)} 游戏画面`}
+          width="1600"
+          height="900"
           loading={index === 0 ? "eager" : "lazy"}
+          fetchpriority={index === 0 ? "high" : undefined}
           decoding="async"
         />
         <div class="hero-top">
@@ -153,7 +157,7 @@ const updates = changelog.entries.map((entry) => {
       {hotMaps.map((map, index) => (
         <a class="hot-item" href={`/lab/ze-gameport/maps/${map.id}/`}>
           <span class="hot-rank">{String(index + 1).padStart(2, '0')}</span>
-          <img src={map.data.cover} alt="" loading="lazy" decoding="async" />
+          <img src={cardCover(map.data.cover)} alt="" loading="lazy" decoding="async" />
           <span class="hot-copy">
             <b title={cleanTitle(map.data.title)}>{cleanTitle(map.data.title)}</b>
             <small>{compact(Number(map.data.workshopSubs ?? 0))} 订阅 · {map.data.stages || '—'} 关</small>
@@ -181,7 +185,7 @@ const updates = changelog.entries.map((entry) => {
       {gridMaps.map((map) => (
         <a class="map-card" href={`/lab/ze-gameport/maps/${map.id}/`}>
           <div class="map-cover">
-            <img src={map.data.cover} alt="" loading="lazy" decoding="async" />
+            <img src={cardCover(map.data.cover)} alt="" loading="lazy" decoding="async" />
             <span class={`badge pill difficulty ${diffClass(map.data.difficulty)}`}>{map.data.difficulty}</span>
             <span class="subs" title={`${fmt(Number(map.data.workshopSubs ?? 0))} 订阅`}>订阅 {compact(Number(map.data.workshopSubs ?? 0))}</span>
           </div>
@@ -237,7 +241,7 @@ const updates = changelog.entries.map((entry) => {
         <a href="/lab/ze-gameport/entity/">查看详情 →</a>
       </div>
       <figure class="entity-shot">
-        <img src="/images/lab/ze-gameport/preview.png" alt="实体预览界面：三眼的 3D 结构、图层与关卡筛选" loading="lazy" decoding="async" />
+        <img src="/images/lab/ze-gameport/preview.webp" width="1440" height="900" alt="实体预览界面：三眼的 3D 结构、图层与关卡筛选" loading="lazy" decoding="async" />
         <span class="pill edit shot-label">实机预览 · 三眼</span>
       </figure>
       <p class="entity-copy" style="margin-top: 12px;">3D / 平面视图 · 按关卡查看 · 图层筛选 · PNG 导出</p>

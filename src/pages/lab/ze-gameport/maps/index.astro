@@ -120,6 +120,8 @@ for (const map of maps) {
   const compact = (n) => (n >= 10000 ? `${(n / 10000).toFixed(1).replace(/\.0$/, '')}万` : fmt.format(n));
   const esc = (value) =>
     String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const diffClassOf = (value) =>
+    ({ 入门: 'd-easy', 简单: 'd-easy', 普通: 'd-normal', 困难: 'd-hard', 火星: 'd-mars', 入土: 'd-hell' })[String(value)] ?? 'd-normal';
 
   const cardHtml = (m) => {
     const tags = (m.tags || []).slice(0, 2).map((tag) => `<span class="mini-tag">${esc(tag)}</span>`).join('');
@@ -130,7 +132,7 @@ for (const map of maps) {
       <a class="map-card" href="/lab/ze-gameport/maps/${encodeURIComponent(m.id)}/">
         <div class="map-cover">
           ${cover}
-          <span class="badge pill difficulty ${esc(m.diffClass)}">${esc(m.difficulty)}</span>
+          <span class="badge pill difficulty ${esc(diffClassOf(m.difficulty))}">${esc(m.difficulty)}</span>
           ${m.subs ? `<span class="subs">订阅 ${esc(compact(m.subs))}</span>` : ''}
         </div>
         <h3 class="map-title" title="${esc(m.title)}">${esc(m.title)}</h3>

@@ -1,6 +1,7 @@
 ---
 import LabGameport from '../../../../layouts/LabGameport.astro';
 import { getMaps } from '../../../../lib/maps';
+import { cardCover } from '../../../../lib/cover-thumbs';
 import catalog from '../../../../../public/entity/catalog.json';
 import terrManifest from '../../../../../data/terr-manifest.json';
 
@@ -80,7 +81,7 @@ const topMaps = [...maps]
 
   <section class="ent-hero" aria-label="实体预览工具">
     <figure class="ent-shot">
-      <img src="/images/lab/ze-gameport/preview.png" alt="实体预览工具实际界面：三眼的 3D 结构、图层与关卡筛选" fetchpriority="high" decoding="async" />
+      <img src="/images/lab/ze-gameport/preview.webp" width="1440" height="900" alt="实体预览工具实际界面：三眼的 3D 结构、图层与关卡筛选" fetchpriority="high" decoding="async" />
       <span class="pill edit ent-shot-label">实机预览 · 三眼</span>
     </figure>
     <div class="ent-hero-copy">
@@ -134,7 +135,7 @@ const topMaps = [...maps]
           {topMaps.map((map, index) => (
             <a href={`/lab/ze-gameport/maps/${map.id}/`}>
               <span class="ent-top-rank">{String(index + 1).padStart(2, '0')}</span>
-              <img src={map.data.cover} alt="" loading="lazy" decoding="async" />
+              <img src={cardCover(map.data.cover)} alt="" loading="lazy" decoding="async" />
               <span class="ent-top-copy">
                 <b>{cleanTitle(map.data.title)}</b>
                 <small>{fmt(Number(map.data.entityCount ?? 0))} 实体 · {map.data.stages || '—'} 关 · {compact(Number(map.data.workshopSubs ?? 0))} 订阅</small>

@@ -11,6 +11,10 @@ export default defineConfig({
 
   integrations: [mdx()],
 
+  build: {
+    concurrency: 4
+  },
+
   vite: {
     plugins: [tailwindcss()]
   }

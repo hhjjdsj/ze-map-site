@@ -2,6 +2,7 @@
 import LabGameport from '../../../../layouts/LabGameport.astro';
 import { getMaps } from '../../../../lib/maps';
 import { changelogFor } from '../../../../lib/changelog';
+import { cardCover } from '../../../../lib/cover-thumbs';
 
 const maps = await getMaps();
 const fmt = (n: number) => Number(n).toLocaleString('en-US');
@@ -109,7 +110,7 @@ const stubTargets = maps
         <div class="con-target-list">
           {stubTargets.map((map) => (
             <a href={`/lab/ze-gameport/maps/${map.id}/`}>
-              <img src={map.data.cover} alt="" loading="lazy" decoding="async" />
+              <img src={cardCover(map.data.cover)} alt="" loading="lazy" decoding="async" />
               <span>
                 <b>{cleanTitle(map.data.title)}</b>
                 <small>{compact(Number(map.data.workshopSubs ?? 0))} 订阅 · {map.data.difficulty}</small>
