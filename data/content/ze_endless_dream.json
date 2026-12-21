@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "slug": "ze_endless_dream",
+  "baseRev": "fnv1a:4843eb45",
+  "researchRev": null,
+  "heroImage": null,
+  "tags": [
+    "机关图",
+    "传送门多",
+    "危险区多",
+    "多关卡",
+    "梦境题材",
+    "神器",
+    "长征图",
+    "冷门图",
+    "音乐",
+    "弹幕",
+    "跳刀",
+    "日本作者",
+    "Boss",
+    "BOSS战",
+    "剧情"
+  ],
+  "difficulty": null,
+  "blocks": [],
+  "guideCleared": false,
+  "infobox": {},
+  "stageRows": null,
+  "itemEdits": [],
+  "itemOrder": [],
+  "videos": null,
+  "history": [
+    {
+      "revision": 560,
+      "submitter": "匿名",
+      "reviewer": "123",
+      "appliedAt": 1797868203074
+    }
+  ]
+}

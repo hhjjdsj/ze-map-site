@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "slug": "ze_omen_cs2",
+  "baseRev": "fnv1a:b222c135",
+  "researchRev": null,
+  "heroImage": null,
+  "tags": [
+    "传送门多",
+    "弹幕",
+    "BOSS战",
+    "CS·GO移植",
+    "KZ"
+  ],
+  "difficulty": null,
+  "blocks": [],
+  "guideCleared": false,
+  "infobox": {},
+  "stageRows": null,
+  "itemEdits": [],
+  "itemOrder": [],
+  "videos": null,
+  "history": [
+    {
+      "revision": 559,
+      "submitter": "匿名",
+      "reviewer": "123",
+      "appliedAt": 1797868203074
+    }
+  ]
+}
