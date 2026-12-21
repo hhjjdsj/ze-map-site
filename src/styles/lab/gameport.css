@@ -184,6 +184,10 @@
       .intro-lede b { color: var(--text); font-weight: 600; }
       .intro-lede i { color: var(--dim); font-style: normal; margin: 0 6px; }
       .intro-date { color: var(--dim); font-size: 11.5px; white-space: nowrap; }
+      .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+      .page-head h1 { font-size: clamp(26px, 2.3vw, 32px); line-height: 1.25; letter-spacing: 0; font-weight: 700; margin: 0 0 8px; }
+      .page-lede { max-width: 760px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+      .page-lede b { color: var(--text); font-weight: 600; }
       .data-chip {
         color: var(--dim); font-size: 11.5px; white-space: nowrap;
       }
@@ -318,7 +322,7 @@
       .change-sub { margin-top: 3px; color: var(--dim); font-size: 11px; }
       .entity-panel { display: flex; flex-direction: column; }
       .entity-shot { position: relative; margin: 4px 0 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #0b0c0e; }
-      .entity-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+      .entity-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
       .entity-shot .shot-label { position: absolute; left: 10px; top: 10px; }
       .entity-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 14px 0; }
       .fact { min-width: 0; padding: 0 12px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: transparent; }
@@ -436,6 +440,9 @@
         .theme-toggle { width: 32px; height: 32px; border-radius: 6px; }
         .main { padding: 16px 14px 88px; }
         .intro h1 { font-size: 24px; }
+        .page-head { margin-bottom: 14px; }
+        .page-head h1 { font-size: 24px; }
+        .page-lede { font-size: 12.5px; }
         .intro-lede { font-size: 12.5px; line-height: 1.75; }
         .intro-lede i { margin: 0 3px; }
         .intro-date { display: none; }
