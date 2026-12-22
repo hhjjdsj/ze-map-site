@@ -1,0 +1,18 @@
+{
+  "workshopId": "3857417931",
+  "fetchedAt": "2026-12-22T11:38:38.979Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 20 日 下午 3:55",
+      "iso": null,
+      "author": "作者：vxlentine",
+      "text": "- possible item usage fix (surely)\n- adjusted electro/fire items\n- stage 4 boss hitbox no longer solid \n- minor visual changes\n- zm shortcut platforms on stage 3 phase 2 boss fight no longer remain permanent on next round\n- stage 4 zodiark ending hp is nerfed"
+    },
+    {
+      "date": "更新于：12 月 16 日 下午 1:54",
+      "iso": null,
+      "author": "作者：vxlentine",
+      "text": "Created ze_FFXII_Mt_Bur_Snow."
+    }
+  ]
+}

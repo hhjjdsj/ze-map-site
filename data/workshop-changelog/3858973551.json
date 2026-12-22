@@ -1,0 +1,36 @@
+{
+  "workshopId": "3858973551",
+  "fetchedAt": "2026-12-22T11:38:47.065Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 21 日 上午 10:50",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：12 月 21 日 上午 3:44",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "修复错位u的PUSH方向， 修复电梯加斯 人"
+    },
+    {
+      "date": "更新于：12 月 20 日 上午 3:33",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "修复BUG"
+    },
+    {
+      "date": "更新于：12 月 19 日 下午 10:29",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "增加了一个油桶！ 修了空气墙 降低的老大的移速"
+    },
+    {
+      "date": "更新于：12 月 19 日 上午 7:32",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "Created ze_johnny_nukem_cs2_xyy(censored and abridged version)."
+    }
+  ]
+}
