@@ -1,0 +1,42 @@
+{
+  "workshopId": "3853816756",
+  "fetchedAt": "2026-12-23T11:31:32.388Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 15 日 上午 7:13",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "on release\nfix burguer's collision\nnormal: fix teleport avoid\ntheend: adjust lightprobe"
+    },
+    {
+      "date": "更新于：12 月 14 日 上午 7:25",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix script\nadd missing sound files"
+    },
+    {
+      "date": "更新于：12 月 13 日 上午 12:49",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix items"
+    },
+    {
+      "date": "更新于：12 月 12 日 下午 10:31",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "."
+    },
+    {
+      "date": "更新于：12 月 12 日 上午 8:28",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "fix something"
+    },
+    {
+      "date": "更新于：12 月 10 日 上午 3:09",
+      "iso": null,
+      "author": "作者：Azel",
+      "text": "Created ze_paper_escaper_p."
+    }
+  ]
+}

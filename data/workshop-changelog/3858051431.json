@@ -1,0 +1,54 @@
+{
+  "workshopId": "3858051431",
+  "fetchedAt": "2026-12-23T11:29:08.022Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 21 日 下午 11:59",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "script optimization"
+    },
+    {
+      "date": "更新于：12 月 21 日 上午 8:44",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "scripts updates"
+    },
+    {
+      "date": "更新于：12 月 19 日 上午 9:02",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：12 月 19 日 上午 5:52",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "optimization"
+    },
+    {
+      "date": "更新于：12 月 19 日 上午 12:51",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：12 月 18 日 上午 6:26",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "hud and camera fixes"
+    },
+    {
+      "date": "更新于：12 月 18 日 上午 5:17",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：12 月 17 日 下午 8:33",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "Created ze_VHOLUME."
+    }
+  ]
+}
