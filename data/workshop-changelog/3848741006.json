@@ -1,7 +1,43 @@
 {
   "workshopId": "3848741006",
-  "fetchedAt": "2026-12-07T15:22:15.287Z",
+  "fetchedAt": "2026-12-24T11:29:20.581Z",
   "entries": [
+    {
+      "date": "更新于：12 月 23 日 上午 11:55",
+      "iso": null,
+      "author": "作者：Kong",
+      "text": "修改文本，调整push。\n没有了，哈哈哈nmd。"
+    },
+    {
+      "date": "更新于：12 月 23 日 上午 10:28",
+      "iso": null,
+      "author": "作者：Kong",
+      "text": "加push，调整部分push力度。\n应该是最后一次调整了。"
+    },
+    {
+      "date": "更新于：12 月 23 日 上午 8:01",
+      "iso": null,
+      "author": "作者：Kong",
+      "text": "调整push方向"
+    },
+    {
+      "date": "更新于：12 月 23 日 上午 2:50",
+      "iso": null,
+      "author": "作者：Kong",
+      "text": "调整level 3 push力度"
+    },
+    {
+      "date": "更新于：12 月 22 日 下午 9:58",
+      "iso": null,
+      "author": "作者：Kong",
+      "text": "1"
+    },
+    {
+      "date": "更新于：12 月 22 日 下午 9:48",
+      "iso": null,
+      "author": "作者：Kong",
+      "text": "level 3 调整\n逃亡路默认开启push以处理社区没有开启自动连跳的情况。\n如需关闭，每次level 3重赛后请管理员前往调关房触发按钮关闭。\n待社区后期解决问题后，会回退版本。"
+    },
     {
       "date": "更新于：12 月 5 日 下午 1:16",
       "iso": null,
