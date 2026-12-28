@@ -1,0 +1,18 @@
+{
+  "workshopId": "3863394422",
+  "fetchedAt": "2026-12-28T13:07:54.892Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 27 日 下午 3:47",
+      "iso": null,
+      "author": "作者：银月筱瑶",
+      "text": "-根据S2ZE指南修复了第二关的电梯问题。\n-修复了僵尸剑气的问题。\n-加强了僵尸神器。\n\n- Fixed the Stage 2 elevator issue following the S2ZE guidelines.\n- Fixed an issue with the zombie laser ability.\n- Buffed zombie items."
+    },
+    {
+      "date": "更新于：12 月 25 日 下午 9:27",
+      "iso": null,
+      "author": "作者：银月筱瑶",
+      "text": "Created ze_laser_island_cs2."
+    }
+  ]
+}
