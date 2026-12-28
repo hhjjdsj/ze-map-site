@@ -14,7 +14,10 @@ interface Props {
     | 'hot'
     | 'changelogs'
     | 'contribute'
-    | 'about';
+    | 'about'
+    | 'search'
+    | 'guess'
+    | 'contributors';
 }
 
 const {
@@ -54,10 +57,10 @@ const {
           <span class="brand-copy"><b>ZE 地图资料站</b><small>CS2 僵尸逃跑 · 地图资料</small></span>
         </a>
         <div class="search-wrap">
-          <form class="search" id="gp-search-form" action="/lab/ze-gameport/maps/" method="get" role="search">
-            <label class="sr-only" for="gp-header-search">搜索地图</label>
+          <form class="search" id="gp-search-form" action="/lab/ze-gameport/search/" method="get" role="search">
+            <label class="sr-only" for="gp-header-search">站内搜索</label>
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-            <input id="gp-header-search" name="q" type="search" placeholder="搜索地图名或代码" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gp-search-suggest" aria-keyshortcuts="/" enterkeyhint="search" />
+            <input id="gp-header-search" name="q" type="search" placeholder="搜索地图 / 标签 / 作者…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gp-search-suggest" aria-keyshortcuts="/" enterkeyhint="search" />
             <button class="search-submit" type="submit" aria-label="搜索">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 14 0M13 6l6 6-6 6"></path></svg>
             </button>
@@ -98,11 +101,11 @@ const {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"></path><path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path></svg>
             实体数据
           </a>
-          <a class="rail-item" href="/guess/">
+          <a class:list={['rail-item', { active: active === 'guess' }]} href="/lab/ze-gameport/guess/" aria-current={active === 'guess' ? 'page' : undefined}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"></rect><path d="M7 11v3M5.5 12.5h3M16 11h.01M18 14h.01"></path></svg>
             Z一把
           </a>
-          <a class="rail-item" href="/contributors/">
+          <a class:list={['rail-item', { active: active === 'contributors' }]} href="/lab/ze-gameport/contributors/" aria-current={active === 'contributors' ? 'page' : undefined}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M2.5 20c.5-3.2 2.8-5 6.5-5s6 1.8 6.5 5"></path><path d="M16 5.5a3 3 0 0 1 0 5.8M17 15c2.6.3 4 2 4.5 5"></path></svg>
             贡献者
           </a>
@@ -144,6 +147,7 @@ const {
           <div class="footer-col">
             <b>浏览</b>
             <a href="/lab/ze-gameport/maps/">地图库</a>
+            <a href="/lab/ze-gameport/search/">站内搜索</a>
             <a href="/lab/ze-gameport/tags/">标签</a>
             <a href="/lab/ze-gameport/updates/">资料更新</a>
             <a href="/lab/ze-gameport/new/">新增地图</a>
@@ -154,7 +158,7 @@ const {
           <div class="footer-col">
             <b>参与</b>
             <a href="/lab/ze-gameport/contribute/">投稿与校对</a>
-            <a href="/contributors/">贡献者</a>
+            <a href="/lab/ze-gameport/contributors/">贡献者</a>
             <a href="/lab/ze-gameport/about/">关于本站</a>
           </div>
         </div>
@@ -264,7 +268,7 @@ const {
             .slice(0, 6);
           items = items.map((item) => item.m);
           if (!items.length) {
-            panel.innerHTML = '<div class="search-suggest-state">没有找到匹配的地图<span>按回车查看完整地图库</span></div>';
+            panel.innerHTML = '<div class="search-suggest-state">没有找到匹配的地图<span>按回车搜索全站</span></div>';
             show();
             return;
           }

@@ -93,7 +93,7 @@ const topMaps = [...maps]
         <div class="fact"><b>{fmt(Number(catalog.meta.entities_kept ?? 0))}</b><span>可绘点位</span></div>
       </div>
       <div class="ent-actions">
-        <a class="btn btn-primary" href="/preview/">打开实体预览 →</a>
+        <a class="btn btn-primary" href="/lab/ze-gameport/preview/">打开实体预览 →</a>
         <a class="btn btn-ghost" href="/lab/ze-gameport/maps/?entity=1">只看带实体数据的地图</a>
       </div>
       <p class="ent-source">数据来源：Steam 创意工坊地图包 · Source2Viewer 解析 · 解析版本 {catalog.meta.built}</p>
@@ -152,7 +152,7 @@ const topMaps = [...maps]
         地形：按工坊 ID 去重统计，共 {fmt(terrainCount)} 套。完整口径见 <a href="/about/">关于本站</a>。
       </p>
     </div>
-    <a class="btn btn-ghost" href="/preview/">进入实体预览 →</a>
+        <a class="btn btn-ghost" href="/lab/ze-gameport/preview/">进入实体预览 →</a>
   </section>
 </LabGameport>
 
