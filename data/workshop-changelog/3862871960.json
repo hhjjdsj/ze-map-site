@@ -1,0 +1,60 @@
+{
+  "workshopId": "3862871960",
+  "fetchedAt": "2026-12-28T13:07:37.750Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 27 日 下午 10:39",
+      "iso": null,
+      "author": "作者：fireQAQ",
+      "text": "update infection times"
+    },
+    {
+      "date": "更新于：12 月 26 日 上午 11:11",
+      "iso": null,
+      "author": "作者：fireQAQ",
+      "text": "optimize performance."
+    },
+    {
+      "date": "更新于：12 月 25 日 下午 11:49",
+      "iso": null,
+      "author": "作者：fireQAQ",
+      "text": "stage 1 teleport fix"
+    },
+    {
+      "date": "更新于：12 月 25 日 下午 4:04",
+      "iso": null,
+      "author": "作者：fireQAQ",
+      "text": "updated some barrier,\nimprove lazer\nadd deepseek as player model."
+    },
+    {
+      "date": "更新于：12 月 25 日 上午 7:06",
+      "iso": null,
+      "author": "作者：fireQAQ",
+      "text": "ùpdated round to 60min"
+    },
+    {
+      "date": "更新于：12 月 25 日 上午 6:22",
+      "iso": null,
+      "author": "作者：fireQAQ",
+      "text": "upload to correct version"
+    },
+    {
+      "date": "更新于：12 月 25 日 上午 6:04",
+      "iso": null,
+      "author": "作者：fireQAQ",
+      "text": "re-upload"
+    },
+    {
+      "date": "更新于：12 月 25 日 上午 4:47",
+      "iso": null,
+      "author": "作者：fireQAQ",
+      "text": "re-compile"
+    },
+    {
+      "date": "更新于：12 月 25 日 上午 4:42",
+      "iso": null,
+      "author": "作者：fireQAQ",
+      "text": "Created ze_pc_breach."
+    }
+  ]
+}
