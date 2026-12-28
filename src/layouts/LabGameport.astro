@@ -43,14 +43,17 @@ const {
           <span class="brand-mark">ZE</span>
           <span class="brand-copy"><b>ZE 地图资料站</b><small>CS2 僵尸逃跑 · 地图资料</small></span>
         </a>
-        <form class="search" action="/lab/ze-gameport/maps/" method="get" role="search">
-          <label class="sr-only" for="gp-header-search">搜索地图</label>
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-          <input id="gp-header-search" name="q" type="search" placeholder="搜索地图名或代码" autocomplete="off" spellcheck="false" />
-          <button class="search-submit" type="submit" aria-label="搜索">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 14 0M13 6l6 6-6 6"></path></svg>
-          </button>
-        </form>
+        <div class="search-wrap">
+          <form class="search" id="gp-search-form" action="/lab/ze-gameport/maps/" method="get" role="search">
+            <label class="sr-only" for="gp-header-search">搜索地图</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+            <input id="gp-header-search" name="q" type="search" placeholder="搜索地图名或代码" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gp-search-suggest" aria-keyshortcuts="/" enterkeyhint="search" />
+            <button class="search-submit" type="submit" aria-label="搜索">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 14 0M13 6l6 6-6 6"></path></svg>
+            </button>
+          </form>
+          <div class="search-suggest" id="gp-search-suggest" role="listbox" aria-label="地图搜索建议" hidden></div>
+        </div>
         <div class="top-actions">
           <a class="top-link" href="/lab/ze-gameport/contribute/">投稿</a>
           <button class="theme-toggle" id="gp-theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
@@ -150,6 +153,151 @@ const {
         投稿
       </a>
     </nav>
+    <script is:inline>
+      (() => {
+        const wrap = document.querySelector('.search-wrap');
+        const input = document.getElementById('gp-header-search');
+        const panel = document.getElementById('gp-search-suggest');
+        if (!wrap || !input || !panel) return;
+        let maps = null;
+        let loading = false;
+        let items = [];
+        let active = -1;
+        const esc = (value) =>
+          String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const isOpen = () => !panel.hidden;
+        const updateExpanded = () => input.setAttribute('aria-expanded', String(isOpen()));
+        const clearActive = () => {
+          active = -1;
+          input.removeAttribute('aria-activedescendant');
+          panel.querySelectorAll('.search-suggest-item').forEach((el) => {
+            el.classList.remove('is-active');
+            el.setAttribute('aria-selected', 'false');
+          });
+        };
+        const close = () => {
+          if (panel.hidden) return;
+          panel.hidden = true;
+          clearActive();
+          updateExpanded();
+        };
+        const show = () => {
+          panel.hidden = false;
+          updateExpanded();
+        };
+        const load = async () => {
+          if (maps || loading) return;
+          loading = true;
+          try {
+            const response = await fetch('/lab/ze-gameport/maps.json');
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            maps = Array.isArray(data.maps) ? data.maps : [];
+          } catch {
+            maps = [];
+          } finally {
+            loading = false;
+          }
+        };
+        const render = () => {
+          const query = input.value.trim().toLowerCase();
+          if (!query) {
+            close();
+            return;
+          }
+          if (!maps) {
+            panel.innerHTML = '<div class="search-suggest-state">正在搜索…</div>';
+            show();
+            return;
+          }
+          items = maps
+            .map((m) => {
+              const name = String(m.title || '').toLowerCase();
+              const code = String(m.titleEn || '').toLowerCase();
+              const tags = (m.tags || []).join(' ').toLowerCase();
+              let score = 0;
+              if (name === query) score = 6;
+              else if (name.startsWith(query)) score = 4;
+              else if (name.includes(query)) score = 2;
+              if (code === query) score = Math.max(score, 5);
+              else if (code.startsWith(query)) score = Math.max(score, 3);
+              else if (code.includes(query)) score = Math.max(score, 1);
+              if (tags.includes(query)) score = Math.max(score, 0.5);
+              return { m, score };
+            })
+            .filter(({ score }) => score > 0)
+            .sort((a, b) => b.score - a.score || Number(b.m.subs || 0) - Number(a.m.subs || 0))
+            .slice(0, 6);
+          items = items.map((item) => item.m);
+          if (!items.length) {
+            panel.innerHTML = '<div class="search-suggest-state">没有找到匹配的地图<span>按回车查看完整地图库</span></div>';
+            show();
+            return;
+          }
+          panel.innerHTML = items
+            .map((m, i) => {
+              const thumb = m.art || m.cover
+                ? `<img src="${esc(m.art || m.cover)}" alt="" loading="lazy" decoding="async">`
+                : '';
+              return `<a class="search-suggest-item" role="option" id="gp-search-opt-${i}" href="/lab/ze-gameport/maps/${encodeURIComponent(m.id)}/" tabindex="-1" aria-selected="false">${thumb}<span class="search-suggest-copy"><b>${esc(m.title)}</b><small>${esc(m.titleEn || '')} · ${esc(m.difficulty || '')}</small></span><span class="search-suggest-go">打开</span></a>`;
+            })
+            .join('');
+          show();
+        };
+        const setActive = (next) => {
+          if (!items.length) return;
+          active = (next + items.length) % items.length;
+          const links = [...panel.querySelectorAll('.search-suggest-item')];
+          links.forEach((link, i) => {
+            const on = i === active;
+            link.classList.toggle('is-active', on);
+            link.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          input.setAttribute('aria-activedescendant', links[active]?.id || '');
+          links[active]?.scrollIntoView({ block: 'nearest' });
+        };
+        const refresh = async () => {
+          await load();
+          if (document.activeElement === input) render();
+        };
+        input.addEventListener('focus', refresh);
+        input.addEventListener('input', () => {
+          clearActive();
+          refresh();
+        });
+        input.addEventListener('keydown', (event) => {
+          if (event.isComposing || !isOpen()) return;
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            setActive(active + 1);
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            setActive(active - 1);
+          } else if (event.key === 'Enter' && active >= 0) {
+            event.preventDefault();
+            panel.querySelectorAll('.search-suggest-item')[active]?.click();
+          } else if (event.key === 'Escape') {
+            event.preventDefault();
+            close();
+          }
+        });
+        wrap.addEventListener('focusout', (event) => {
+          if (!wrap.contains(event.relatedTarget)) close();
+        });
+        panel.addEventListener('pointerdown', (event) => event.preventDefault());
+        document.addEventListener('pointerdown', (event) => {
+          if (!wrap.contains(event.target)) close();
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+          const target = event.target;
+          if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+          event.preventDefault();
+          input.focus();
+          input.select();
+        });
+      })();
+    </script>
     <script is:inline>
       (() => {
         const root = document.documentElement;
