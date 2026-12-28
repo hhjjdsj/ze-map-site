@@ -1,0 +1,40 @@
+---
+import { WINDOW_DAYS } from '../../lib/map-dates';
+
+interface Props {
+  windowDays?: number;
+}
+
+const { windowDays = WINDOW_DAYS } = Astro.props;
+---
+
+<script define:vars={{ windowDays }}>
+  (function () {
+    function run() {
+      var rows = document.querySelectorAll('.row-item[data-date]');
+      if (!rows.length) return;
+      var now = Date.now();
+      var alive = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var raw = rows[i].getAttribute('data-date');
+        var days = Math.floor((now - new Date(raw + 'T00:00:00Z').getTime()) / 86400000);
+        if (days >= 0 && days <= windowDays) {
+          alive++;
+        } else {
+          rows[i].style.display = 'none';
+        }
+      }
+      var countEl = document.getElementById('channel-count');
+      if (countEl) {
+        var tpl = countEl.getAttribute('data-template') || '{n}';
+        countEl.textContent = tpl.replace('{n}', String(alive));
+      }
+      var emptyEl = document.getElementById('channel-empty');
+      if (emptyEl) emptyEl.style.display = alive === 0 ? '' : 'none';
+      var listEl = document.getElementById('channel-rows');
+      if (listEl) listEl.style.display = alive === 0 ? 'none' : '';
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
+  })();
+</script>

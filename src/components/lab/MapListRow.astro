@@ -1,0 +1,46 @@
+---
+interface Props {
+  map: any;
+  date?: string | null;
+  rank?: number;
+  note?: string;
+  dateLabel?: string;
+}
+
+const { map, date = null, rank, note, dateLabel } = Astro.props;
+const data = map.data ?? {};
+const rawTitle = String(data.title ?? data.titleEn ?? map.id ?? '').trim();
+const titleEn = String(data.titleEn ?? '').trim();
+const displayTitle = rawTitle || titleEn || map.id;
+const showEn = Boolean(rawTitle && titleEn && rawTitle !== titleEn);
+const difficulty = String(data.difficulty ?? '');
+const diffClass =
+  ({
+    入门: 'd-easy',
+    简单: 'd-easy',
+    普通: 'd-normal',
+    困难: 'd-hard',
+    火星: 'd-mars',
+    入土: 'd-hell',
+  })[difficulty] ?? 'd-normal';
+const subs = Number(data.workshopSubs ?? 0);
+---
+
+<a class="row-item" href={`/lab/ze-gameport/maps/${map.id}/`} data-date={date ?? undefined}>
+  {rank ? <span class:list={['row-rank', { top: rank <= 3 }]}>{rank}</span> : null}
+  <span class="row-main">
+    <span class="row-title">{displayTitle}</span>
+    {showEn && <span class="row-en">{titleEn}</span>}
+  </span>
+  <span class="row-meta">
+    {data.stub && <span class="row-flag">资料待补充</span>}
+    {difficulty && <span class:list={['pill', 'difficulty', diffClass]}>{difficulty}</span>}
+    {note && <span class="row-note">{note}</span>}
+    {date && (
+      <time class="row-date" datetime={date}>
+        {dateLabel ? `${dateLabel} ` : ''}{date}
+      </time>
+    )}
+    {!note && subs > 0 && <span class="row-note">订阅 {subs.toLocaleString('en-US')}</span>}
+  </span>
+</a>

@@ -4,6 +4,7 @@ import { getMaps } from '../../../lib/maps';
 import { cardCover } from '../../../lib/cover-thumbs';
 import { galleryFor } from '../../../lib/gallery';
 import { changelogFor } from '../../../lib/changelog';
+import { getNewMaps, getUpdatedMaps } from '../../../lib/map-dates';
 import catalog from '../../../../public/entity/catalog.json';
 import terrManifest from '../../../../data/terr-manifest.json';
 
@@ -85,6 +86,11 @@ const topTags = [...tagCount.entries()]
   .filter(([tag]) => tag !== '已下架')
   .sort((a, b) => b[1] - a[1])
   .slice(0, 8);
+const homeTags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 16);
+const recentUpdated = (await getUpdatedMaps()).slice(0, 8);
+const recentAdded = (await getNewMaps()).slice(0, 6);
+const nameOf = (map: any) => cleanTitle(map.data.title || map.data.titleEn || map.id);
+const enOf = (map: any) => (map.data.titleEn && map.data.titleEn !== map.data.title ? map.data.titleEn : '');
 
 const dateScore = (entry: any) => {
   if (entry?.iso) {
@@ -123,7 +129,7 @@ for (const map of maps) {
     title: cleanTitle(map.data.title),
     cover: cardCover(map.data.cover) ?? '',
     text: latestEntry.text,
-    author: latestEntry.author,
+    author: String(latestEntry.author ?? '').replace(/^作者：/, '').trim(),
     count: entries.length,
     dateShort: shortDate(latestEntry),
     score: dateScore(latestEntry),
@@ -247,11 +253,74 @@ const updates = changeFeed.slice(0, 5);
     </div>
   </section>
 
+  <section class="split insights" aria-label="最近更新与分类浏览">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>最近更新的条目</h2>
+        <a href="/lab/ze-gameport/updates/">查看全部 →</a>
+      </div>
+      {recentUpdated.length ? (
+        <ul class="insight-list">
+          {recentUpdated.map(({ map, date }) => (
+            <li class="insight-item">
+              <div class="insight-main">
+                <a href={`/lab/ze-gameport/maps/${map.id}/`}>{nameOf(map)}</a>
+                {enOf(map) && <small>{enOf(map)} · {map.data.difficulty}</small>}
+              </div>
+              <time class="insight-date" datetime={date}>{date}</time>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="insight-empty">最近 30 天暂无资料更新。</p>
+      )}
+
+      <div class="panel-head insight-head-second">
+        <h2>新增条目</h2>
+        <a href="/lab/ze-gameport/new/">查看全部 →</a>
+      </div>
+      {recentAdded.length ? (
+        <ul class="insight-list">
+          {recentAdded.map(({ map, date }) => (
+            <li class="insight-item">
+              <div class="insight-main">
+                <a href={`/lab/ze-gameport/maps/${map.id}/`}>{nameOf(map)}</a>
+                {enOf(map) && <small>{enOf(map)} · 工坊发布</small>}
+              </div>
+              <time class="insight-date" datetime={date}>{date}</time>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="insight-empty">最近 30 天暂无新发布的图。</p>
+      )}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>按分类浏览</h2>
+        <a href="/lab/ze-gameport/tags/">全部分类 →</a>
+      </div>
+      <div class="chips insight-tags" aria-label="热门标签">
+        {homeTags.map(([tag, count]) => (
+          <a class="chip" href={`/lab/ze-gameport/tags/${encodeURIComponent(tag)}/`}>{tag}<b>{fmt(count)}</b></a>
+        ))}
+      </div>
+      <div class="panel-head insight-head-second">
+        <h2>编辑与校对</h2>
+      </div>
+      <p class="insight-lead">
+        每个条目页都有「编辑」入口：匿名可以补单项，登录可以改整页；所有改动进入审核队列，通过后才会写回条目。
+      </p>
+      <a class="btn btn-ghost insight-action" href="/submit/edit/">参与编辑 →</a>
+    </div>
+  </section>
+
   <section class="split" aria-label="作者改动与实体数据">
     <div class="panel">
       <div class="panel-head">
         <h2>最近作者改动</h2>
-        <a href="/lab/ze-gameport/updates/">全部更新 →</a>
+        <a href="/lab/ze-gameport/changelogs/">全部作者改动 →</a>
       </div>
       {updates.map((item) => (
         <div class="change-item">

@@ -221,7 +221,7 @@ const tabs = [
       <p class="detail-code">{titleEn}</p>
       <div class="detail-tags">
         {tags.slice(0, 6).map((tag: string) => (
-          <a class="pill" href={`/lab/ze-gameport/maps/?tag=${encodeURIComponent(tag)}`}>{tag}</a>
+          <a class="pill" href={`/lab/ze-gameport/tags/${encodeURIComponent(tag)}/`}>{tag}</a>
         ))}
       </div>
       <p class="detail-summary">{shortText(summaryText, 240)}</p>

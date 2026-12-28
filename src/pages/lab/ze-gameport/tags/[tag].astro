@@ -1,0 +1,132 @@
+---
+import LabGameport from '../../../../layouts/LabGameport.astro';
+import { getMaps } from '../../../../lib/maps';
+import { cardCover } from '../../../../lib/cover-thumbs';
+
+export async function getStaticPaths() {
+  const maps = await getMaps();
+  const allTags = [...new Set(maps.flatMap((map) => map.data.tags ?? []))];
+  return allTags.map((tag) => ({
+    params: { tag },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props;
+const allMaps = await getMaps();
+const maps = allMaps
+  .filter((map) => (map.data.tags ?? []).includes(tag))
+  .sort((a, b) => Number(b.data.entityCount ?? 0) - Number(a.data.entityCount ?? 0));
+const fmt = (value: number) => Number(value).toLocaleString('en-US');
+const compact = (value: number) => {
+  const number = Number(value) || 0;
+  return number >= 10000 ? `${(number / 10000).toFixed(1).replace(/\.0$/, '')}万` : fmt(number);
+};
+const diffClass = (value: string) =>
+  ({
+    入门: 'd-easy',
+    简单: 'd-easy',
+    普通: 'd-normal',
+    困难: 'd-hard',
+    火星: 'd-mars',
+    入土: 'd-hell',
+  })[String(value)] ?? 'd-normal';
+---
+
+<LabGameport
+  title={`${tag} | ZE 地图资料站`}
+  description={`${tag} 标签下的僵尸逃跑地图，共 ${maps.length} 张。`}
+  active="tags"
+>
+  <section class="page-head">
+    <div>
+      <ol class="tag-breadcrumbs" aria-label="面包屑">
+        <li><a href="/lab/ze-gameport/tags/">标签索引</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{tag}</li>
+      </ol>
+      <h1>{tag}</h1>
+      <p class="page-lede">
+        共 {maps.length} 张地图，按实体数量排序。
+      </p>
+    </div>
+  </section>
+
+  {maps.length > 0 ? (
+    <>
+      <div class="map-grid" id="tag-grid">
+        {maps.map((map) => {
+          const data = map.data;
+          const cover = data.art || data.cover;
+          return (
+            <a class="map-card" href={`/lab/ze-gameport/maps/${map.id}/`}>
+              <div class="map-cover">
+                {cover ? (
+                  <img src={cardCover(cover)} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span class="cover-fallback">{data.titleEn || 'ZE'}</span>
+                )}
+                <span class={`badge pill difficulty ${diffClass(data.difficulty)}`}>{data.difficulty ?? '普通'}</span>
+                {data.workshopSubs ? <span class="subs">订阅 {compact(data.workshopSubs)}</span> : null}
+              </div>
+              <h2 class="map-title" title={data.title}>{data.title}</h2>
+              <span class="map-code">{data.titleEn}</span>
+              <div class="map-meta">
+                <span>{data.stages ? `${data.stages} 关` : '—'}</span>
+                <span class="sep">·</span>
+                <span>{data.entityCount ? `${fmt(data.entityCount)} 实体` : '—'}</span>
+                <span class="sep">·</span>
+                <span>{data.lastUpdated || '—'}</span>
+              </div>
+              {Array.isArray(data.tags) && data.tags.length > 0 && (
+                <div class="map-tags">
+                  {data.tags.slice(0, 2).map((item: string) => <span class="mini-tag">{item}</span>)}
+                </div>
+              )}
+            </a>
+          );
+        })}
+      </div>
+      <div class="tag-more-wrap">
+        <button class="btn btn-ghost" id="tag-more" type="button" hidden>显示更多</button>
+      </div>
+    </>
+  ) : (
+    <div class="channel-empty">
+      <p><b>该标签下暂无地图。</b></p>
+    </div>
+  )}
+</LabGameport>
+
+{maps.length > 60 && (
+  <script is:inline>
+    (() => {
+      const grid = document.getElementById('tag-grid');
+      const more = document.getElementById('tag-more');
+      if (!grid || !more) return;
+      const PAGE = 60;
+      const cards = [...grid.querySelectorAll('.map-card')];
+      let shown = PAGE;
+      const render = () => {
+        cards.forEach((card, index) => {
+          card.hidden = index >= shown;
+        });
+        const rest = cards.length - shown;
+        more.hidden = rest <= 0;
+        more.textContent = rest > 0 ? `显示更多（还有 ${rest} 张）` : '显示更多';
+      };
+      more.addEventListener('click', () => {
+        shown += PAGE;
+        render();
+      });
+      render();
+    })();
+  </script>
+)}
+
+<style>
+  .tag-breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--dim); font-size: 12px; }
+  .tag-breadcrumbs a { color: var(--muted); }
+  .tag-breadcrumbs a:hover { color: var(--text); }
+  .tag-more-wrap { display: flex; justify-content: center; margin-top: 22px; }
+</style>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  active: 'new' | 'updates' | 'hot';
+}
+
+const { active } = Astro.props;
+
+const tabs = [
+  { key: 'new', href: '/lab/ze-gameport/new/', label: '新增地图', hint: '最近 30 天工坊发布的图' },
+  { key: 'updates', href: '/lab/ze-gameport/updates/', label: '资料更新', hint: '最近 30 天被玩家补充过的本站资料（非作者更新）' },
+  { key: 'hot', href: '/lab/ze-gameport/hot/', label: '工坊热门', hint: '按工坊订阅数排行' },
+] as const;
+---
+
+<nav class="channel-tabs" aria-label="地图动态">
+  {
+    tabs.map((tab) => (
+      <a
+        class:list={['channel-tab', { active: active === tab.key }]}
+        href={tab.href}
+        title={tab.hint}
+        aria-current={active === tab.key ? 'page' : undefined}
+      >
+        {tab.label}
+      </a>
+    ))
+  }
+</nav>
