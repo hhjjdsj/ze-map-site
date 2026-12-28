@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "slug": "ze_out_of_the_cinema_video_2",
+  "baseRev": "fnv1a:7f38a569",
+  "researchRev": null,
+  "heroImage": "/images/covers/custom/ze_out_of_the_cinema_video_2.jpg",
+  "tags": [
+    "BOSS战",
+    "彩蛋",
+    "神器",
+    "音乐",
+    "恐怖"
+  ],
+  "difficulty": "困难",
+  "blocks": [],
+  "guideCleared": false,
+  "infobox": {
+    "author": "闪电",
+    "stages": "1"
+  },
+  "stageRows": null,
+  "itemEdits": [],
+  "itemOrder": [],
+  "videos": null,
+  "history": [
+    {
+      "revision": 561,
+      "submitter": "匿名",
+      "reviewer": "123",
+      "appliedAt": 1798456533265
+    },
+    {
+      "revision": 562,
+      "submitter": "匿名",
+      "reviewer": "123",
+      "appliedAt": 1798456533265
+    },
+    {
+      "revision": 563,
+      "submitter": "匿名",
+      "reviewer": "123",
+      "appliedAt": 1798456533265
+    },
+    {
+      "revision": 564,
+      "submitter": "匿名",
+      "reviewer": "123",
+      "appliedAt": 1798456533265
+    },
+    {
+      "revision": 565,
+      "submitter": "匿名",
+      "reviewer": "123",
+      "appliedAt": 1798456533265
+    }
+  ],
+  "title": "飞常电影院第二部:无限恐惧"
+}
