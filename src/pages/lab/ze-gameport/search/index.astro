@@ -118,7 +118,7 @@ const DATA_KINDS = ['已有攻略资料', '资料待补充'];
     };
     function labUrl(url) {
       var value = String(url == null ? '' : url);
-      if (/^\/(maps|tags|updates|new|hot|about|contribute)(\/|$)/.test(value)) {
+      if (/^\/(maps|tags|updates|new|hot|about|contribute|guess|contributors|thanks)(\/|$)/.test(value)) {
         return '/lab/ze-gameport' + value;
       }
       return value;

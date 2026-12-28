@@ -238,8 +238,8 @@ const tabs = [
         {workshopUrl && (
           <a class="btn btn-ghost" href={workshopUrl} target="_blank" rel="noopener">Steam 工坊 ↗</a>
         )}
-        <a class="detail-edit-link" href={`/edit/${entry.id}/`}>编辑整页</a>
-        <a class="detail-edit-link" href={`/submit/edit/?map=${entry.id}`}>补一条资料</a>
+        <a class="detail-edit-link" href={`/lab/ze-gameport/edit/${entry.id}/`}>编辑整页</a>
+        <a class="detail-edit-link" href={`/lab/ze-gameport/submit/edit/?map=${entry.id}`}>补一条资料</a>
       </div>
       <p class="detail-source">
         作者 {authorDisplay} · 发布于 {d.releaseDate || '未知'} · 最近更新 {d.lastUpdated || '—'}
@@ -256,7 +256,7 @@ const tabs = [
   <div class="detail-layout">
     <div class="detail-main">
       <section id="overview" class="detail-section">
-        <h2>概述 <a class="detail-sec-edit" href={`/edit/${entry.id}/`}>编辑</a></h2>
+        <h2>概述 <a class="detail-sec-edit" href={`/lab/ze-gameport/edit/${entry.id}/`}>编辑</a></h2>
         <p>{summaryText}</p>
         <p class="detail-meta-line">
           <span>{d.game || 'CS2'}</span><span>·</span>
@@ -275,7 +275,7 @@ const tabs = [
 
       {galleryImages.length > 0 && (
         <section id="gallery" class="detail-section">
-          <h2>图片集 <span class="detail-sec-count">{galleryImages.length} 张</span><a class="detail-sec-edit" href={`/submit/edit/?map=${entry.id}`}>补充</a></h2>
+          <h2>图片集 <span class="detail-sec-count">{galleryImages.length} 张</span><a class="detail-sec-edit" href={`/lab/ze-gameport/submit/edit/?map=${entry.id}`}>补充</a></h2>
           <div class="detail-gallery">
             {galleryImages.map((image) => {
               const mediaIndex = mediaIndexBySrc.get(image.src);
@@ -293,13 +293,13 @@ const tabs = [
       )}
 
       <section id="story" class="detail-section">
-        <h2>背景故事 <a class="detail-sec-edit" href={`/edit/${entry.id}/`}>编辑</a></h2>
+        <h2>背景故事 <a class="detail-sec-edit" href={`/lab/ze-gameport/edit/${entry.id}/`}>编辑</a></h2>
         <div class="detail-prose" set:html={storyHtml} />
       </section>
 
       {hasPlay && (
         <section id="play" class="detail-section">
-          <h2>关卡与玩法 {stageEntries.length ? <span class="detail-sec-count">{stageEntries.length} 关</span> : null}<a class="detail-sec-edit" href={`/edit/${entry.id}/`}>编辑</a></h2>
+          <h2>关卡与玩法 {stageEntries.length ? <span class="detail-sec-count">{stageEntries.length} 关</span> : null}<a class="detail-sec-edit" href={`/lab/ze-gameport/edit/${entry.id}/`}>编辑</a></h2>
           {gameplayHtml && <div class="detail-prose" set:html={gameplayHtml} />}
           {stageEntries.length > 0 && (
             <div class="detail-stages">
@@ -321,7 +321,7 @@ const tabs = [
 
       {itemRows.length > 0 && (
         <section id="items" class="detail-section">
-          <h2>神器与道具 <span class="detail-sec-count">{itemRows.length} 件</span><a class="detail-sec-edit" href={`/submit/edit/?map=${entry.id}`}>编辑</a></h2>
+          <h2>神器与道具 <span class="detail-sec-count">{itemRows.length} 件</span><a class="detail-sec-edit" href={`/lab/ze-gameport/submit/edit/?map=${entry.id}`}>编辑</a></h2>
           <div class="detail-table-wrap">
             <table class="detail-table">
               <thead>
@@ -345,7 +345,7 @@ const tabs = [
       )}
 
       <section id="guides" class="detail-section">
-        <h2>攻略 {playerGuideBlocks.length || researchGuides.length ? <span class="detail-sec-count">{playerGuideBlocks.length || researchGuides.length} 篇</span> : null}<a class="detail-sec-edit" href={`/edit/${entry.id}/`}>编辑</a></h2>
+        <h2>攻略 {playerGuideBlocks.length || researchGuides.length ? <span class="detail-sec-count">{playerGuideBlocks.length || researchGuides.length} 篇</span> : null}<a class="detail-sec-edit" href={`/lab/ze-gameport/edit/${entry.id}/`}>编辑</a></h2>
         {guideCleared ? (
           <div class="detail-empty"><b>暂无攻略内容</b><span>该条目暂时没有攻略。</span></div>
         ) : playerGuideBlocks.length ? (
@@ -497,9 +497,9 @@ const tabs = [
         {d.stub && (
           <p class="detail-side-note">资料待补充。欢迎补充背景、关卡、神器或视频。</p>
         )}
-        <a class="detail-side-link" href={`/submit/edit/?map=${entry.id}`}>单项编辑（无需登录）→</a>
+        <a class="detail-side-link" href={`/lab/ze-gameport/submit/edit/?map=${entry.id}`}>单项编辑（无需登录）→</a>
         <br />
-        <a class="detail-side-link" href={`/edit/${entry.id}/`}>整页编辑（需登录）→</a>
+        <a class="detail-side-link" href={`/lab/ze-gameport/edit/${entry.id}/`}>整页编辑（需登录）→</a>
         {workshopUrl && (
           <p class="detail-side-note">
             <a href={workshopUrl} target="_blank" rel="noopener">Steam 工坊 ↗</a>
@@ -511,7 +511,7 @@ const tabs = [
       <div class="detail-side-card detail-side-quiet">
         <h2>数据来源</h2>
         <p>Steam 创意工坊、地图包解析与社区编辑。缺失字段会保留为空，不做占位填充。</p>
-        <a class="detail-side-link" href="/about/">数据说明 →</a>
+        <a class="detail-side-link" href="/lab/ze-gameport/about/">数据说明 →</a>
       </div>
     </aside>
   </div>

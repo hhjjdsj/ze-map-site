@@ -19,7 +19,11 @@ interface Props {
     | 'guess'
     | 'contributors'
     | 'not-found'
-    | 'thanks';
+    | 'thanks'
+    | 'account'
+    | 'inbox'
+    | 'edit'
+    | 'admin';
 }
 
 const {
@@ -72,11 +76,12 @@ const {
         <div class="top-actions">
           <a class="top-link" href="/">原站</a>
           <a class="top-link" href="/lab/ze-gameport/contribute/">投稿</a>
+          <a class="top-link" href="/lab/ze-gameport/inbox/">邮箱</a>
           <button class="theme-toggle" id="gp-theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path></svg>
           </button>
-          <a class="login-btn" href="/account/">
+          <a class="login-btn" href="/lab/ze-gameport/account/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.4 3.6-5.5 7.5-5.5s6.8 2.1 7.5 5.5"></path></svg>
             登录
           </a>
@@ -141,9 +146,6 @@ const {
           <p class="footer-note">
             地图、实体数据与作者改动由社区共同维护，地图版权归原作者所有。数据来自 Steam 创意工坊、地图包解析与社区编辑。
           </p>
-          <p class="footer-note footer-original">
-            原站完整功能：<a href="/">原站首页</a> · <a href="/search/">站内搜索</a> · <a href="/tags/">标签</a> · <a href="/guess/">Z一把</a> · <a href="/preview/">实体预览</a> · <a href="/contributors/">贡献者</a> · <a href="/about/">关于</a>
-          </p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
@@ -160,6 +162,8 @@ const {
           <div class="footer-col">
             <b>参与</b>
             <a href="/lab/ze-gameport/contribute/">投稿与校对</a>
+            <a href="/lab/ze-gameport/account/">我的账号</a>
+            <a href="/lab/ze-gameport/inbox/">我的邮箱</a>
             <a href="/lab/ze-gameport/contributors/">贡献者</a>
             <a href="/lab/ze-gameport/thanks/">特别感谢</a>
             <a href="/lab/ze-gameport/about/">关于本站</a>
