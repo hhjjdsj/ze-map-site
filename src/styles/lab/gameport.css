@@ -214,7 +214,7 @@
       .data-chip i { display: none; }
 
       /* hero cards */
-      .hero { display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 12px; height: 360px; }
+      .hero { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; height: 360px; }
       .hero-card {
         position: relative; display: block; overflow: hidden; isolation: isolate;
         min-width: 0; border: 1px solid var(--line); border-radius: 10px;
@@ -430,7 +430,7 @@
         .bottom-nav a.active svg { color: var(--accent); }
       }
       @media (max-width: 860px) {
-        .hero { grid-template-columns: 1fr 1fr; height: auto; }
+        .hero { grid-template-columns: repeat(3, minmax(0, 1fr)); height: auto; }
         .hero-big { grid-column: 1 / -1; height: 280px; }
         .hero-side { height: 208px; }
         .hero-big .hero-title { font-size: 26px; }
@@ -475,6 +475,8 @@
         .intro-lede i { margin: 0 3px; }
         .intro-date { display: none; }
         .hero { gap: 9px; }
+        .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .hero-side:last-child { grid-column: 1 / -1; }
         .hero-big { height: 236px; border-radius: 8px; }
         .hero-side { height: 178px; border-radius: 8px; }
         .hero-big .hero-body { padding: 16px 14px 13px; }

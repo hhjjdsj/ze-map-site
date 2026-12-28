@@ -1,6 +1,7 @@
 {
   "v": 1,
   "slug": "ze_devil_may_cry",
+  "title": "鬼泣",
   "baseRev": "fnv1a:9553f04a",
   "researchRev": "fnv1a:77074ba4",
   "heroImage": null,
@@ -4370,7 +4371,9 @@
     }
   ],
   "guideCleared": false,
-  "infobox": {},
+  "infobox": {
+    "stages": "5"
+  },
   "stageRows": null,
   "itemEdits": [
     {

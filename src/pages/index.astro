@@ -31,12 +31,21 @@ const diffClass = (value: string) =>
   })[String(value)] ?? 'd-normal';
 
 const hero = [
+  // 站长确认的优先推荐：鬼泣固定放在首页第一张，其余三张保持原有顺序。
+  { id: 'ze_devil_may_cry', image: '/images/covers/custom/ze_Devil_May_Cry.webp' },
   { id: 'ze_dreamin', image: '/images/hero-dreamin.webp' },
   { id: 'ze_tensor_of_ice_v1_1', image: '/images/hero-ice.webp' },
   { id: 'ze_three_eyes', image: '/images/hero-eyes.webp' },
 ]
   .map((item) => ({ ...item, map: find(item.id) }))
   .filter((item) => item.map);
+
+/** 精选卡左上角的标签：标题已经写「鬼泣」时不要再重复同一个词。 */
+const heroTag = (map: any) => {
+  const title = cleanTitle(map.data.title);
+  const code = String(map.data.titleEn ?? '');
+  return (map.data.tags ?? []).find((tag: string) => tag !== title && tag !== code) ?? map.data.tags?.[0] ?? '';
+};
 
 // 首页的“地图库”只放有玩家实机截图的条目，避免把工坊标题图当卡片图导致标题重复。
 const gridSpecs = [
@@ -167,19 +176,29 @@ const updates = changeFeed.slice(0, 5);
           decoding="async"
         />
         <div class="hero-top">
-          <span class="pill">{item.map.data.tags?.[0] ?? 'ZE'}</span>
-          <span class={`pill difficulty ${diffClass(item.map.data.difficulty)}`}>{item.map.data.difficulty}</span>
+          {heroTag(item.map) && <span class="pill">{heroTag(item.map)}</span>}
+          {item.map.data.difficulty && item.map.data.difficulty !== '未知' && (
+            <span class={`pill difficulty ${diffClass(item.map.data.difficulty)}`}>{item.map.data.difficulty}</span>
+          )}
         </div>
         <div class="hero-body">
           <h2 class="hero-title">{cleanTitle(item.map.data.title)}</h2>
           <span class="hero-code">{item.map.data.titleEn}</span>
           <div class="hero-meta">
             <span>订阅 <b title={`${fmt(Number(item.map.data.workshopSubs ?? 0))} 订阅`}>{compact(Number(item.map.data.workshopSubs ?? 0))}</b></span>
-            <span class="sep">·</span>
-            <span>{item.map.data.stages || '—'} 关</span>
-            <span class="sep">·</span>
-            <span>{fmt(Number(item.map.data.entityCount ?? 0))} 实体</span>
-            {index === 0 && (
+            {Number(item.map.data.stages ?? 0) > 0 && (
+              <>
+                <span class="sep">·</span>
+                <span>{item.map.data.stages} 关</span>
+              </>
+            )}
+            {Number(item.map.data.entityCount ?? 0) > 0 && (
+              <>
+                <span class="sep">·</span>
+                <span>{fmt(Number(item.map.data.entityCount ?? 0))} 实体</span>
+              </>
+            )}
+            {index === 0 && item.map.data.lastUpdated && (
               <>
                 <span class="sep">·</span>
                 <span>更新 {item.map.data.lastUpdated}</span>
