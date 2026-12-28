@@ -392,6 +392,9 @@
       .footer-brand .brand-mark { width: 28px; height: 28px; border-radius: 8px; font-size: 11px; box-shadow: none; }
       .footer-brand small { display: block; margin-top: 1px; color: var(--dim); font-size: 11px; font-weight: 400; }
       .footer-note { margin-top: 10px; max-width: 500px; color: var(--dim); font-size: 11.5px; line-height: 1.75; }
+      .footer-original { max-width: 760px; }
+      .footer-original a { color: var(--muted); }
+      .footer-original a:hover { color: var(--accent); }
       .footer-cols { display: flex; gap: 42px; }
       .footer-col b { display: block; margin-bottom: 5px; color: var(--text); font-size: 12px; font-weight: 600; }
       .footer-col a { display: block; padding: 3px 0; color: var(--muted); font-size: 12px; }
