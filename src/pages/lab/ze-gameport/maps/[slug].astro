@@ -7,6 +7,7 @@ import { cardCover } from '../../../../lib/cover-thumbs';
 import { parseResearchBody } from '../../../../../shared/research-body.mjs';
 import { docToHtml, textToDoc, markdownToHtml } from '../../../../../shared/doc-render.mjs';
 import { VIDEO_CATEGORIES, videoKindOf, videoCategoryLabel } from '../../../../../shared/videos.mjs';
+import VideoEmbed from '../../../../components/VideoEmbed.astro';
 
 export async function getStaticPaths() {
   const maps = await getMaps();
@@ -403,38 +404,18 @@ const tabs = [
       {displayVideoGroups.length > 0 && (
         <section id="videos" class="detail-section">
           <h2>视频 <span class="detail-sec-count">{displayVideos.length} 个</span></h2>
-          <ul class="detail-video-list">
-            {displayVideoGroups.flatMap((group) => group.items.map((item: any) => (
-              <li>
-                <details class="detail-video">
-                  <summary>
-                    <span class="detail-video-play" aria-hidden="true">▶</span>
-                    <span class="detail-video-main">
-                      <b>{title} · {group.label}</b>
-                      <small>{videoCode(item.url)} · {/bilibili|b23\.tv/i.test(item.url) ? 'Bilibili' : '外部视频'}</small>
-                    </span>
-                    <span class="detail-video-open">{videoEmbedUrl(item.url) ? '展开播放 ▾' : '查看链接 ▾'}</span>
-                  </summary>
-                  <div class="detail-video-body">
-                    {videoEmbedUrl(item.url) ? (
-                      <iframe
-                        src={videoEmbedUrl(item.url)}
-                        title={`${title} · ${group.label}`}
-                        loading="lazy"
-                        allowfullscreen
-                        referrerpolicy="no-referrer"
-                      />
-                    ) : (
-                      <p class="detail-video-fallback">这个链接无法在页内播放，请打开原站查看。</p>
-                    )}
-                    <a href={item.url} target="_blank" rel="noopener">
-                      在 {/bilibili|b23\.tv/i.test(item.url) ? 'Bilibili' : '原站'} 打开 ↗
-                    </a>
-                  </div>
-                </details>
-              </li>
-            )))}
-          </ul>
+          <div class="detail-video-groups">
+            {displayVideoGroups.map((group) => (
+              <div class="detail-video-group">
+                <h3>{group.label}</h3>
+                <div class="detail-video-cards">
+                  {group.items.map((item: any) => (
+                    <VideoEmbed url={item.url} thanksHref="/lab/ze-gameport/thanks/" />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       )}
 
@@ -811,6 +792,9 @@ const tabs = [
   .detail-more summary { cursor: pointer; color: var(--muted); font-size: 12px; }
   .detail-more summary:hover { color: var(--text); }
   .detail-video-list { margin: 0; padding: 0; list-style: none; max-width: 780px; border-top: 1px solid var(--line); }
+  .detail-video-groups { display: flex; flex-direction: column; gap: 20px; max-width: 820px; }
+  .detail-video-group h3 { margin: 0 0 8px; color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+  .detail-video-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .detail-video-list li { border-bottom: 1px solid var(--line); }
   .detail-video summary { display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; list-style: none; }
   .detail-video summary::-webkit-details-marker { display: none; }
@@ -893,6 +877,7 @@ const tabs = [
   }
   @media (max-width: 640px) {
     .detail-crumbs { font-size: 11.5px; margin-bottom: 10px; }
+    .detail-video-cards { grid-template-columns: 1fr; }
     .detail-art { height: 220px; min-height: 220px; border-radius: 8px; }
     .detail-art-strip { gap: 5px; left: 9px; right: 9px; bottom: 9px; }
     .detail-art-top { left: 9px; right: 9px; top: 9px; }

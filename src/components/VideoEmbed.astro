@@ -25,9 +25,11 @@ interface Props {
   title?: string;
   /** 视频类型标签（可选）：例如「地图档案」。空字符串 = 不显示 */
   kind?: string;
+  /** 授权名单页地址（lab 预览可以用自己的 thanks 路由） */
+  thanksHref?: string;
 }
 
-const { url, title = '', kind = '' } = Astro.props;
+const { url, title = '', kind = '', thanksHref = '/thanks/' } = Astro.props;
 
 let embedUrl: string | null = null;
 let platform = 'other';
@@ -98,7 +100,7 @@ const vid = (() => {
         </a>
         {kind && <span class="video-kind">{kind}</span>}
         {/* 该 UP 主已明确同意收录时才显示（名单见 /thanks/）—— 由接口的 ok 标记决定 */}
-        <a class="video-ok" data-vp-ok href="/thanks/" hidden title="这位 UP 主已同意本站收录，点开看完整名单">
+        <a class="video-ok" data-vp-ok href={thanksHref} hidden title="这位 UP 主已同意本站收录，点开看完整名单">
           ✓ 已获授权
         </a>
       </div>
