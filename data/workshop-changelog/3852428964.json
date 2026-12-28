@@ -1,0 +1,42 @@
+{
+  "workshopId": "3852428964",
+  "fetchedAt": "2026-12-23T11:29:02.636Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 21 日 上午 10:55",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "降低了一些推力"
+    },
+    {
+      "date": "更新于：12 月 19 日 上午 2:47",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "Updated some things on the map based on the old version of the CFG"
+    },
+    {
+      "date": "更新于：12 月 19 日 上午 12:29",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "修复空气墙和奶"
+    },
+    {
+      "date": "更新于：12 月 19 日 上午 12:27",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "解决了达不到BOSS和 奶人不能奶自己的问题"
+    },
+    {
+      "date": "更新于：12 月 18 日 上午 3:36",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "fix more bug"
+    },
+    {
+      "date": "更新于：12 月 7 日 上午 6:48",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "Created ze_terraria_xyy."
+    }
+  ]
+}

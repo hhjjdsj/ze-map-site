@@ -1,7 +1,19 @@
 {
   "workshopId": "3853125669",
-  "fetchedAt": "2026-12-14T20:53:36.277Z",
+  "fetchedAt": "2026-12-23T11:31:39.087Z",
   "entries": [
+    {
+      "date": "更新于：12 月 21 日 下午 4:36",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "Sync with latest upstream map update (3830661628) + EN translation"
+    },
+    {
+      "date": "更新于：12 月 11 日 下午 1:57",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "Set visibility to unlisted"
+    },
     {
       "date": "更新于：12 月 11 日 下午 12:10",
       "iso": null,
