@@ -1,0 +1,208 @@
+---
+import LabGameport from '../../layouts/LabGameport.astro';
+import { getMaps } from '../../lib/maps';
+import { cardCover } from '../../lib/cover-thumbs';
+import catalog from '../../../public/entity/catalog.json';
+import terrManifest from '../../../data/terr-manifest.json';
+
+const maps = await getMaps();
+const rows = (catalog.maps as any[]).filter((map) => !map.alt);
+const fmt = (n: number) => Number(n).toLocaleString('en-US');
+const compact = (n: number) => {
+  const value = Number(n) || 0;
+  return value >= 10000 ? `${(value / 10000).toFixed(1).replace(/\.0$/, '')}万` : fmt(value);
+};
+const cleanTitle = (value: string) =>
+  String(value ?? '')
+    .replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const hasChinese = (value: string) => /[\u4e00-\u9fff]/.test(String(value ?? ''));
+
+const withEntities = maps.filter((m) => Number(m.data.entityCount) > 0).length;
+const totalEntities = maps.reduce((sum, m) => sum + (Number(m.data.entityCount) || 0), 0);
+const manifest = terrManifest as { ids?: unknown[]; maps?: Record<string, unknown> };
+const terrIds = new Set(
+  (Array.isArray(manifest.ids) ? manifest.ids : Object.keys(manifest.maps ?? {})).map(String),
+);
+const terrainCount = new Set(
+  maps
+    .map((m) => String(m.data.workshopId ?? ''))
+    .filter((id) => id && terrIds.has(id)),
+).size;
+
+const categoryLabels: Record<string, string> = {
+  env: '环境点（地形轮廓）',
+  logic: '逻辑节点',
+  mech: '机关 / 门',
+  tele: '传送门 / 落点',
+  break: '可破坏物',
+  spawn: '出生点',
+  hurt: '危险区 / 火焰',
+  trig: '触发区',
+  path: '路径点 / 逃跑线',
+  item: '武器 / 道具',
+  prop: '模型 / 道具',
+  misc: '其他',
+};
+const categoryTotals = new Map<string, number>();
+for (const map of rows) {
+  for (const [key, value] of Object.entries(map.c ?? {})) {
+    categoryTotals.set(key, (categoryTotals.get(key) ?? 0) + (Number(value) || 0));
+  }
+}
+const categories = [...categoryTotals.entries()]
+  .map(([key, count]) => ({ key, label: categoryLabels[key] ?? key, count }))
+  .filter((item) => item.count > 0)
+  .sort((a, b) => b.count - a.count);
+const maxCategory = categories[0]?.count ?? 1;
+
+const topMaps = [...maps]
+  .filter((map) => Number(map.data.entityCount) > 0 && map.data.cover && hasChinese(map.data.title))
+  .sort((a, b) => Number(b.data.entityCount || 0) - Number(a.data.entityCount || 0))
+  .slice(0, 8);
+---
+
+<LabGameport
+  title="实体数据 | ZE 地图资料站"
+  description="CS2 僵尸逃跑地图实体预览：传送门、机关、危险区、路径点的 3D / 平面视图。"
+  active="entity"
+>
+  <section class="page-head" aria-labelledby="entity-title">
+    <div>
+      <h1 id="entity-title">地图实体预览</h1>
+      <p class="page-lede">
+        Steam 工坊地图包解析的传送门、机关、危险区、路径点，支持 3D / 平面视图与按关卡筛选；目前 <b>{fmt(withEntities)}</b> 张地图有实体数据。
+      </p>
+    </div>
+  </section>
+
+  <section class="ent-hero" aria-label="实体预览工具">
+    <figure class="ent-shot">
+      <img src="/images/preview.webp" width="1440" height="900" alt="实体预览工具实际界面：三眼的 3D 结构、图层与关卡筛选" fetchpriority="high" decoding="async" />
+      <span class="pill edit ent-shot-label">实机预览 · 三眼</span>
+    </figure>
+    <div class="ent-hero-copy">
+      <h2>按关卡查看实体结构</h2>
+      <p>
+        旋转、筛选、按关卡查看，支持 PNG 导出。数据来自 Steam 创意工坊地图包。
+      </p>
+      <div class="ent-stats">
+        <div class="fact"><b>{fmt(terrainCount)}</b><span>套真实碰撞地形</span></div>
+        <div class="fact"><b>{fmt(Number(catalog.meta.entities_all ?? totalEntities))}</b><span>实体总数</span></div>
+        <div class="fact"><b>{fmt(Number(catalog.meta.entities_kept ?? 0))}</b><span>可绘点位</span></div>
+      </div>
+      <div class="ent-actions">
+        <a class="btn btn-primary" href="/preview/">打开实体预览 →</a>
+        <a class="btn btn-ghost" href="/maps/?entity=1">只看带实体数据的地图</a>
+      </div>
+      <p class="ent-source">数据来源：Steam 创意工坊地图包 · Source2Viewer 解析 · 解析版本 {catalog.meta.built}</p>
+    </div>
+  </section>
+
+  <section class="ent-section" aria-labelledby="entity-chart-title">
+    <div class="section-head">
+      <div class="section-title">
+        <h2 id="entity-chart-title">实体构成</h2>
+        <span class="section-count">{fmt(rows.length)} 张带实体数据的 ZE 地图</span>
+      </div>
+    </div>
+    <div class="ent-grid" data-pagefind-ignore>
+      <div class="ent-chart-panel">
+        <div class="ent-bars">
+          {categories.map((category) => (
+            <div class="ent-bar-row">
+              <span>{category.label}</span>
+              <div class="ent-bar-track" aria-hidden="true">
+                <i style={`width: ${Math.max(2, Math.round((category.count / maxCategory) * 100))}%`}></i>
+              </div>
+              <b>{fmt(category.count)}</b>
+            </div>
+          ))}
+        </div>
+        <p class="ent-chart-note">按所有带实体数据的地图合计；分类可能因地图包定义略有差异。</p>
+      </div>
+
+      <div class="ent-top-panel">
+        <div class="panel-head">
+          <h2>实体最多的地图</h2>
+          <a href="/maps/?sort=entities">按实体排序 →</a>
+        </div>
+        <div class="ent-top-list">
+          {topMaps.map((map, index) => (
+            <a href={`/maps/${map.id}/`}>
+              <span class="ent-top-rank">{String(index + 1).padStart(2, '0')}</span>
+              <img src={cardCover(map.data.cover)} alt="" loading="lazy" decoding="async" />
+              <span class="ent-top-copy">
+                <b>{cleanTitle(map.data.title)}</b>
+                <small>{fmt(Number(map.data.entityCount ?? 0))} 实体 · {map.data.stages || '—'} 关 · {compact(Number(map.data.workshopSubs ?? 0))} 订阅</small>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ent-note">
+    <div>
+      <h2>统计口径</h2>
+      <p>
+        实体总数：地图内记录的实体实例数。可绘点位：预览可渲染的点位。
+        地形：按工坊 ID 去重统计，共 {fmt(terrainCount)} 套。完整口径见 <a href="/about/">关于本站</a>。
+      </p>
+    </div>
+        <a class="btn btn-ghost" href="/preview/">进入实体预览 →</a>
+  </section>
+</LabGameport>
+
+<style>
+  .ent-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: center; }
+  .ent-shot { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-soft); }
+  .ent-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+  .ent-shot-label { position: absolute; left: 12px; top: 12px; }
+  .ent-hero-copy h2 { font-size: clamp(24px, 2.2vw, 30px); font-weight: 700; letter-spacing: 0; margin: 0 0 10px; line-height: 1.25; }
+  .ent-hero-copy > p { color: var(--muted); font-size: 14px; line-height: 1.85; }
+  .ent-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 14px; }
+  .ent-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+  .ent-source { margin-top: 13px; color: var(--dim); font-size: 11.5px; line-height: 1.7; }
+  .ent-section { margin-top: 32px; }
+  .ent-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px; }
+  .ent-chart-panel { padding: 0; }
+  .ent-bars { display: grid; gap: 9px; }
+  .ent-bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 62px; align-items: center; gap: 10px; font-size: 12px; }
+  .ent-bar-row > span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ent-bar-row > b { color: var(--text); font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-align: right; }
+  .ent-bar-track { height: 6px; border-radius: 2px; background: var(--surface-3); overflow: hidden; }
+  .ent-bar-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+  .ent-chart-note { margin-top: 14px; color: var(--dim); font-size: 11px; line-height: 1.6; }
+  .ent-top-panel { padding-left: 32px; border-left: 1px solid var(--line); }
+  .ent-top-list { display: grid; gap: 2px; }
+  .ent-top-list a { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-top: 1px solid var(--line); min-width: 0; }
+  .ent-top-list a:first-child { border-top: 0; }
+  .ent-top-rank { flex: none; width: 18px; color: var(--accent); font-family: var(--font-mono); font-size: 11px; }
+  .ent-top-list img { width: 58px; height: 36px; flex: none; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); }
+  .ent-top-copy { min-width: 0; }
+  .ent-top-copy b { display: block; color: var(--text); font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ent-top-list a:hover b { color: var(--accent); }
+  .ent-top-copy small { display: block; margin-top: 2px; color: var(--dim); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ent-note { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 26px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ent-note h2 { font-size: 18px; font-weight: 700; line-height: 1.4; margin: 0 0 6px; }
+  .ent-note p { max-width: 760px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+  .ent-note a { color: var(--accent); }
+  .ent-note .btn { flex: none; }
+  @media (max-width: 900px) {
+    .ent-hero { grid-template-columns: 1fr; }
+    .ent-grid { grid-template-columns: 1fr; }
+    .ent-top-panel { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+    .ent-note { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .ent-shot img { aspect-ratio: 16 / 10; }
+    .ent-stats { gap: 6px; }
+    .ent-bar-row { grid-template-columns: 112px minmax(0, 1fr) 54px; gap: 7px; font-size: 11px; }
+    .ent-note { padding: 18px 0; }
+    .ent-note h2 { font-size: 16px; }
+    .ent-hero-copy h2 { font-size: 26px; }
+  }
+</style>

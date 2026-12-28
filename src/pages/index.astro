@@ -1,130 +1,385 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import LabGameport from '../layouts/LabGameport.astro';
 import { getMaps } from '../lib/maps';
+import { cardCover } from '../lib/cover-thumbs';
+import { galleryFor } from '../lib/gallery';
+import { changelogFor } from '../lib/changelog';
 import { getNewMaps, getUpdatedMaps } from '../lib/map-dates';
+import catalog from '../../public/entity/catalog.json';
+import terrManifest from '../../data/terr-manifest.json';
 
 const maps = await getMaps();
-const updated = (await getUpdatedMaps()).slice(0, 8);
-const added = (await getNewMaps()).slice(0, 6);
-const spotlight = maps.find((m) => m.data.spotlight) ?? maps.find((m) => m.data.featured) ?? maps[0];
+const fmt = (n: number) => Number(n).toLocaleString('en-US');
+const compact = (n: number) => {
+  const value = Number(n) || 0;
+  return value >= 10000 ? `${(value / 10000).toFixed(1).replace(/\.0$/, '')}万` : fmt(value);
+};
+const cleanTitle = (value: string) =>
+  String(value ?? '')
+    .replace(/(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const find = (id: string) => maps.find((m) => m.id.toLowerCase() === id.toLowerCase());
+const diffClass = (value: string) =>
+  ({
+    入门: 'd-easy',
+    简单: 'd-easy',
+    普通: 'd-normal',
+    困难: 'd-hard',
+    火星: 'd-mars',
+    入土: 'd-hell',
+  })[String(value)] ?? 'd-normal';
 
-const tagCounts = new Map<string, number>();
-for (const map of maps) for (const tag of map.data.tags ?? []) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 16);
+const hero = [
+  { id: 'ze_dreamin', image: '/images/hero-dreamin.webp' },
+  { id: 'ze_tensor_of_ice_v1_1', image: '/images/hero-ice.webp' },
+  { id: 'ze_three_eyes', image: '/images/hero-eyes.webp' },
+]
+  .map((item) => ({ ...item, map: find(item.id) }))
+  .filter((item) => item.map);
+
+// 首页的“地图库”只放有玩家实机截图的条目，避免把工坊标题图当卡片图导致标题重复。
+const gridSpecs = [
+  { id: 'ze_samosbor' },
+  { id: 'ze_tenkinoko_welkin_z', prefer: /道中/ },
+  { id: 'ze_obf_filth_v1' },
+  { id: 'ze_bh3rd_babel_z' },
+  { id: 'ze_luciddreams_cs2' },
+  { id: 'ze_project_codex_z' },
+  { id: 'ze_flower' },
+  { id: 'ze_mist_p' },
+  { id: 'ze_bh3rd_cyberpunk_z' },
+];
+const gridCards = gridSpecs.flatMap(({ id, prefer }) => {
+  const map = find(id);
+  if (!map) return [];
+  const gallery = galleryFor(id);
+  const shots = gallery.filter((image) => image.kind === 'user');
+  const chosen = (prefer ? shots.find((image) => prefer.test(image.caption)) : null) ?? shots[0] ?? gallery[0];
+  return [{ map, image: chosen?.src ?? map.data.cover ?? '' }];
+});
+
+const hasChinese = (value: string) => /[\u4e00-\u9fff]/.test(String(value ?? ''));
+const hotMaps = [...maps]
+  .filter((m) => m.data.workshopSubs && m.data.cover && hasChinese(m.data.title))
+  .sort((a, b) => Number(b.data.workshopSubs || 0) - Number(a.data.workshopSubs || 0))
+  .slice(0, 5);
+
+const withEntities = maps.filter((m) => m.data.entitySlug).length;
 const totalEntities = maps.reduce((sum, m) => sum + (Number(m.data.entityCount) || 0), 0);
-const nameOf = (m: any) => String(m.data.title || m.data.titleEn || m.id).trim();
-const enOf = (m: any) => (m.data.titleEn && m.data.titleEn !== nameOf(m) ? m.data.titleEn : '');
+const stubs = maps.filter((m) => m.data.stub).length;
+const latest = maps.map((m) => String(m.data.lastUpdated ?? '')).filter(Boolean).sort().at(-1) ?? '—';
 
-const authorName = spotlight?.data.author ?? spotlight?.data.uploader ?? '未知';
-const spotlightSummary = String(spotlight?.data.summary ?? '').replace(/\*\*/g, '').replace(/\n+/g, ' ').trim()
-  || `作者 ${authorName}${spotlight?.data.stages ? `，共 ${spotlight.data.stages} 关` : ''}；收录背景故事、关卡流程、神器与皮肤、攻略和作者更新。`;
+const manifest = terrManifest as { ids?: unknown[]; maps?: Record<string, unknown> };
+const terrIds = new Set(
+  (Array.isArray(manifest.ids) ? manifest.ids : Object.keys(manifest.maps ?? {})).map(String),
+);
+const terrainCount = new Set(
+  maps
+    .map((m) => String(m.data.workshopId ?? ''))
+    .filter((id) => id && terrIds.has(id)),
+).size;
+
+const tagCount = new Map<string, number>();
+for (const m of maps) for (const tag of m.data.tags ?? []) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
+const topTags = [...tagCount.entries()]
+  .filter(([tag]) => tag !== '已下架')
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 8);
+const homeTags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 16);
+const recentUpdated = (await getUpdatedMaps()).slice(0, 8);
+const recentAdded = (await getNewMaps()).slice(0, 6);
+const nameOf = (map: any) => cleanTitle(map.data.title || map.data.titleEn || map.id);
+const enOf = (map: any) => (map.data.titleEn && map.data.titleEn !== map.data.title ? map.data.titleEn : '');
+
+const dateScore = (entry: any) => {
+  if (entry?.iso) {
+    const parsed = Date.parse(entry.iso);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  const match = String(entry?.date ?? '').match(/(?:(\d{4})\s*年\s*)?(\d+)\s*月\s*(\d+)\s*日/);
+  if (!match) return 0;
+  const year = match[1] ? Number(match[1]) : 2026;
+  return year * 10000 + Number(match[2]) * 100 + Number(match[3]);
+};
+const shortDate = (entry: any) => {
+  const raw = String(entry?.date ?? '').replace(/^更新于：/, '');
+  const match = raw.match(/(?:(\d{4})\s*年\s*)?(\d+)\s*月\s*(\d+)\s*日/);
+  if (!match) return raw;
+  return (match[1] ? match[1] + '/' : '') + Number(match[2]) + '/' + Number(match[3]);
+};
+const meaningful = (entry: any) => {
+  const text = String(entry?.text ?? '').replace(/\s+/g, '').trim();
+  return text.length >= 4 && !/^update$/i.test(text);
+};
+
+let archiveCount = 0;
+let totalChanges = 0;
+const changeFeed: any[] = [];
+for (const map of maps) {
+  const entries = changelogFor(map.data.workshopId);
+  if (!entries.length) continue;
+  archiveCount += 1;
+  totalChanges += entries.length;
+  if (!map.data.cover) continue;
+  const latestEntry = entries.find((entry: any) => meaningful(entry));
+  if (!latestEntry) continue;
+  changeFeed.push({
+    map,
+    title: cleanTitle(map.data.title),
+    cover: cardCover(map.data.cover) ?? '',
+    text: latestEntry.text,
+    author: String(latestEntry.author ?? '').replace(/^作者：/, '').trim(),
+    count: entries.length,
+    dateShort: shortDate(latestEntry),
+    score: dateScore(latestEntry),
+  });
+}
+changeFeed.sort((a, b) => b.score - a.score || Number(b.map.data.workshopSubs || 0) - Number(a.map.data.workshopSubs || 0));
+const updates = changeFeed.slice(0, 5);
 ---
 
-<BaseLayout
-  title="ZE 百科｜CS2 僵尸逃跑地图资料库"
-  description={`ZE 百科收录 ${maps.length} 张 CS2 僵尸逃跑地图的条目：背景故事、关卡流程、神器与皮肤、作者更新和社区攻略。`}
+<LabGameport
+  title="CS2 僵尸逃跑地图 | ZE 地图资料站"
+  description={`CS2 僵尸逃跑地图资料：${maps.length} 张地图、实体数据、作者改动与社区攻略。`}
+  active="home"
 >
-  <div class="container">
-    <section class="wk-portal">
-      <div class="wk-portal-grid">
-        <div>
-          <p class="wk-eyebrow">社区维护 · 非官方资料库</p>
-          <h1 class="wk-title-xl">CS2 僵尸逃跑的<br /><em>中文地图百科</em></h1>
-          <p class="wk-lead">
-            收录 <b>{maps.length}</b> 张 ZE 地图的条目：背景故事、关卡流程、神器与皮肤、作者更新与玩家攻略。
-            内容由社区逐条校对，每个条目都能追溯到最后一次编辑。
-          </p>
-          <form class="wk-search-big" action="/search/" method="get" role="search">
-            <input name="q" type="search" placeholder="输入地图名、内部名或标签，例如 ze_devil_may_cry" />
-            <button type="submit">搜索条目</button>
-          </form>
-          <p class="wk-search-hint">支持中文名、英文名、地图代码与别名；回车直接进入搜索结果。</p>
-          <div class="wk-stats-inline">
-            <div><b>{maps.length.toLocaleString('en-US')}</b><span>地图条目</span></div>
-            <div><b>{totalEntities.toLocaleString('en-US')}</b><span>实体总数</span></div>
-            <div><b>{tags.length}</b><span>热门标签</span></div>
+  <section class="intro" aria-labelledby="page-title">
+    <div>
+      <h1 id="page-title">CS2 僵尸逃跑地图</h1>
+      <p class="intro-lede">
+        <b>{fmt(maps.length)}</b> 张地图<i>·</i><b>{fmt(withEntities)}</b> 张带实体数据<i>·</i><b>{fmt(totalChanges)}</b> 条作者改动<i>·</i><b>{fmt(stubs)}</b> 张资料待补充
+      </p>
+    </div>
+    <span class="intro-date">资料更新 {latest}</span>
+  </section>
+
+  <section class="hero" aria-label="推荐地图" data-pagefind-ignore>
+    {hero.map((item, index) => (
+      <a class:list={["hero-card", index === 0 ? "hero-big" : "hero-side"]} href={`/maps/${item.map.id}/`}>
+        <img
+          src={item.image}
+          alt={`${cleanTitle(item.map.data.title)} 游戏画面`}
+          width="1600"
+          height="900"
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchpriority={index === 0 ? "high" : undefined}
+          decoding="async"
+        />
+        <div class="hero-top">
+          <span class="pill">{item.map.data.tags?.[0] ?? 'ZE'}</span>
+          <span class={`pill difficulty ${diffClass(item.map.data.difficulty)}`}>{item.map.data.difficulty}</span>
+        </div>
+        <div class="hero-body">
+          <h2 class="hero-title">{cleanTitle(item.map.data.title)}</h2>
+          <span class="hero-code">{item.map.data.titleEn}</span>
+          <div class="hero-meta">
+            <span>订阅 <b title={`${fmt(Number(item.map.data.workshopSubs ?? 0))} 订阅`}>{compact(Number(item.map.data.workshopSubs ?? 0))}</b></span>
+            <span class="sep">·</span>
+            <span>{item.map.data.stages || '—'} 关</span>
+            <span class="sep">·</span>
+            <span>{fmt(Number(item.map.data.entityCount ?? 0))} 实体</span>
+            {index === 0 && (
+              <>
+                <span class="sep">·</span>
+                <span>更新 {item.map.data.lastUpdated}</span>
+              </>
+            )}
           </div>
         </div>
+      </a>
+    ))}
+  </section>
 
-        {spotlight && (
-          <aside class="wk-portal-aside">
-            <h2 class="wk-aside-title">精选条目</h2>
-            <a class="wk-feature" href={`/maps/${spotlight.id}/`}>
-              {spotlight.data.cover && <img src={spotlight.data.cover} alt={spotlight.data.title} />}
-              <h3>{spotlight.data.title}</h3>
-              <p>{spotlightSummary.length > 130 ? `${spotlightSummary.slice(0, 130)}…` : spotlightSummary}</p>
-              <span class="wk-feature-meta">最近更新 {spotlight.data.lastUpdated ?? '—'} · 社区维护</span>
-            </a>
-          </aside>
-        )}
+  <section class="hot" aria-labelledby="hot-title">
+    <div class="section-head hot-head">
+      <div class="section-title">
+        <h2 id="hot-title">订阅排行</h2>
+        <span class="section-count">Steam 创意工坊</span>
       </div>
-    </section>
+    </div>
+    <div class="hot-list" data-pagefind-ignore>
+      {hotMaps.map((map, index) => (
+        <a class="hot-item" href={`/maps/${map.id}/`}>
+          <span class="hot-rank">{String(index + 1).padStart(2, '0')}</span>
+          <img src={cardCover(map.data.cover)} alt="" loading="lazy" decoding="async" />
+          <span class="hot-copy">
+            <b title={cleanTitle(map.data.title)}>{cleanTitle(map.data.title)}</b>
+            <small>{compact(Number(map.data.workshopSubs ?? 0))} 订阅 · {map.data.stages || '—'} 关</small>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
 
-    <section class="wk-section">
-      <div class="wk-columns">
-        <div>
-          <div class="wk-section-head">
-            <h2>最近更新的条目</h2>
-            <a href="/updates/">查看全部 →</a>
+  <section aria-labelledby="maps-title">
+    <div class="section-head">
+      <div class="section-title">
+        <h2 id="maps-title">地图库</h2>
+        <span class="section-count">{fmt(maps.length)} 张地图</span>
+      </div>
+      <a class="section-more" href="/maps/">查看全部 →</a>
+    </div>
+    <div class="chips" aria-label="按标签浏览">
+      <a class="chip active" href="/maps/">全部<b>{fmt(maps.length)}</b></a>
+      {topTags.map(([tag, count]) => (
+        <a class="chip" href={`/maps/?tag=${encodeURIComponent(tag)}`}>{tag}<b>{fmt(count)}</b></a>
+      ))}
+    </div>
+    <div class="map-grid" data-pagefind-ignore>
+      {gridCards.map(({ map, image }) => (
+        <a class="map-card" href={`/maps/${map.id}/`}>
+          <div class="map-cover">
+            <img src={image} alt={`${cleanTitle(map.data.title)} 实机画面`} loading="lazy" decoding="async" />
+            <span class={`badge pill difficulty ${diffClass(map.data.difficulty)}`}>{map.data.difficulty}</span>
+            <span class="subs" title={`${fmt(Number(map.data.workshopSubs ?? 0))} 订阅`}>订阅 {compact(Number(map.data.workshopSubs ?? 0))}</span>
           </div>
-          <ul class="wk-list">
-            {updated.map(({ map, date }) => (
-              <li>
-                <div>
-                  <a href={`/maps/${map.id}/`}>{nameOf(map)}</a>
-                  {enOf(map) && <small>{enOf(map)} · {map.data.difficulty}</small>}
-                </div>
-                <span class="wk-list-meta">{date}</span>
-              </li>
-            ))}
-          </ul>
+          <h3 class="map-title" title={cleanTitle(map.data.title)}>{cleanTitle(map.data.title)}</h3>
+          <span class="map-code">{map.data.titleEn}</span>
+          <div class="map-meta">
+            <span>{map.data.stages || '—'} 关</span>
+            <span class="sep">·</span>
+            <span>{fmt(Number(map.data.entityCount ?? 0))} 实体</span>
+            <span class="sep">·</span>
+            <span>{map.data.lastUpdated}</span>
+          </div>
+          {map.data.tags?.length ? (
+            <div class="map-tags">
+              {map.data.tags.slice(0, 2).map((tag) => <span class="mini-tag">{tag}</span>)}
+            </div>
+          ) : null}
+        </a>
+      ))}
+    </div>
+  </section>
 
-          {added.length > 0 && (
-            <>
-              <div class="wk-section-head" style="margin-top:32px">
-                <h2>新增条目</h2>
-                <a href="/new/">查看全部 →</a>
+  <section class="split insights" aria-label="最近更新与分类浏览">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>最近更新的条目</h2>
+        <a href="/updates/">查看全部 →</a>
+      </div>
+      {recentUpdated.length ? (
+        <ul class="insight-list" data-pagefind-ignore>
+          {recentUpdated.map(({ map, date }) => (
+            <li class="insight-item">
+              <div class="insight-main">
+                <a href={`/maps/${map.id}/`}>{nameOf(map)}</a>
+                {enOf(map) && <small>{enOf(map)} · {map.data.difficulty}</small>}
               </div>
-              <ul class="wk-list">
-                {added.map(({ map, date }) => (
-                  <li>
-                    <div>
-                      <a href={`/maps/${map.id}/`}>{nameOf(map)}</a>
-                      {enOf(map) && <small>{enOf(map)} · 工坊发布</small>}
-                    </div>
-                    <span class="wk-list-meta">{date}</span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-        <div>
-          <div class="wk-section-head">
-            <h2>按分类浏览</h2>
-            <a href="/tags/">全部分类 →</a>
-          </div>
-          <div class="wk-tag-cloud">
-            {tags.map(([tag, count]) => (
-              <a class="wk-tag" href={`/tags/${tag}/`}>{tag}<b>{count}</b></a>
-            ))}
-          </div>
-          <div class="wk-section-head" style="margin-top:32px">
-            <h2>编辑与校对</h2>
-          </div>
-          <p class="wk-lead" style="font-size:13.5px;margin-top:12px">
-            每个条目页都有「编辑」入口：匿名可以补单项，登录可以改整页；所有改动进入审核队列，通过后才会写回条目。
-          </p>
-        </div>
-      </div>
-    </section>
+              <time class="insight-date" datetime={date}>{date}</time>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="insight-empty">最近 30 天暂无资料更新。</p>
+      )}
 
-    <section class="wk-contrib">
-      <div>
-        <h2>缺的那一块，可能正好是你知道的</h2>
-        <p>神器冷却、BOSS 阶段、作者改动、社区叫法——补一条，下一个人就少踩一次坑。不需要注册也能提交单项补充。</p>
+      <div class="panel-head insight-head-second">
+        <h2>新增条目</h2>
+        <a href="/new/">查看全部 →</a>
       </div>
-      <a class="wk-btn wk-btn-primary" href="/submit/edit/">参与编辑</a>
-    </section>
-  </div>
-</BaseLayout>
+      {recentAdded.length ? (
+        <ul class="insight-list" data-pagefind-ignore>
+          {recentAdded.map(({ map, date }) => (
+            <li class="insight-item">
+              <div class="insight-main">
+                <a href={`/maps/${map.id}/`}>{nameOf(map)}</a>
+                {enOf(map) && <small>{enOf(map)} · 工坊发布</small>}
+              </div>
+              <time class="insight-date" datetime={date}>{date}</time>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="insight-empty">最近 30 天暂无新发布的图。</p>
+      )}
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>按分类浏览</h2>
+        <a href="/tags/">全部分类 →</a>
+      </div>
+      <div class="chips insight-tags" aria-label="热门标签">
+        {homeTags.map(([tag, count]) => (
+          <a class="chip" href={`/tags/${encodeURIComponent(tag)}/`}>{tag}<b>{fmt(count)}</b></a>
+        ))}
+      </div>
+      <div class="panel-head insight-head-second">
+        <h2>编辑与校对</h2>
+      </div>
+      <p class="insight-lead">
+        每个条目页都有「编辑」入口：匿名可以补单项，登录可以改整页；所有改动进入审核队列，通过后才会写回条目。
+      </p>
+      <a class="btn btn-ghost insight-action" href="/submit/edit/">参与编辑 →</a>
+    </div>
+  </section>
+
+  <section class="split" aria-label="作者改动与实体数据">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>最近作者改动</h2>
+        <a href="/changelogs/">全部作者改动 →</a>
+      </div>
+      {updates.map((item) => (
+        <div class="change-item">
+          {item.cover ? (
+            <a class="change-thumb" href={`/maps/${item.map.id}/`} aria-label={`${item.title} 地图详情`}>
+              <img src={item.cover} alt="" loading="lazy" decoding="async" />
+            </a>
+          ) : (
+            <span class="change-thumb"></span>
+          )}
+          <div class="change-body">
+            <div class="change-top">
+              <a class="change-map" href={`/maps/${item.map.id}/`}>{item.title}</a>
+              <span class="change-date">{item.dateShort}</span>
+            </div>
+            <p class="change-text">{item.text}</p>
+            <p class="change-sub">作者：{item.author || '未署名'}{item.count ? ` · 共 ${item.count} 条改动` : ''}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="panel entity-panel">
+      <div class="panel-head">
+        <h2>实体数据</h2>
+        <a href="/entity/">查看详情 →</a>
+      </div>
+      <figure class="entity-shot">
+        <img src="/images/preview.webp" width="1440" height="900" alt="实体预览界面：三眼的 3D 结构、图层与关卡筛选" loading="lazy" decoding="async" />
+        <span class="pill edit shot-label">实机预览 · 三眼</span>
+      </figure>
+      <p class="entity-copy" style="margin-top: 12px;">3D / 平面视图 · 按关卡查看 · 图层筛选 · PNG 导出</p>
+      <div class="entity-facts">
+        <div class="fact"><b>{fmt(withEntities)}</b><span>张带实体数据</span></div>
+        <div class="fact"><b>{fmt(terrainCount)}</b><span>套真实地形</span></div>
+        <div class="fact"><b>{fmt(Number(catalog.meta.entities_kept ?? 0))}</b><span>可绘实体</span></div>
+      </div>
+      <div class="entity-actions">
+        <span class="entity-note">实体总数 {fmt(totalEntities)} · 解析版本 {catalog.meta.built}</span>
+        <a class="btn btn-primary" href="/preview/">打开实体预览 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="community" aria-labelledby="community-title">
+    <div class="community-copy">
+      <h2 id="community-title">还有 {fmt(stubs)} 张地图资料待补充</h2>
+      <p>
+        匿名可补单项，登录后可修改整页。修改经审核后上线并署名。
+      </p>
+    </div>
+    <div class="community-stats">
+      <div class="community-stat"><b>{fmt(stubs)}</b><span>待补充</span></div>
+          <div class="community-stat"><b>{fmt(archiveCount)}</b><span>改动档案</span></div>
+          <div class="community-stat"><b>{fmt(totalChanges)}</b><span>条改动记录</span></div>
+    </div>
+    <div class="community-actions">
+      <a class="btn btn-primary" href="/contribute/">参与校对</a>
+      <a class="btn btn-ghost" href="/submit/edit/">提交资料</a>
+    </div>
+  </section>
+</LabGameport>

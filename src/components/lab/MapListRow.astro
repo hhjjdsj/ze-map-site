@@ -26,7 +26,7 @@ const diffClass =
 const subs = Number(data.workshopSubs ?? 0);
 ---
 
-<a class="row-item" href={`/lab/ze-gameport/maps/${map.id}/`} data-date={date ?? undefined}>
+<a class="row-item" href={`/maps/${map.id}/`} data-date={date ?? undefined} data-pagefind-ignore>
   {rank ? <span class:list={['row-rank', { top: rank <= 3 }]}>{rank}</span> : null}
   <span class="row-main">
     <span class="row-title">{displayTitle}</span>

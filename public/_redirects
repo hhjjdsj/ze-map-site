@@ -11,3 +11,8 @@
 
 /tags/%E6%8C%87%E7%8E%AF%E7%8E%8B/  /tags/%E9%AD%94%E6%88%92/  301
 /tags/%E6%8C%87%E7%8E%AF%E7%8E%8B  /tags/%E9%AD%94%E6%88%92/  301
+
+# 2026-12-28 新版已切到根路径：旧的 /lab/ze-gameport 预览地址永久跳到根站。
+/lab/ze-gameport/  /  301
+/lab/ze-gameport  /  301
+/lab/ze-gameport/*  /:splat  301

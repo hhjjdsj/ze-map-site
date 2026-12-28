@@ -1,55 +1,64 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import LabGameport from '../layouts/LabGameport.astro';
 import { getMaps } from '../lib/maps';
+import { cardCover } from '../lib/cover-thumbs';
 
 const maps = await getMaps();
 const hot = [...maps]
-  .filter((m) => m.data.entitySlug)
-  .sort((a, b) => (b.data.entityCount ?? 0) - (a.data.entityCount ?? 0))
+  .filter((map) => map.data.entitySlug)
+  .sort((a, b) => Number(b.data.entityCount ?? 0) - Number(a.data.entityCount ?? 0))
   .slice(0, 8);
+const diffClass = (value: string) =>
+  ({ 入门: 'd-easy', 简单: 'd-easy', 普通: 'd-normal', 困难: 'd-hard', 火星: 'd-mars', 入土: 'd-hell' })[String(value)] ?? 'd-normal';
 ---
 
-<BaseLayout title="页面不存在 | ZE 地图资料站" description="这个页面不存在，去地图库或实体预览看看吧。">
-  {/*
-    整页不参与站内搜索（Pagefind 遇到 data-pagefind-ignore 会跳过该元素及其子元素）。
-    为什么：这一页会列出 8 张实体最丰富的地图名字，于是搜这些图名时会先搜到「页面不存在」，
-    实测搜 ze abyss 时它排在第一 —— 一个错误页当搜索结果毫无意义。
-  */}
-  <section class="hero" style="padding: 90px 0 40px;" data-pagefind-ignore>
-    <div class="container">
-      <div class="hero-badge">404</div>
-      <h1 class="hero-title" style="font-size: clamp(40px, 8vw, 84px);">
-        页面<span class="gradient-text">不存在</span>
-      </h1>
-      <p class="hero-sub">链接可能已经失效，或者这张地图还没收录。</p>
-      <div class="stat-row" style="justify-content: center">
-        <a class="chip" href="/maps/">📚 去地图库（{maps.length} 张）</a>
-        <a class="chip" href="/preview/" target="_blank" rel="noopener">🧊 实体预览 ↗</a>
-        <a class="chip" href="/search/">🔍 站内搜索</a>
-        <a class="chip" href="/tags/">🏷️ 标签索引</a>
+<LabGameport title="页面不存在 | ZE 地图资料站" description="这个页面不存在，去地图库或实体预览看看吧。" active="not-found" noindex pagefindIgnore>
+  <section class="page-head">
+    <div>
+      <p class="notfound-code">404</p>
+      <h1>页面不存在</h1>
+      <p class="page-lede">链接可能已经失效，或者这张地图还没收录。</p>
+      <div class="notfound-actions">
+        <a class="btn btn-primary" href="/maps/">去地图库（{maps.length} 张）</a>
+        <a class="btn btn-ghost" href="/preview/">实体预览</a>
+        <a class="btn btn-ghost" href="/search/">站内搜索</a>
+        <a class="btn btn-ghost" href="/tags/">标签索引</a>
       </div>
     </div>
   </section>
 
-  <div class="container" style="padding-bottom: 70px;" data-pagefind-ignore>
+  <section aria-labelledby="notfound-title">
     <div class="section-head">
-      <h2>实体最丰富的地图</h2>
-      <a href="/maps/">查看全部 →</a>
+      <div class="section-title">
+        <h2 id="notfound-title">实体最丰富的地图</h2>
+      </div>
+      <a class="section-more" href="/maps/">查看全部 →</a>
     </div>
     <div class="map-grid">
-      {hot.map((m) => (
-        <a class="map-card" href={`/maps/${m.id}/`}>
-          <div class="map-card-body">
-            <h3>{m.data.title}</h3>
-            <p class="map-card-en">{m.data.titleEn}</p>
-            <div class="map-card-meta">
-              <span>{(m.data.entityCount ?? 0).toLocaleString('en-US')} 实体</span>
-              <span>·</span>
-              <span>{m.data.stages} 关</span>
-            </div>
+      {hot.map((map) => (
+        <a class="map-card" href={`/maps/${map.id}/`}>
+          <div class="map-cover">
+            {map.data.cover ? (
+              <img src={cardCover(map.data.cover)} alt="" loading="lazy" decoding="async" />
+            ) : (
+              <span class="cover-fallback">{map.data.titleEn || 'ZE'}</span>
+            )}
+            <span class={`badge pill difficulty ${diffClass(map.data.difficulty)}`}>{map.data.difficulty}</span>
+          </div>
+          <h3 class="map-title">{map.data.title}</h3>
+          <span class="map-code">{map.data.titleEn}</span>
+          <div class="map-meta">
+            <span>{Number(map.data.entityCount ?? 0).toLocaleString('en-US')} 实体</span>
+            <span class="sep">·</span>
+            <span>{map.data.stages || '—'} 关</span>
           </div>
         </a>
       ))}
     </div>
-  </div>
-</BaseLayout>
+  </section>
+</LabGameport>
+
+<style>
+  .notfound-code { margin: 0 0 4px; color: var(--accent); font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+  .notfound-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+</style>

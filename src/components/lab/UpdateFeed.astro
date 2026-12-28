@@ -16,7 +16,7 @@ const {
   heading = '最近改动',
   lede = '',
   id = 'changes',
-  allHref = '/lab/ze-gameport/updates/#changes',
+  allHref = '/updates/#changes',
 } = Astro.props;
 const first = items.slice(0, pageSize);
 const total = items.length;
@@ -48,7 +48,7 @@ const fullTime = (at: string) => at.replace('T', ' ').slice(0, 16);
           <span class="uf-ago" data-ts={it.at} />
           <span class="uf-main">
             {it.slug ? (
-              <a class="uf-map" href={`/lab/ze-gameport/maps/${it.slug}/`}>
+              <a class="uf-map" href={`/maps/${it.slug}/`}>
                 {it.title ?? it.slug}
               </a>
             ) : (
@@ -64,7 +64,7 @@ const fullTime = (at: string) => at.replace('T', ' ').slice(0, 16);
               <ul>
                 {it.extra.map((entry) => (
                   <li>
-                    <a href={`/lab/ze-gameport/maps/${entry.slug}/`}>{entry.title ?? entry.slug}</a>
+                    <a href={`/maps/${entry.slug}/`}>{entry.title ?? entry.slug}</a>
                   </li>
                 ))}
               </ul>
@@ -79,7 +79,7 @@ const fullTime = (at: string) => at.replace('T', ' ').slice(0, 16);
     total === 0 && (
       <p class="uf-empty">
         这里还没有记录。等有人补充资料或投稿之后，改动会逐条列在这里（也可以在
-        <a href="/lab/ze-gameport/contribute/">投稿页</a> 亲手写下第一条）。
+        <a href="/contribute/">投稿页</a> 亲手写下第一条）。
       </p>
     )
   }
@@ -114,7 +114,7 @@ const fullTime = (at: string) => at.replace('T', ' ').slice(0, 16);
       return node;
     };
 
-    const labMapUrl = (slug: string) => `/lab/ze-gameport/maps/${slug}/`;
+    const labMapUrl = (slug: string) => `/maps/${slug}/`;
 
     const row = (it: any) => {
       const li = el('li', 'uf-item');

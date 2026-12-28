@@ -1,0 +1,47 @@
+---
+import LabGameport from '../../layouts/LabGameport.astro';
+import MapListTabs from '../../components/lab/MapListTabs.astro';
+import MapListRow from '../../components/lab/MapListRow.astro';
+import ListExpiry from '../../components/lab/ListExpiry.astro';
+import { getNewMaps, WINDOW_DAYS } from '../../lib/map-dates';
+
+const items = await getNewMaps();
+const countTpl = `最近 ${WINDOW_DAYS} 天共发布 {n} 张`;
+---
+
+<LabGameport
+  title="新增地图 | ZE 地图资料站"
+  description={`最近 ${WINDOW_DAYS} 天工坊发布的僵尸逃跑新图，发布满 ${WINDOW_DAYS} 天后自动移出本页。`}
+  active="new"
+>
+  <section class="page-head">
+    <div>
+      <h1>新增地图</h1>
+      <p class="page-lede">
+        工坊上最近 {WINDOW_DAYS} 天发布的图 —— 发布满 {WINDOW_DAYS} 天后自动从这里移出（条目本身照旧保留）。
+      </p>
+    </div>
+  </section>
+
+  <MapListTabs active="new" />
+
+  <p class="channel-count" id="channel-count" data-template={countTpl}>
+    {countTpl.replace('{n}', String(items.length))}
+  </p>
+
+  <div class="row-list" id="channel-rows">
+    {items.map((it) => <MapListRow map={it.map} date={it.date} dateLabel="发布" />)}
+  </div>
+
+  <div class="channel-empty" id="channel-empty" style={items.length === 0 ? '' : 'display:none'}>
+    <p><b>最近 {WINDOW_DAYS} 天没有新发布的图。</b></p>
+    <p>
+      新图发布后会自动出现在这里。想看别的，可以按难度 / 分类去
+      <a href="/maps/">地图库</a>，或者看
+      <a href="/updates/">最新更新</a>、
+      <a href="/hot/">工坊热门</a>。
+    </p>
+  </div>
+
+  <ListExpiry />
+</LabGameport>

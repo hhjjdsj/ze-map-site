@@ -1,11 +1,11 @@
 ---
+import LabGameport from '../../layouts/LabGameport.astro';
 import { getMaps } from '../../lib/maps';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import MapCard from '../../components/MapCard.astro';
+import { cardCover } from '../../lib/cover-thumbs';
 
 export async function getStaticPaths() {
   const maps = await getMaps();
-  const allTags = [...new Set(maps.flatMap((m) => m.data.tags))];
+  const allTags = [...new Set(maps.flatMap((map) => map.data.tags ?? []))];
   return allTags.map((tag) => ({
     params: { tag },
     props: { tag },
@@ -13,60 +13,120 @@ export async function getStaticPaths() {
 }
 
 const { tag } = Astro.props;
-const all = await getMaps();
-const maps = all
-  .filter((m) => m.data.tags.includes(tag))
-  .sort((a, b) => (b.data.entityCount ?? 0) - (a.data.entityCount ?? 0));
+const allMaps = await getMaps();
+const maps = allMaps
+  .filter((map) => (map.data.tags ?? []).includes(tag))
+  .sort((a, b) => Number(b.data.entityCount ?? 0) - Number(a.data.entityCount ?? 0));
+const fmt = (value: number) => Number(value).toLocaleString('en-US');
+const compact = (value: number) => {
+  const number = Number(value) || 0;
+  return number >= 10000 ? `${(number / 10000).toFixed(1).replace(/\.0$/, '')}万` : fmt(number);
+};
+const diffClass = (value: string) =>
+  ({
+    入门: 'd-easy',
+    简单: 'd-easy',
+    普通: 'd-normal',
+    困难: 'd-hard',
+    火星: 'd-mars',
+    入土: 'd-hell',
+  })[String(value)] ?? 'd-normal';
 ---
 
-<BaseLayout title={`${tag} | ZE 地图资料站`} description={`${tag} 标签下的僵尸逃跑地图，共 ${maps.length} 张。`}>
-  <section class="hero" style="padding: 70px 0 30px;">
-    <div class="container">
-      <div class="hero-badge">Tag</div>
-      <h1 class="hero-title" style="font-size: clamp(32px, 5vw, 52px);">
-        <span class="gradient-text">{tag}</span>
-      </h1>
-      <p class="hero-sub">{maps.length} 张地图 · <a href="/tags/">查看全部标签 →</a></p>
+<LabGameport
+  title={`${tag} | ZE 地图资料站`}
+  description={`${tag} 标签下的僵尸逃跑地图，共 ${maps.length} 张。`}
+  active="tags"
+>
+  <section class="page-head">
+    <div>
+      <ol class="tag-breadcrumbs" aria-label="面包屑">
+        <li><a href="/tags/">标签索引</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{tag}</li>
+      </ol>
+      <h1>{tag}</h1>
+      <p class="page-lede">
+        共 {maps.length} 张地图，按实体数量排序。
+      </p>
     </div>
   </section>
-  <div class="container" style="padding-bottom: 60px;">
-    {maps.length > 0 ? (
-      <>
-        {/*
-          data-pagefind-ignore：这一格列的是**该标签下所有地图的卡片**（神器标签下有 200 多张），
-          卡片里全是地图名 —— 于是任何「搜某张地图」的查询都会命中一堆标签页，
-          而且因为命中密度高，标签页会排在真正的地图**前面**（实测：搜「魔晄炉」时地图排第 8）。
-          忽略掉卡片列表后，标签页只按自己的标题参与搜索（搜「神器」照样能找到本页），
-          但不会再抢地图的排名。卡片本身是链接，导航不受影响。
-        */}
-        <div class="map-grid" id="map-grid" data-pagefind-ignore>
-          {maps.map((map) => <MapCard map={map} />)}
-        </div>
-        <button class="load-more" id="load-more" type="button" style="display:none">显示更多</button>
-      </>
-    ) : (
-      <div class="empty-state">该标签下暂无地图。</div>
-    )}
-  </div>
 
-  {maps.length > 60 && (
-    <script>
+  {maps.length > 0 ? (
+    <>
+      <div class="map-grid" id="tag-grid" data-pagefind-ignore>
+        {maps.map((map) => {
+          const data = map.data;
+          const cover = data.art || data.cover;
+          return (
+            <a class="map-card" href={`/maps/${map.id}/`}>
+              <div class="map-cover">
+                {cover ? (
+                  <img src={cardCover(cover)} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span class="cover-fallback">{data.titleEn || 'ZE'}</span>
+                )}
+                <span class={`badge pill difficulty ${diffClass(data.difficulty)}`}>{data.difficulty ?? '普通'}</span>
+                {data.workshopSubs ? <span class="subs">订阅 {compact(data.workshopSubs)}</span> : null}
+              </div>
+              <h2 class="map-title" title={data.title}>{data.title}</h2>
+              <span class="map-code">{data.titleEn}</span>
+              <div class="map-meta">
+                <span>{data.stages ? `${data.stages} 关` : '—'}</span>
+                <span class="sep">·</span>
+                <span>{data.entityCount ? `${fmt(data.entityCount)} 实体` : '—'}</span>
+                <span class="sep">·</span>
+                <span>{data.lastUpdated || '—'}</span>
+              </div>
+              {Array.isArray(data.tags) && data.tags.length > 0 && (
+                <div class="map-tags">
+                  {data.tags.slice(0, 2).map((item: string) => <span class="mini-tag">{item}</span>)}
+                </div>
+              )}
+            </a>
+          );
+        })}
+      </div>
+      <div class="tag-more-wrap">
+        <button class="btn btn-ghost" id="tag-more" type="button" hidden>显示更多</button>
+      </div>
+    </>
+  ) : (
+    <div class="channel-empty">
+      <p><b>该标签下暂无地图。</b></p>
+    </div>
+  )}
+</LabGameport>
+
+{maps.length > 60 && (
+  <script is:inline>
+    (() => {
+      const grid = document.getElementById('tag-grid');
+      const more = document.getElementById('tag-more');
+      if (!grid || !more) return;
       const PAGE = 60;
-      const grid = document.getElementById('map-grid') as HTMLElement;
-      const moreBtn = document.getElementById('load-more') as HTMLButtonElement;
-      const cards = Array.from(grid.querySelectorAll<HTMLElement>('.map-card'));
+      const cards = [...grid.querySelectorAll('.map-card')];
       let shown = PAGE;
-      function render() {
-        cards.forEach((c, i) => (c.style.display = i < shown ? '' : 'none'));
+      const render = () => {
+        cards.forEach((card, index) => {
+          card.hidden = index >= shown;
+        });
         const rest = cards.length - shown;
-        moreBtn.style.display = rest > 0 ? '' : 'none';
-        moreBtn.textContent = `显示更多（还有 ${rest} 张）`;
-      }
-      moreBtn.addEventListener('click', () => {
+        more.hidden = rest <= 0;
+        more.textContent = rest > 0 ? `显示更多（还有 ${rest} 张）` : '显示更多';
+      };
+      more.addEventListener('click', () => {
         shown += PAGE;
         render();
       });
       render();
-    </script>
-  )}
-</BaseLayout>
+    })();
+  </script>
+)}
+
+<style>
+  .tag-breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; padding: 0; list-style: none; color: var(--dim); font-size: 12px; }
+  .tag-breadcrumbs a { color: var(--muted); }
+  .tag-breadcrumbs a:hover { color: var(--text); }
+  .tag-more-wrap { display: flex; justify-content: center; margin-top: 22px; }
+</style>

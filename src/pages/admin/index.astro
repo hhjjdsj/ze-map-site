@@ -1,7 +1,10 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/global.css';
+import '../../styles/wiki-global.css';
+import '../../styles/wiki-lists.css';
+import LabGameport from '../../layouts/LabGameport.astro';
 ---
-<BaseLayout title="审核台 | ZE 地图资料站" description="内容修订审核" noindex>
+<LabGameport title="审核台 | ZE 地图资料站" description="内容修订审核" active="admin" noindex pagefindIgnore>
   <main class="audit-page" data-pagefind-ignore>
     <header class="audit-head">
       <div><p class="audit-kicker">CONTENT REVIEW</p><h1>审核台</h1><p>单项 / 整页修订共用同一队列，只写 <code>data/content</code>，不会改 research。</p></div>
@@ -104,7 +107,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </form>
     </dialog>
   </main>
-</BaseLayout>
+</LabGameport>
 
 <script>
   import { docToHtml } from '../../../shared/doc-render.mjs';

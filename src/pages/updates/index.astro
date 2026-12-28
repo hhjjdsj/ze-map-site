@@ -1,0 +1,73 @@
+---
+import LabGameport from '../../layouts/LabGameport.astro';
+import MapListTabs from '../../components/lab/MapListTabs.astro';
+import MapListRow from '../../components/lab/MapListRow.astro';
+import ListExpiry from '../../components/lab/ListExpiry.astro';
+import UpdateFeed from '../../components/lab/UpdateFeed.astro';
+import { getUpdatedMaps, WINDOW_DAYS } from '../../lib/map-dates';
+import { getUpdateFeed } from '../../lib/update-feed';
+
+const items = await getUpdatedMaps();
+const feed = await getUpdateFeed();
+const countTpl = `最近 ${WINDOW_DAYS} 天共 {n} 张资料有变动`;
+---
+
+<LabGameport
+  title="最新更新 | ZE 地图资料站"
+  description={`最近 ${WINDOW_DAYS} 天本站资料被补充或修改过的僵尸逃跑地图，数据来自 GitHub 提交记录。`}
+  active="updates"
+>
+  <section class="page-head">
+    <div>
+      <h1>最新更新</h1>
+      <p class="page-lede">
+        最近 {WINDOW_DAYS} 天本站资料被补充 / 修改过的图 —— 这里的日期是<strong>本站资料的改动</strong>，
+        不是工坊更新（工坊那侧看 <a href="/new/">新增地图</a> 和
+        <a href="/hot/">工坊热门</a>）。
+      </p>
+    </div>
+  </section>
+
+  <MapListTabs active="updates" />
+
+  <p class="channel-count" id="channel-count" data-template={countTpl}>
+    {countTpl.replace('{n}', String(items.length))}
+  </p>
+
+  <div class="row-list" id="channel-rows">
+    {items.map((it) => <MapListRow map={it.map} date={it.date} dateLabel="改动" />)}
+  </div>
+
+  <div class="channel-empty" id="channel-empty" style={items.length === 0 ? '' : 'display:none'}>
+    <p><b>最近 {WINDOW_DAYS} 天还没有资料更新。</b></p>
+    <p>
+      谁都可以来补 —— 在 <a href="/contribute/">投稿页</a> 看看怎么参与，
+      补充或修正某张图的资料，合并之后它就会出现在这里。
+    </p>
+  </div>
+
+  <ListExpiry />
+
+  <section class="channel-note" aria-labelledby="update-note-title">
+    <h2 id="update-note-title">这里的「更新」指什么</h2>
+    <ul>
+      <li>有人给某张图补了简介、难度、来源、通关视频（<code>data/research/</code>）</li>
+      <li>有人提交了内容修订（<code>data/content/</code>）</li>
+      <li>不算：工坊作者自己更新了地图（那属于工坊，见「新增地图」页）</li>
+      <li>不算：整批导入 / 生成器改版那种一次动几百个文件的提交</li>
+    </ul>
+    <p>
+      上面是按图归并的（一张图只出现一次）；下面这份是<b>逐条</b>的 —— 哪张图的哪一部分、
+      什么时候、谁改的。首页底部放的就是它的前几条。
+    </p>
+  </section>
+
+  <UpdateFeed
+    items={feed}
+    pageSize={20}
+    id="changes"
+    heading="逐条改动"
+    lede="社区投稿逐条署名；本站整理的资料按 git 历史列出（字段级）。封面这类批量改动聚合成一天一条。"
+    allHref="/updates/#changes"
+  />
+</LabGameport>

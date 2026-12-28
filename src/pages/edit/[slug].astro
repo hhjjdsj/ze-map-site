@@ -1,6 +1,9 @@
 ---
+import '../../styles/global.css';
+import '../../styles/wiki-global.css';
+import '../../styles/wiki-lists.css';
+import LabGameport from '../../layouts/LabGameport.astro';
 import { getMaps, getMap } from '../../lib/maps';
-import BaseLayout from '../../layouts/BaseLayout.astro';
 import { galleryFor } from '../../lib/gallery';
 import { parseResearchBody, docToText } from '../../../shared/research-body.mjs';
 import { videoKindOf } from '../../../shared/videos.mjs';
@@ -101,8 +104,8 @@ const tocItems = [
 ];
 ---
 
-<BaseLayout title={`编辑 ${data.title} | ZE 地图资料站`} description="编辑地图玩家内容" noindex>
-  <main class="edit-page" data-slug={entry.id}>
+<LabGameport title={`编辑 ${data.title} | ZE 地图资料站`} description="编辑地图玩家内容" active="edit" noindex pagefindIgnore>
+  <div class="edit-page" data-slug={entry.id}>
     <header class="edit-title-block" style={data.cover ? `--edit-hero:url('${data.cover}')` : undefined}>
       <div class="edit-title-wash" aria-hidden="true"></div>
       <div class="edit-header">
@@ -132,9 +135,9 @@ const tocItems = [
     </div>
 
     <div class="edit-layout">
-    <main class="edit-main">
+    <div class="edit-main">
     {/* 顺序对齐详情页：标题/封面编辑 → 封面 → 图片集 → 背景故事/概览 → 神器 → 攻略 → 视频 */}
-    <section class="edit-card edit-fields"><div><label for="title">页面标题</label><input id="title" class="edit-title-input" value={data.title} maxlength="80" /></div><div><label for="heroImage">封面地址（可选）</label><input id="heroImage" value={data.playerContent?.heroImage ?? ''} placeholder="https://..." /><select id="heroImagePick" class="edit-cover-pick"><option value="">— 从图片集选择封面 —</option>{gallery.map((image, index) => <option value={image.localSrc} selected={image.localSrc === (data.playerContent?.heroImage ?? '')}>{image.caption || `图片 ${index + 1}`}</option>)}</select></div></section>
+    <section class="edit-card edit-fields"><div><label for="title">页面标题</label><input id="title" class="edit-title-input" value={data.title} maxlength="80" /></div><div><label for="heroImage">封面地址（可选）</label><input id="heroImage" value={data.playerContent?.heroImage ?? ''} placeholder="https://..." /><select id="heroImagePick" class="edit-cover-pick" aria-label="从图片集选择封面"><option value="">— 从图片集选择封面 —</option>{gallery.map((image, index) => <option value={image.localSrc} selected={image.localSrc === (data.playerContent?.heroImage ?? '')}>{image.caption || `图片 ${index + 1}`}</option>)}</select></div></section>
     {hero && <figure class="edit-cover"><img src={hero} alt={`${data.title} 封面`} /><figcaption>封面 · 从图片集选择</figcaption></figure>}
     {galleryImages.length > 0 && <section class="edit-card edit-gallery" id="gallery"><div class="edit-card-head"><div><h2>图片集</h2><p>详情页会显示这些图片；封面不在网格里重复出现。</p></div><span class="edit-source">{galleryImages.length} 张</span></div><div class="edit-gallery-grid">{galleryImages.map((image) => <img src={image.localSrc} alt={image.caption || data.title} />)}</div></section>}
     <section class="edit-card">
@@ -151,7 +154,7 @@ const tocItems = [
     <section class="edit-card" id="guide"><div class="edit-card-head"><div><h2>攻略技巧</h2><p>每一条攻略单独保存；空条目不提交。</p></div><button class="edit-btn" id="add-guide" type="button">＋ 添加攻略条目</button></div><div id="guide-blocks"></div></section>
     <section class="edit-card" id="videos"><div class="edit-card-head"><div><h2>视频</h2><p>只接受 B 站链接；分类固定为通关视频、攻略、音乐。</p></div><button class="edit-btn" id="add-video" type="button">＋ 添加视频</button></div><div id="videos-table"></div></section>
     <section class="edit-actions"><span id="result" role="status"></span><button class="edit-btn edit-primary" id="submit" type="button" disabled>提交整页修订</button></section>
-    </main>
+    </div>
     <aside class="edit-sidebar"><nav class="edit-side-card edit-toc" data-edit-toc aria-label="本页目录">
       <button class="edit-toc-title" type="button" id="edit-toc-toggle" aria-expanded="true" aria-controls="edit-toc-list">
         <span class="edit-toc-label">本页目录</span>
@@ -160,11 +163,11 @@ const tocItems = [
         <span class="edit-toc-caret" aria-hidden="true">▾</span>
       </button>
       <ol id="edit-toc-list">{tocItems.map((item) => <li><a href={`#${item.id}`} target="_self"><span>{item.label}</span>{item.count ? <b>{item.count}</b> : null}</a></li>)}</ol>
-    </nav><section class="edit-side-card edit-infobox"><div class="edit-card-head"><div><h3>基本信息</h3><p>结构化字段，不使用富文本。</p></div><span class="edit-source">可编辑</span></div><div class="edit-side-fields"><div><label for="author">作者</label><input id="author" value={initialInfobox.author} /></div><div><label for="version">版本</label><input id="version" value={initialInfobox.version} /></div><div><label for="players">人数</label><input id="players" value={initialInfobox.players} /></div><div><label for="duration">时长</label><input id="duration" value={initialInfobox.duration} /></div><div><label for="stages">关卡数</label><input id="stages" value={initialInfobox.stages} /></div><div><label for="size">体积</label><input id="size" value={initialInfobox.size} /></div><div><label for="difficulty">难度</label><select id="difficulty">{DIFFICULTIES.map((item) => <option value={item} selected={item === initialDifficulty}>{item}</option>)}</select></div><div class="edit-full-field"><label>标签</label><div class="edit-tags" id="tags-chips"></div><input id="tag-input" class="edit-tag-input" placeholder="输入标签后回车；点 × 删除" /></div><div class="edit-full-field"><label for="aliases">其他叫法</label><textarea id="aliases" rows="3">{initialInfobox.aliases}</textarea></div></div></section><section class="edit-side-card"><h3>编辑规则</h3><p>详情页与编辑页使用同一套区块顺序。未提交字段保留当前值；删除和重置会进入审核 diff。</p><a class="edit-btn edit-primary" href={`/maps/${entry.id}/`}>查看详情页</a></section></aside>
+    </nav><section class="edit-side-card edit-infobox"><div class="edit-card-head"><div><h3>基本信息</h3><p>结构化字段，不使用富文本。</p></div><span class="edit-source">可编辑</span></div><div class="edit-side-fields"><div><label for="author">作者</label><input id="author" value={initialInfobox.author} /></div><div><label for="version">版本</label><input id="version" value={initialInfobox.version} /></div><div><label for="players">人数</label><input id="players" value={initialInfobox.players} /></div><div><label for="duration">时长</label><input id="duration" value={initialInfobox.duration} /></div><div><label for="stages">关卡数</label><input id="stages" value={initialInfobox.stages} /></div><div><label for="size">体积</label><input id="size" value={initialInfobox.size} /></div><div><label for="difficulty">难度</label><select id="difficulty">{DIFFICULTIES.map((item) => <option value={item} selected={item === initialDifficulty}>{item}</option>)}</select></div><div class="edit-full-field"><label>标签</label><div class="edit-tags" id="tags-chips"></div><input id="tag-input" class="edit-tag-input" placeholder="输入标签后回车；点 × 删除" aria-label="输入标签" /></div><div class="edit-full-field"><label for="aliases">其他叫法</label><textarea id="aliases" rows="3">{initialInfobox.aliases}</textarea></div></div></section><section class="edit-side-card"><h3>编辑规则</h3><p>详情页与编辑页使用同一套区块顺序。未提交字段保留当前值；删除和重置会进入审核 diff。</p><a class="edit-btn edit-primary" href={`/maps/${entry.id}/`}>查看详情页</a></section></aside>
     
     </div>
-  </main>
-</BaseLayout>
+  </div>
+</LabGameport>
 
 <script type="application/json" id="initial-blocks" set:html={JSON.stringify(initialBlocks)}></script>
 <script type="application/json" id="initial-structured" set:html={JSON.stringify({ stageRows: initialStageRows, stageDocs: initialStageDocs, items: initialItems, videos: initialVideos, baseRev: data.contentRev ?? null, researchRev: data.researchRev ?? null, baselineEmpty })}></script>
@@ -370,14 +373,15 @@ const tocItems = [
           row[2] = current.getText();
         },
       });
+      editor.view.dom.setAttribute('aria-label', `关卡内容 ${row[0] ?? rowIndex + 1}`);
       stageEditors.set(rowIndex, editor);
       card.append(caption, toolbar(editor), editorHost);
       stageRoot.append(card);
     }
     const itemRoot = document.getElementById('items-table')!; itemRoot.replaceChildren();
-    items.forEach((item, index) => { const line = document.createElement('div'); line.className = `structured-row item-row${item.action === 'remove' ? ' is-removed' : ''}`; const name = makeInput(item.name); name.readOnly = item.action !== 'add'; const cd = makeInput(String(item.cd ?? ''), '冷却'); const uses = makeInput(String(item.uses ?? ''), '次数'); const intro = makeTextarea(item.intro ?? '', '说明'); const note = makeTextarea(item.note ?? '', '备注'); [name, cd, uses, intro, note].forEach((field) => field.oninput = () => { item.dirty = true; item.name = name.value; item.cd = cd.value; item.uses = uses.value; item.intro = intro.value; item.note = note.value; if (field instanceof HTMLTextAreaElement) autoGrow(field); }); const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = item.action === 'remove' ? '已标记删除' : '标记删除'; remove.onclick = () => { item.action = 'remove'; item.dirty = true; renderStructured(); }; line.append(name, cd, uses, intro, note, remove); itemRoot.append(line); });
+    items.forEach((item, index) => { const line = document.createElement('div'); line.className = `structured-row item-row${item.action === 'remove' ? ' is-removed' : ''}`; const name = makeInput(item.name); name.readOnly = item.action !== 'add'; const cd = makeInput(String(item.cd ?? ''), '冷却'); const uses = makeInput(String(item.uses ?? ''), '次数'); const intro = makeTextarea(item.intro ?? '', '说明'); const note = makeTextarea(item.note ?? '', '备注'); name.setAttribute('aria-label', '神器名称'); cd.setAttribute('aria-label', '冷却时间'); uses.setAttribute('aria-label', '可用次数'); intro.setAttribute('aria-label', '说明'); note.setAttribute('aria-label', '备注'); [name, cd, uses, intro, note].forEach((field) => field.oninput = () => { item.dirty = true; item.name = name.value; item.cd = cd.value; item.uses = uses.value; item.intro = intro.value; item.note = note.value; if (field instanceof HTMLTextAreaElement) autoGrow(field); }); const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = item.action === 'remove' ? '已标记删除' : '标记删除'; remove.onclick = () => { item.action = 'remove'; item.dirty = true; renderStructured(); }; line.append(name, cd, uses, intro, note, remove); itemRoot.append(line); });
     const videoRoot = document.getElementById('videos-table')!; videoRoot.replaceChildren();
-    videos.forEach((video, index) => { const line = document.createElement('div'); line.className = 'structured-row video-row'; const url = makeInput(video.url ?? '', 'https://www.bilibili.com/video/...'); const kind = document.createElement('select'); [['run', '通关视频'], ['guide', '攻略'], ['music', '音乐']].forEach(([value, label]) => { const option = new Option(label, value); option.selected = video.kind === value; kind.append(option); }); url.oninput = () => { videosDirty = true; video.url = url.value; }; kind.onchange = () => { videosDirty = true; video.kind = kind.value; }; const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '删除'; remove.onclick = () => { videosDirty = true; videos.splice(index, 1); renderStructured(); }; line.append(url, kind, remove); videoRoot.append(line); });
+    videos.forEach((video, index) => { const line = document.createElement('div'); line.className = 'structured-row video-row'; const url = makeInput(video.url ?? '', 'https://www.bilibili.com/video/...'); const kind = document.createElement('select'); url.setAttribute('aria-label', '视频链接'); kind.setAttribute('aria-label', '视频分类'); [['run', '通关视频'], ['guide', '攻略'], ['music', '音乐']].forEach(([value, label]) => { const option = new Option(label, value); option.selected = video.kind === value; kind.append(option); }); url.oninput = () => { videosDirty = true; video.url = url.value; }; kind.onchange = () => { videosDirty = true; video.kind = kind.value; }; const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '删除'; remove.onclick = () => { videosDirty = true; videos.splice(index, 1); renderStructured(); }; line.append(url, kind, remove); videoRoot.append(line); });
     stageRoot.querySelectorAll('textarea').forEach(autoGrow);
     itemRoot.querySelectorAll('textarea').forEach(autoGrow);
   };
@@ -530,10 +534,10 @@ const tocItems = [
          removedBlockIds.push(block.id); blocks.splice(index, 1); render();
        };
       actions.append(up, down, remove); head.append(label, hint, actions); card.append(head);
-      if (block.type === 'guideItem') { const input = document.createElement('input'); input.value = block.title; input.placeholder = '攻略条目标题'; input.oninput = () => { block.title = input.value; }; card.append(input); }
+      if (block.type === 'guideItem') { const input = document.createElement('input'); input.value = block.title; input.placeholder = '攻略条目标题'; input.setAttribute('aria-label', '攻略条目标题'); input.oninput = () => { block.title = input.value; }; card.append(input); }
        const editorHost = document.createElement('div'); editorHost.className = 'block-rich-editor';
        const editor = new Editor({ element: editorHost, extensions, content: block.doc ?? textToDoc(block.text), onUpdate: ({ editor: current }) => { block.doc = current.getJSON(); block.text = current.getText(); if (block.hint) { block.hint = ''; hint.textContent = ''; } } });
-       editors.set(block.id, editor); card.append(toolbar(editor), editorHost); (block.type === 'guideItem' ? guideBlocksEl : block.type === 'gameplay' ? flowBlocksEl : blocksEl).append(card);
+       editor.view.dom.setAttribute('aria-label', block.title || '正文内容'); editors.set(block.id, editor); card.append(toolbar(editor), editorHost); (block.type === 'guideItem' ? guideBlocksEl : block.type === 'gameplay' ? flowBlocksEl : blocksEl).append(card);
        if (!initialDocs.has(block.id)) initialDocs.set(block.id, JSON.stringify(editor.getJSON()));
     });
     if (!initialGuideSignature) initialGuideSignature = JSON.stringify(blocks.filter((block) => block.type === 'guideItem').map((block) => ({ id: block.id, title: block.title, doc: JSON.parse(initialDocs.get(block.id) ?? 'null') })));

@@ -36,7 +36,7 @@ import { BELL_ICON, PERSON_ICON } from '../../lib/account-client';
     <div class="am-inbox-list" id="am-inbox-list"></div>
     <button class="acc-btn acc-btn-block" type="button" id="am-inbox-more" hidden>加载更多</button>
     {/* 面板只够扫一眼：完整版在 /inbox/（左文件夹 / 中列表 / 右正文，2026-10-15 加） */}
-    <a class="am-inbox-open" href="/lab/ze-gameport/inbox/" target="_self">在邮箱里打开 →</a>
+    <a class="am-inbox-open" href="/inbox/" target="_self">在邮箱里打开 →</a>
   </div>
 </div>
 
@@ -105,9 +105,9 @@ import { BELL_ICON, PERSON_ICON } from '../../lib/account-client';
       </div>
 
       <div class="am-foot">
-        <a href="/lab/ze-gameport/account/">我的投稿与等级 →</a>
+        <a href="/account/">我的投稿与等级 →</a>
         <span class="am-sep">·</span>
-        <a href="/lab/ze-gameport/submit/edit/">不登录也能投稿</a>
+        <a href="/submit/edit/">不登录也能投稿</a>
       </div>
     </div>
 
@@ -126,8 +126,8 @@ import { BELL_ICON, PERSON_ICON } from '../../lib/account-client';
       </div>
       <p class="am-me-stats" id="am-me-stats"></p>
       <div class="am-links">
-        <a class="acc-btn" href="/lab/ze-gameport/account/">个人主页</a>
-        <a class="acc-btn" href="/lab/ze-gameport/submit/edit/">去投稿</a>
+        <a class="acc-btn" href="/account/">个人主页</a>
+        <a class="acc-btn" href="/submit/edit/">去投稿</a>
         <button class="acc-btn" type="button" id="am-logout">退出登录</button>
       </div>
     </div>
@@ -323,7 +323,7 @@ import { BELL_ICON, PERSON_ICON } from '../../lib/account-client';
         n.link.startsWith('/edit/') ||
         n.link.startsWith('/maps/') ||
         n.link.startsWith('/tags/')
-          ? `/lab/ze-gameport${n.link}`
+          ? `${n.link}`
           : n.link;
       body.append(go);
     }
