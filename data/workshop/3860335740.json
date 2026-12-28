@@ -1,0 +1,18 @@
+{
+  "id": "3860335740",
+  "result": 1,
+  "title": "ze_standart_map_final_fix",
+  "description": "Original Author: Andrewko port of the CSS ZE map ze_standart_map_final_fix. Once humans teleport to the next area, everyone left behind in the previous area (both humans and zombies) gets force-teleported after 10S.",
+  "creator": "76561198179158602",
+  "timeCreated": "2026-12-21",
+  "timeUpdated": "2026-12-25",
+  "subscriptions": 10,
+  "views": 40,
+  "fileSize": "114419499",
+  "tags": [
+    "Cs2",
+    "Map",
+    "Custom"
+  ],
+  "filename": ""
+}
