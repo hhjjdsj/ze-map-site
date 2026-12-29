@@ -1,7 +1,25 @@
 {
   "workshopId": "3845922610",
-  "fetchedAt": "2026-12-05T17:26:04.868Z",
+  "fetchedAt": "2026-12-29T20:42:40.661Z",
   "entries": [
+    {
+      "date": "更新于：12 月 28 日 上午 5:56",
+      "iso": null,
+      "author": "作者：➸JoKeRﻯ",
+      "text": "- Reduced Gingy & Goblin cooldowns (Giant/Speed 25s, Slam/Stealth 30s) and removed their chat spam\n- Added custom ElevenLabs SFX for Gingy, Goblin, rising iron gates, and Santa cloud flight lines\n- Cleaned up ZE chat messages with dynamic [MM:SS] timestamps and removed duplicate/startup spam\n- Removed invisible sleigh clip walls so players can stand on rims or jump overboard\n- Increased asteroid HP by 1.3x (624 dmg/CT)\n- Elf House finale now randomly unlocks 2, 3, or 4 out of 5 doors each round"
+    },
+    {
+      "date": "更新于：12 月 28 日 上午 3:48",
+      "iso": null,
+      "author": "作者：➸JoKeRﻯ",
+      "text": "- Added custom wind and asteroid sound effects during the cloud sleigh flight\n- Added custom ambient sounds for all 3 mountain weather modes (sunny birds, light snow wind whistle, storm thunder & lightning), stopping at the Elf House\n- Increased asteroid HP (+60%) and boss HP (+20%)"
+    },
+    {
+      "date": "更新于：12 月 27 日 下午 12:04",
+      "iso": null,
+      "author": "作者：➸JoKeRﻯ",
+      "text": "- New boss model, animations, voice intro, and custom attack sounds\n- Added Black Hole tip in chat and increased Black Hole warning time to 4s\n- Fixed Santa's Sleigh stalling and players falling through with many players\n- Made the red front part of Santa's Sleigh solid\n- Added invisible walls behind Mihai Viteazul Square rooftops to prevent falling into the void or going back onto earlier roofs"
+    },
     {
       "date": "更新于：12 月 5 日 上午 6:36",
       "iso": null,
