@@ -1,0 +1,36 @@
+{
+  "workshopId": "3863121658",
+  "fetchedAt": "2026-12-29T12:33:33.249Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 28 日 下午 6:39",
+      "iso": null,
+      "author": "作者：Xuyen Do",
+      "text": "Version 3.2\n- Zombies can now trigger the same things as humans: carousel exit, Extreme white portal, white room, hidden Disco button\n- Carousel: 15 seconds after the first player reaches the exit, everybody left behind is teleported to the stairs\n- Stage 1: enter the White Portal within 15 seconds after the last door opens, or die\n- Star Maze: 10 minutes to find the white room. Its door closes after 60 seconds and humans outside die\n- Extreme: 30 seconds after the first player enters the White Portal, everybody else is teleported to the Star Maze\n- Extreme round time is now 50 minutes\n- Towers: if nobody enters the elevator within 60 seconds, zombies win\n- Easter eggs: chat shows who found one and how many are found\n- Much less chat text"
+    },
+    {
+      "date": "更新于：12 月 28 日 上午 8:30",
+      "iso": null,
+      "author": "作者：Xuyen Do",
+      "text": "Version 3.1\n- Fix bug teleport in Extreme Mode"
+    },
+    {
+      "date": "更新于：12 月 27 日 下午 2:18",
+      "iso": null,
+      "author": "作者：Xuyen Do",
+      "text": "Version 3\n- Extreme Mode: EASTER EGG: Alice In Borderland\n\n- Stage 4: new 60 second vote, Extreme Mode or Disco Mode\n- Stage 1: early Extreme Mode vote with a big screen, 70% of all players needed\n- Stage 3 and 4: humans and zombies are now in separate areas"
+    },
+    {
+      "date": "更新于：12 月 26 日 下午 2:43",
+      "iso": null,
+      "author": "作者：Xuyen Do",
+      "text": "Version 2: 6 stages, Extreme Mode, early vote, disco party and laser boss."
+    },
+    {
+      "date": "更新于：12 月 25 日 上午 11:46",
+      "iso": null,
+      "author": "作者：Xuyen Do",
+      "text": "Created ze_squidgame2_x."
+    }
+  ]
+}
