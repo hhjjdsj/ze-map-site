@@ -779,7 +779,7 @@ import LabGameport from '../../layouts/LabGameport.astro';
 .audit-head h1 { margin:0; font-family:var(--font-serif); font-size:clamp(30px,4vw,44px); font-weight:600; color:var(--text); }
 .audit-head p { margin:8px 0 0; color:var(--muted); line-height:1.7; }
 .audit-head code { padding:1px 5px; border:1px solid var(--line); background:var(--panel-2); border-radius:3px; font-size:12px; }
-.audit-kicker { font-size:11px; letter-spacing:.16em; font-weight:800; color:var(--accent); }
+.audit-kicker { font-size:11px; letter-spacing:.16em; font-weight:800; color: var(--accent-ink); }
 .audit-link { color:var(--link); text-decoration:none; font-size:13px; }
 
 .audit-login, .audit-card, .audit-bar, .audit-tools, .audit-bulk {
@@ -802,8 +802,8 @@ import LabGameport from '../../layouts/LabGameport.astro';
   border:1px solid var(--line-strong); border-radius:999px; padding:6px 12px;
   background:transparent; color:var(--muted); font:inherit; font-size:12.5px; cursor:pointer;
 }
-.audit-tabs button:hover, .audit-actions button:hover { border-color:var(--accent); color:var(--accent); }
-.audit-tabs button.is-on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.audit-tabs button:hover, .audit-actions button:hover { border-color:var(--accent); color: var(--accent-ink); }
+.audit-tabs button.is-on { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
 .audit-tabs b { font-weight:600; margin-left:3px; }
 
 .audit-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 12px; margin-bottom:8px; }
@@ -811,7 +811,7 @@ import LabGameport from '../../layouts/LabGameport.astro';
 .audit-tools select { padding:8px 9px; border:1px solid var(--line-strong); border-radius:4px; background:var(--paper); color:var(--text); font:inherit; font-size:12.5px; }
 .audit-shown { color:var(--faint); font-size:12px; margin-left:auto; }
 .audit-ghost { border:0; background:none; color:var(--muted); font:inherit; font-size:12.5px; cursor:pointer; padding:6px 8px; }
-.audit-ghost:hover { color:var(--accent); }
+.audit-ghost:hover { color: var(--accent-ink); }
 
 .audit-bulk { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:9px 12px; margin-bottom:10px; background:var(--panel-2); }
 .audit-check { display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted); cursor:pointer; }
@@ -822,9 +822,9 @@ import LabGameport from '../../layouts/LabGameport.astro';
   border:1px solid var(--line-strong); border-radius:4px; padding:7px 12px;
   background:var(--panel); color:var(--text); font:inherit; font-size:12.5px; cursor:pointer;
 }
-.audit-btn:hover { border-color:var(--accent); color:var(--accent); }
+.audit-btn:hover { border-color:var(--accent); color: var(--accent-ink); }
 .audit-btn:disabled { opacity:.45; cursor:not-allowed; }
-.audit-btn.is-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.audit-btn.is-primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
 .audit-btn.is-primary:hover { filter:brightness(1.06); color:#fff; }
 .audit-btn.is-danger { background:#a63d33; border-color:#a63d33; color:#fff; }
 
@@ -868,11 +868,11 @@ import LabGameport from '../../layouts/LabGameport.astro';
 .audit-dialog-sub { margin:0 0 12px; color:var(--muted); font-size:12.5px; }
 .audit-presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
 .audit-presets button { border:1px solid var(--line-strong); border-radius:999px; background:var(--paper); color:var(--muted); font:inherit; font-size:12px; padding:5px 10px; cursor:pointer; }
-.audit-presets button:hover { border-color:var(--accent); color:var(--accent); }
+.audit-presets button:hover { border-color:var(--accent); color: var(--accent-ink); }
 .audit-dialog textarea { width:100%; box-sizing:border-box; border:1px solid var(--line-strong); border-radius:4px; background:var(--paper); color:var(--text); font:inherit; font-size:13px; padding:9px 10px; resize:vertical; }
 .audit-dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
 .audit-keys { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0 4px; }
-.audit-keys th { text-align:left; width:110px; padding:6px 0; font-family:var(--font-mono); color:var(--accent); font-weight:600; border-bottom:1px solid var(--line); }
+.audit-keys th { text-align:left; width:110px; padding:6px 0; font-family:var(--font-mono); color: var(--accent-ink); font-weight:600; border-bottom:1px solid var(--line); }
 .audit-keys td { padding:6px 0; color:var(--ink-soft); border-bottom:1px solid var(--line); }
 .audit-toast {
   position:fixed; left:22px; bottom:22px; z-index:20;
@@ -882,7 +882,7 @@ import LabGameport from '../../layouts/LabGameport.astro';
   box-shadow:0 10px 30px rgba(0,0,0,.12);
 }
 .audit-toast[hidden] { display:none; }
-.audit-toast-action { border:0; background:none; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; padding:0; }
+.audit-toast-action { border:0; background:none; color: var(--accent-ink); font:inherit; font-weight:600; cursor:pointer; padding:0; }
 
 @media (max-width:760px) {
   .audit-page { padding-top:76px; }

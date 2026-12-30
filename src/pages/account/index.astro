@@ -44,7 +44,7 @@ import QqGroup from '../../components/QqGroup.astro';
     </p>
 
     {/* ===== 未登录：中间一张卡（注册 / 登录切换），下面三条「值不值得注册」 ===== */}
-    <div id="acc-guest" hidden>
+    <div id="acc-guest" class="acc-state" inert aria-hidden="true">
       <div class="acc-auth-wrap">
         <section class="acc-auth">
           <div class="acc-tabs" id="acc-tabs" data-on="reg">
@@ -146,7 +146,7 @@ import QqGroup from '../../components/QqGroup.astro';
     </div>
 
     {/* ===== 已登录：个人卡片 + 投稿记录 + 设置 ===== */}
-    <div id="acc-user" hidden>
+    <div id="acc-user" class="acc-state" inert aria-hidden="true">
       <section class="acc-card acc-profile">
         <div class="acc-profile-top">
           <div class="acc-avatar" id="me-avatar">·</div>
@@ -285,6 +285,12 @@ import QqGroup from '../../components/QqGroup.astro';
     const loading = $('acc-loading');
     const guest = $('acc-guest');
     const meBox = $('acc-user');
+    const setPanel = (el: HTMLElement | null, shown: boolean) => {
+      if (!el) return;
+      el.classList.toggle('is-shown', shown);
+      el.toggleAttribute('inert', !shown);
+      el.setAttribute('aria-hidden', shown ? 'false' : 'true');
+    };
 
     const err = (el: HTMLElement | null, msg: string) => {
       if (!el) return;
@@ -292,11 +298,11 @@ import QqGroup from '../../components/QqGroup.astro';
       el.hidden = !msg;
     };
     const showErr = (msg: string) => {
-      const box = meBox?.hidden === false ? $('acc-error2') : $('acc-error');
+      const box = meBox?.classList.contains('is-shown') ? $('acc-error2') : $('acc-error');
       err(box, msg);
     };
     const showOk = (msg: string) => {
-      const box = meBox?.hidden === false ? $('acc-ok2') : $('acc-ok');
+      const box = meBox?.classList.contains('is-shown') ? $('acc-ok2') : $('acc-ok');
       err(box, msg);
     };
 
@@ -395,8 +401,8 @@ import QqGroup from '../../components/QqGroup.astro';
 
     function renderMe(me: Me, subs: Sub[], counts: Counts) {
       if (loading) loading.hidden = true;
-      if (guest) guest.hidden = true;
-      if (meBox) meBox.hidden = false;
+      setPanel(guest, false);
+      setPanel(meBox, true);
 
       $('me-avatar')!.textContent = initialOf(me.name);
       $('me-name')!.textContent = me.name;
@@ -610,8 +616,8 @@ import QqGroup from '../../components/QqGroup.astro';
         const data = await meFull();
         if (!data.user) {
           if (loading) loading.hidden = true;
-          if (guest) guest.hidden = false;
-          if (meBox) meBox.hidden = true;
+          setPanel(guest, true);
+          setPanel(meBox, false);
           paintGithubGuest(Boolean(data.github?.enabled));
           showGithubResult();
           return;

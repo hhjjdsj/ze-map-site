@@ -17,7 +17,7 @@
 .list-date { color: var(--muted); }
 .list-note { color: var(--faint); }
 .list-rank { width: 26px; text-align: right; color: var(--faint); font-family: var(--font-mono); font-size: 12px; }
-.list-rank.top { color: var(--accent); font-weight: 600; }
+.list-rank.top { color: var(--accent-ink); font-weight: 600; }
 .list-row .badge {
   border: 1px solid var(--line-strong) !important;
   background: transparent !important;

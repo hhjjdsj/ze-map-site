@@ -59,7 +59,7 @@
 .topbar .acc-btn-block { width: 100%; }
 .topbar .acc-btn-gh { gap: 7px; }
 .topbar .acc-gh-mark { font-size: 14px; line-height: 1; }
-.topbar .am-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.topbar .am-link { padding: 0; border: 0; background: none; color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
 .topbar .am-link:hover { color: var(--accent-hover); }
 .topbar .am-switch { display: flex; align-items: center; gap: 5px; margin: 10px 0 0; color: var(--muted); font-size: 12px; }
 .topbar .am-ts { margin: 4px 0 10px; }
@@ -69,7 +69,7 @@
   color: var(--muted); font-size: 12px;
 }
 .topbar .am-foot a { color: var(--muted); }
-.topbar .am-foot a:hover { color: var(--accent); }
+.topbar .am-foot a:hover { color: var(--accent-ink); }
 .topbar .am-sep { opacity: 0.5; }
 .topbar .am-gh-login { margin-top: 12px; }
 .topbar .am-me-top { display: flex; align-items: center; gap: 10px; }
@@ -92,7 +92,7 @@
 .topbar .am-inbox-hint { margin: 4px 0 10px; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .topbar .am-inbox-list { display: grid; gap: 7px; max-height: min(60vh, 460px); overflow-y: auto; }
 .topbar .am-inbox-empty { margin: 6px 0 2px; color: var(--muted); font-size: 12px; line-height: 1.8; }
-.topbar .am-inbox-open { display: inline-block; margin-top: 10px; color: var(--accent); font-size: 12px; }
+.topbar .am-inbox-open { display: inline-block; margin-top: 10px; color: var(--accent-ink); font-size: 12px; }
 .topbar .am-note { border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); overflow: hidden; }
 .topbar .am-note.is-unread { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 .topbar .am-note-head {
@@ -107,7 +107,7 @@
 .topbar .am-note-meta { color: var(--dim); font-size: 11px; white-space: nowrap; }
 .topbar .am-note-body { padding: 0 10px 10px 23px; }
 .topbar .am-note-text { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
-.topbar .am-note-go { display: inline-block; margin-top: 6px; color: var(--accent); font-size: 12px; }
+.topbar .am-note-go { display: inline-block; margin-top: 6px; color: var(--accent-ink); font-size: 12px; }
 .topbar .am-note-go:hover { color: var(--accent-hover); }
 @media (max-width: 720px) {
   .topbar .am-panel { width: min(92vw, 336px); }
