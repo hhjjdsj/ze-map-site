@@ -1,7 +1,25 @@
 {
   "workshopId": "3858051431",
-  "fetchedAt": "2026-12-23T11:29:08.022Z",
+  "fetchedAt": "2026-12-30T11:54:21.916Z",
   "entries": [
+    {
+      "date": "更新于：12 月 28 日 下午 2:10",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：12 月 27 日 下午 12:25",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "script optimization"
+    },
+    {
+      "date": "更新于：12 月 23 日 上午 7:26",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
     {
       "date": "更新于：12 月 21 日 下午 11:59",
       "iso": null,
