@@ -344,15 +344,15 @@ const updates = changeFeed.slice(0, 5);
       {updates.map((item) => (
         <div class="change-item">
           {item.cover ? (
-            <a class="change-thumb" href={`/maps/${item.map.id}/`} aria-label={`${item.title} 地图详情`}>
+            <span class="change-thumb">
               <img src={item.cover} alt="" loading="lazy" decoding="async" />
-            </a>
+            </span>
           ) : (
             <span class="change-thumb"></span>
           )}
           <div class="change-body">
             <div class="change-top">
-              <a class="change-map" href={`/maps/${item.map.id}/`}>{item.title}</a>
+              <a class="change-map" href={`/maps/${item.map.id}/`}><span class="change-map-title">{item.title}</span></a>
               <span class="change-date">{item.dateShort}</span>
             </div>
             <p class="change-text">{item.text}</p>
