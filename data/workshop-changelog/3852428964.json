@@ -1,7 +1,13 @@
 {
   "workshopId": "3852428964",
-  "fetchedAt": "2026-12-23T11:29:02.636Z",
+  "fetchedAt": "2026-12-31T12:21:04.600Z",
   "entries": [
+    {
+      "date": "更新于：12 月 30 日 下午 1:09",
+      "iso": null,
+      "author": "作者：B站直播—椎名小夜音",
+      "text": "修复damage type 伤害和小怪移动的问题"
+    },
     {
       "date": "更新于：12 月 21 日 上午 10:55",
       "iso": null,
