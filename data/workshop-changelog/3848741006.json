@@ -1,7 +1,25 @@
 {
   "workshopId": "3848741006",
-  "fetchedAt": "2026-12-24T11:29:20.581Z",
+  "fetchedAt": "2027-01-01T07:21:14.106Z",
   "entries": [
+    {
+      "date": "更新于：12 月 31 日 上午 1:58",
+      "iso": null,
+      "author": "作者：Kong",
+      "text": "微调第一波逃亡路的一个push范围，删除上个版本新添加的第二波滑翔板push。并降低了第二波逃亡路的地面push高度以防滑翔玩家吃到该push。\n这版应该是最后的调整版本.\n后续等待回退无push版本。"
+    },
+    {
+      "date": "更新于：12 月 30 日 上午 5:16",
+      "iso": null,
+      "author": "作者：Kong",
+      "text": "修改level 3的push位置，微调各部分的push参数。\n继续进行测试"
+    },
+    {
+      "date": "更新于：12 月 27 日 上午 12:01",
+      "iso": null,
+      "author": "作者：Kong",
+      "text": "略微调整level 3逃亡路的push，并添加可视化的push范围，后续push力度看情况调整。"
+    },
     {
       "date": "更新于：12 月 23 日 上午 11:55",
       "iso": null,
