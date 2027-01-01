@@ -1,5 +1,66 @@
 {
   "workshopId": "3375366241",
-  "fetchedAt": "2026-12-05T15:02:34.041Z",
-  "entries": []
+  "fetchedAt": "2027-01-01T13:09:39.365Z",
+  "entries": [
+    {
+      "date": "更新于：11 月 19 日 下午 9:00",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "fix hud"
+    },
+    {
+      "date": "更新于：11 月 8 日 下午 9:39",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "fix hud"
+    },
+    {
+      "date": "更新于：11 月 7 日 下午 6:54",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "fix hud"
+    },
+    {
+      "date": "更新于：11 月 7 日 下午 4:24",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "fix HUD"
+    },
+    {
+      "date": "更新于：11 月 6 日 上午 12:04",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "add HUD"
+    },
+    {
+      "date": "更新于：11 月 2 日 下午 7:21",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "add hud"
+    },
+    {
+      "date": "更新于：9 月 27 日 下午 11:27",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "add location text"
+    },
+    {
+      "date": "更新于：9 月 27 日 下午 6:59",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "add lyrics"
+    },
+    {
+      "date": "更新于：9 月 26 日 上午 1:41",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "fix"
+    },
+    {
+      "date": "更新于：2025 年 10 月 5 日 下午 11:51",
+      "iso": null,
+      "author": "作者：Hmn",
+      "text": "fix lighting and small update"
+    }
+  ]
 }

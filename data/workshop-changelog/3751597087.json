@@ -1,5 +1,66 @@
 {
   "workshopId": "3751597087",
-  "fetchedAt": "2026-12-05T15:02:36.156Z",
-  "entries": []
+  "fetchedAt": "2027-01-01T13:10:42.927Z",
+  "entries": [
+    {
+      "date": "更新于：12 月 17 日 上午 11:54",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "- Reworked Stage 2 Enchanting Tables. Activated tables now stop glowing individually.\n- Humans who activate an Enchanting Table now gain perm immunity to zm infection.\n- Added material-specific footstep sounds across the map.\n- Replaced the agent skin with Amiya.\n- Reduced map size by 150MB."
+    },
+    {
+      "date": "更新于：9 月 27 日 上午 9:46",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "zm strengthened"
+    },
+    {
+      "date": "更新于：9 月 7 日 上午 10:47",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：9 月 6 日 下午 1:54",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：9 月 5 日 上午 10:34",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：9 月 4 日 下午 1:21",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：9 月 3 日 下午 9:04",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "new skins added"
+    },
+    {
+      "date": "更新于：8 月 21 日 上午 9:55",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：8 月 20 日 上午 11:29",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    },
+    {
+      "date": "更新于：8 月 15 日 上午 10:27",
+      "iso": null,
+      "author": "作者：Lastims",
+      "text": "bug fixes"
+    }
+  ]
 }

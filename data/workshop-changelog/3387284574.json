@@ -1,7 +1,67 @@
 {
   "workshopId": "3387284574",
-  "fetchedAt": "2026-12-14T13:04:25.462Z",
+  "fetchedAt": "2027-01-01T13:08:35.821Z",
   "entries": [
+    {
+      "date": "更新于：12 月 26 日 上午 10:02",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.1.0.3 \n\nMap Changes:\n\nThe HP of new NPCs has been increased\nUpdated Sponsors board\n\nBug fix:\n\nBugs fixed and stability improved"
+    },
+    {
+      "date": "更新于：12 月 23 日 上午 8:25",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.1.0.2 \n\nMap Changes:\n\nImproved NPC script\nUpdated Sponsors board\n\nBug fix:\n\nFixed a bug that allowed ZM Rapport item to attack humans from zm cage in Gwyn's arena \nFixed a bug that allowed players to obtain all skins if they completed Champion Mode\nFixed a bug that allowed recharging new items at bonfire without 20 sec cooldown\nFixed a bug where a Profaned Flame item was incorrectly linked to a different ember\nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：12 月 19 日 上午 4:40",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.1.0.1 \n\nNew Content:\n\nCompletely reworked NPC system \n**NPC are now better at pursuing their targets (they no longer target players who is staying behind a wall and knows how to bypass obstacles)**\n\nAdded a 3 new enemy types:\nCapra Demon\nGigant skeleton\nMan Serpent\nBlack Knights was fully reworked too\n(All these enemies possess unique attacks)\n\nAdded a 3 brand new items for humans:\n(Magic ember) Homing Crystal Soulmass - creates 5 protective crystals around the player that automatically attack and slows down nearby zombies\n(Dark ember) Dark Fog - creates an area of ​​fog that blinds zombies and slows them down\n(Flame ember) Profaned Flame - it fires a projectile that (upon impact) creates a fiery vortex that draws in nearby zombies\n\nAdded a special effect for players with shields\nAdded a Wheelchair for mappers\nAdded an Easter egg (only the GFL server will understand )\nAdded a New Champion mode winner skin\nAdded a New Sponsor skin\n\nMap Changes:\n\nChampion mode\n- Most of the slimes were removed\n- Added the ability to pick up one blood shield\n- Damage dealt to Marvelous Chester by some items has been slightly increased\n\nZm Rapport item was reworked again\nGrass Shield: movement speed was increased from 4% to 5%\nA new hidden passage has appeared in the Dark roots garden location\nNow, the boulder-throwing golem will kill you if you happen to be directly beneath it at the moment it dies\nThe Great Wolf Sif now has a new unique attack\nThe recovery time between attacks for small mushrooms has been increased to 4 seconds\nThe spawn interval for Black Knights in the Wolf Arena has been increased by 2 seconds\nThe visuals for some locations have been improved\nUpdated Sponsors board (Thank you all so much)\nAnd other minor new features\n\nBug fix:\n\nFixed a bug where zombies could pick up a human skins\nFixed a bug with Sun shields\nFixed a both bugs at the end of the Dark Lord ending that prevented humans to completing the map\nFixed a bug where the player could fall beneath the final elevator and die\nFixed a visaul bug at the top of Sen's fortress location \nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：11 月 25 日 上午 10:19",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.0.6.2\n\nNew content:\n\nAdded new cute creatures in some locations\n\nMap Changes:\n\nAdded a new secret path to the Great Tree location\nRemoved one slime in darkroots garden location (champ mode only)\nUpdated Sponsors board\n\nBug fix:\n\nFixed an items icon size\nMinor bug fixes"
+    },
+    {
+      "date": "更新于：11 月 17 日 上午 4:46",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.0.6.1\n\nMap Changes:\n\nThe particle size for all items has been significantly reduced \n\nBug fix:\n\nMinor fixes and gameplay improvements"
+    },
+    {
+      "date": "更新于：11 月 16 日 上午 8:48",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.0.6.0\n\nNew content:\n\nSomething special has been added at the ending of \"To Link the Fire\"\nAdded an friendly NPCs to some locations\nAdded an extra sound when a mimic grabs you\nAdded a new room with all map skins \n\nMap Changes:\n\nMany entities were moved to a script (huge thanks to Tilgep)\nA minor visual improvement to some textures\nThe time allowed for selecting a skin has been increased from 15 to 25 sec\nUpdated Sponsors board\n\nBug fix:\n\nAll issues caused by Valve updates have been fixed (huge thanks to Tilgep again)\nThe leaderboard for Champion Mode runs is working again\nThe bug where other locations were visible through the skybox has finally been fixed"
+    },
+    {
+      "date": "更新于：10 月 3 日 上午 10:38",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.0.5.4 \n\nMap Changes:\n\nUpdated Sponsors board\nLeaderboards and champion winners skin are working again with Steam ID (needs latest cs2fix)\n\nBug fix:\n\nPossibly fixed an issue with selecting endings after you kill Gwyn (Normal/Champion mode)\nFixed an issue with geometry draw distance\n\n(We won't be able to update the map by November 15, so if there are any critical bugs, we'll release a stripper fix later in our group )"
+    },
+    {
+      "date": "更新于：9 月 27 日 上午 3:08",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.0.5.3\n\nMap Changes:\n\nAdded Sponsors board\nThe time available to obtain skins at spawn area has been increased\n\nBug fix:\n\nFixed an issue that occurred after the latest CS2 update\nFixed a bug with global lighting"
+    },
+    {
+      "date": "更新于：9 月 20 日 上午 8:27",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.0.5.2\n\nNew content:\n\nAdded a Automatic progression system and a leaderboard for Champion Mode\n*Please note that progress is saved only for one server (where you gonna win a Champion Mode)*\nEveryone who completes Champion Mode will automatically receive the Champion skin and be added to the leaderboard\nThe leaderboard will be updated with every new victory automatically\nThe Champion skin will be available to obtain at any time (There are no date or time restrictions)\nYou can now become a map sponsor (more details on the map)\n\nMap Changes:\n\nAdded one more bonfire in the Great Hollow location\nHuman item Chaos Storm: duration was increased from 6 to 7 sec\nHuman item Dark Storm: duration was increased from 5 to 7 sec\nHuman item Spook: speed was increased from 1.5 to 1.9\nZombie Items Poison/Toxic Mist and Rapport: items cooldown was increased\nZombie Item Rapport goes reworked to prevent regular flights through the walls\nThe damage multiplier for Zombie Items gained from collecting Crystal Lizards has been reduced from 10 to 2\nThe damage type of human items against zombies has been changed, they now deal more damage\nThe damage from explosive boulders has been significantly reduced\nNow, if you fall off the bridge in front of Sen's Fortress, you will die\nThe spike traps cooldown has been increased from 10 to 15 sec\nMinor map improvements\n\nBug fix:\n\nFixed a bug with random item icons\nFixed a bug with missing spike in the Sif Arena\nFixed a bug where the boulder could get stuck on the stairs\nFixed a bug causing incorrect lighting after the battle with Sif\nMinor bugs fixed"
+    },
+    {
+      "date": "更新于：7 月 17 日 上午 8:37",
+      "iso": null,
+      "author": "作者：VISral",
+      "text": "v 1.0.5.0\n\nMap Changes:\n\nAdded an extra ways in some locations\nAdded an extra boar to the tree location (Champion mode only)\nAdded a spikes to the Wolf arena \nThe Champion Mod now grants 250 HP right from the start\nAdjusted the HP and damage of certain bosses\nThe number of charges for certain zombie items has been changed\nNow zombies can also kill crystal lizards\nThe stone-throwing Golem is now invincible (Champion mode only)\nChester's arrow now have a red glow (Champion mode only)\nA toxic fog has appeared in the end of Tree location\nZM Rapport speed was slightly increased\n\nBug fix:\n\nFixed the Logan and Havel skins\nFixed a bug where players would get stuck in certain boxes\nFixed a lighting bug in the Wolf arena"
+    },
     {
       "date": "更新于：11 月 26 日 上午 2:19",
       "iso": null,

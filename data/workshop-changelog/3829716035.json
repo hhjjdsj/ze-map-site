@@ -1,7 +1,13 @@
 {
   "workshopId": "3829716035",
-  "fetchedAt": "2026-12-06T03:58:27.341Z",
+  "fetchedAt": "2027-01-01T13:06:28.236Z",
   "entries": [
+    {
+      "date": "更新于：12 月 30 日 上午 3:46",
+      "iso": null,
+      "author": "作者：Vynd",
+      "text": "- Fix issues with boss hud\n- Fix incorrect timing on lift"
+    },
     {
       "date": "更新于：11 月 8 日 上午 4:05",
       "iso": null,
