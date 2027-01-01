@@ -1,7 +1,19 @@
 {
   "workshopId": "3859529316",
-  "fetchedAt": "2026-12-22T11:38:52.454Z",
+  "fetchedAt": "2027-01-01T12:49:58.177Z",
   "entries": [
+    {
+      "date": "更新于：2026 年 12 月 20 日 上午 4:36",
+      "iso": null,
+      "author": "作者：挺怪的xy",
+      "text": "重新烘焙最新地图光照，更新正式地图资源。"
+    },
+    {
+      "date": "更新于：2026 年 12 月 20 日 上午 12:47",
+      "iso": null,
+      "author": "作者：挺怪的xy",
+      "text": "Created ze_minecraft_scp."
+    },
     {
       "date": "更新于：12 月 20 日 上午 4:36",
       "iso": null,
