@@ -1,7 +1,79 @@
 {
   "workshopId": "3853125669",
-  "fetchedAt": "2026-12-23T11:31:39.087Z",
+  "fetchedAt": "2027-01-02T11:30:24.820Z",
   "entries": [
+    {
+      "date": "更新于：2026 年 12 月 27 日 上午 11:51",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "Synced with 2026-12-27 map update; updated all 12 English scripts (mode_manager, infected_manager, human_win_detect, stage_manager, zombie_spawn_manager, glow, infected/*) + HUD."
+    },
+    {
+      "date": "更新于：2026 年 12 月 21 日 下午 4:36",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "Sync with latest upstream map update (3830661628) + EN translation"
+    },
+    {
+      "date": "更新于：2026 年 12 月 11 日 下午 1:57",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "2"
+    },
+    {
+      "date": "更新于：2026 年 12 月 11 日 下午 12:10",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2026 年 12 月 8 日 下午 4:42",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "compressed size"
+    },
+    {
+      "date": "更新于：2026 年 12 月 8 日 下午 3:58",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "might be fixed crash"
+    },
+    {
+      "date": "更新于：2026 年 12 月 8 日 下午 3:48",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "test build: c2m5_concert entities restored to original"
+    },
+    {
+      "date": "更新于：2026 年 12 月 8 日 下午 3:41",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "maybe fixed c2m5_concert crash on map load (i hope so)"
+    },
+    {
+      "date": "更新于：2026 年 12 月 8 日 下午 3:22",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "fix some things"
+    },
+    {
+      "date": "更新于：2026 年 12 月 8 日 下午 3:22",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "1"
+    },
+    {
+      "date": "更新于：2026 年 12 月 8 日 下午 3:12",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "Fix bugs, add credits"
+    },
+    {
+      "date": "更新于：2026 年 12 月 8 日 下午 1:58",
+      "iso": null,
+      "author": "作者：neroo",
+      "text": "Created ze_hr_dark_carnival_en."
+    },
     {
       "date": "更新于：12 月 21 日 下午 4:36",
       "iso": null,
